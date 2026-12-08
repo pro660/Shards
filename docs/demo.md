@@ -13,6 +13,8 @@ docker compose up -d --wait
 docker compose -f compose.shard-c.yaml up -d --wait
 ```
 
+두 PC 시연에서는 두 번째 명령을 C가 있는 PC에서 실행한다. 앱 PC는 C의 LAN IPv4로 접속하고, 양쪽의 DB 접속 정보를 맞춘다. [별도 PC의 C](backend-operations.md#별도-pc의-c)
+
 새 메타 DB의 샤드 등록 상태는 `INACTIVE`다. **최초 준비 때만** 네 컨테이너가 준비됐는지 확인하고 아래 명령으로 실습용 샤드를 활성화한다. 현재 개발 DB처럼 이미 세 샤드가 활성화된 환경은 Spring 실행으로 이동한다.
 
 ```powershell
@@ -96,7 +98,7 @@ npm run dev
    curl.exe -s -o NUL -w "HTTP %{http_code}\n" -X DELETE "$api/orders/${unusedId}?userId=3"
    ```
 
-   복사본을 직접 보여주려면 터미널 3에서 다음 함수를 정의한다. `COPYING` 중 **복사 건수가 1 이상일 때**, 그리고 `COMPLETED` 후에 같은 명령을 실행하면 A에 남은 행 수의 차이가 보인다. 이 SQL은 버킷 05의 실제 행만 센다.
+   C까지 같은 PC에서 실행 중이라면 터미널 3에서 아래 함수로 복사본을 확인한다. `COPYING`에서 **복사 건수가 1 이상일 때**와 `COMPLETED` 후에 실행하면 A에 남은 행 수의 차이가 보인다. 두 PC 시연에서는 pgAdmin에 등록한 A와 원격 C에서 각각 `SELECT count(*) FROM public.orders WHERE bucket_id = 5;`를 실행한다.
 
    ```powershell
    function Show-DemoBucketRows {
@@ -158,6 +160,23 @@ npm run dev
 
 메타 DB와 실제 샤드에서는 한 번에 한 개의 조회문을 실행한다. 한 테이블의 열 목록, `*`, `COUNT(*)`, `WHERE` 비교 조건 및 `AND`, `ORDER BY`, `LIMIT 1~100`을 지원한다. 실제 주문은 **Create order**에서 추가해 현재 버킷 소유자에게 보내도록 한다.
 
+### 프로젝트 DB에 SQL 직접 실행
+
+프로젝트 루트의 PowerShell에서 `.\scripts\Enable-DirectSql.ps1`을 실행한다. 스크립트는 로컬 Compose DB에 콘솔 전용 계정과 `sql_lab` 스키마를 등록한다. 원격 C를 사용하는 환경에서는 `.\scripts\Enable-DirectSql.ps1 -SkipShardC`로 메타·A·B만 준비한다. 원격 C는 기본 읽기 전용 터미널이나 pgAdmin에서 조회한다.
+
+Spring을 재시작하고 **SQL terminal**에서 설정을 마친 DB를 고른다. **Run native SQL on this database**를 켜고 쓰기 토큰을 사용한다.
+
+예를 들어 **Shard A**를 선택해 아래 스크립트를 실행하면 첫 결과에는 접속한 DB와 실제 주문 수가 나오고, 마지막 결과에는 새로 넣은 연습 행이 보인다.
+
+```sql
+SELECT current_database(), count(*) FROM public.orders;
+CREATE TABLE IF NOT EXISTS sql_lab.demo_orders (id integer PRIMARY KEY, amount numeric);
+INSERT INTO sql_lab.demo_orders VALUES (1, 15000) ON CONFLICT (id) DO NOTHING;
+SELECT * FROM sql_lab.demo_orders;
+```
+
+연습 행은 해당 샤드의 PostgreSQL에 저장되므로 pgAdmin에서도 조회할 수 있다. `public.orders`와 메타 테이블은 콘솔 계정에 조회 권한만 부여한다. 실제 주문 추가는 **Create order**에서 처리한다. 정상 백업과 장애 덤프는 브라우저에서 생성한 `sql_lab` 스키마를 제외한다.
+
 ### SQL Lab에서 PostgreSQL 스크립트 실행
 
 프로젝트 루트의 PowerShell에서 아래 명령을 한 번 실행한다. 사용 중인 Spring Boot가 있으면 종료 후 다시 시작한다.
@@ -167,7 +186,7 @@ npm run dev
 .\gradlew.bat bootRun
 ```
 
-**SQL terminal**의 DB 메뉴에서 **SQL Lab**을 선택하고 쓰기 토큰을 입력한다. 초기 화면에 쓰기 토큰으로 로그인했다면 해당 토큰을 그대로 사용한다. **Load example**을 누르면 아래와 같은 다중 구문 예제가 준비된다.
+**SQL terminal**의 DB 메뉴에서 **SQL Lab (temporary)**를 선택하고 쓰기 토큰을 입력한다. 초기 화면에 쓰기 토큰으로 로그인했다면 해당 토큰을 그대로 사용한다. **Load example**을 누르면 아래와 같은 다중 구문 예제가 준비된다.
 
 ```sql
 CREATE TABLE IF NOT EXISTS demo_orders (id integer PRIMARY KEY, amount numeric);
@@ -224,4 +243,19 @@ SQL Lab은 별도 PostgreSQL 컨테이너에서 낮은 권한으로 실행된다
 | 장애 자료 | C를 중단한 동안 별도 장애 폴더에 앱 로그, C 종료 이벤트, 메타 상태와 메타·A·B 덤프를 남겼다. C 덤프는 접속 불가로 기록됐다. |
 | 백업·복원 | 외장하드 대체 폴더에 덤프 네 개를 생성했다. 새 DB 네 개로 복원한 뒤 매핑, 건수, 주문 내용의 해시 비교를 통과했다. |
 
-두 배치 전후의 조회 성능은 동일 주문으로 구간마다 1,000건씩 측정했다. 별도 PC의 C 연결·장애·성능 실험 결과는 해당 장비에서 실행한 뒤 기록한다. [측정 수치와 실험 조건](performance.md)
+두 배치 전후의 조회 성능은 동일 주문으로 구간마다 1,000건씩 측정했다. [측정 수치와 실험 조건](performance.md)
+
+## 별도 PC의 샤드 C 검증 결과
+
+2026년 12월 8일, 메타 DB와 A·B는 앱 PC에 두고 샤드 C를 별도 PC의 PostgreSQL 18.7 컨테이너에서 실행했다. 작업 14에서 사용자 3과 10의 테스트 주문을 버킷 05에 만들어 A에서 C로 옮겼다.
+
+| 시점 | 버킷 05 소유자 | A의 실제 행 | C의 실제 행 |
+| --- | --- | ---: | ---: |
+| 이동 전 | A | 2 | 0 |
+| `COPYING` 복사 직후 | A | 2 | 2 |
+| `CLEANING` 시작 | C | 2 | 2 |
+| `COMPLETED` | C | 0 | 2 |
+
+소유권 버전은 1에서 2가 됐고 전체 주문 수는 이동 내내 8건이었다. 이동 후 Spring Boot로 같은 주문 UUID와 주문 내용을 확인했다. 프론트엔드 빌드가 통과했고 Vite를 경유한 토폴로지 응답에서도 버킷 05의 소유자가 C로 표시됐다.
+
+이 결과는 두 장비 간 연결과 재배치 검증을 기록한 것이다. 성능 문서의 수치는 한 PC에서 측정했다. 후속 접속 확인 중 원격 C의 15435 포트는 연결됐지만 PostgreSQL 응답이 시간 초과돼 주문 조회가 `503`을 반환한 경우도 있었다. 시연 직전에는 TCP 포트와 함께 C 로그인 및 기존 주문 조회까지 확인한다.

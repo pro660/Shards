@@ -141,9 +141,55 @@ python -B scripts/shards_ops.py incident --root (Join-Path $labRoot 'incidents')
 
 ### 별도 PC의 C
 
-허가된 실험 장비에서 `compose.shard-c.yaml`, `db/005-create-orders.sql`, `db/009-index-orders-by-bucket.sql`을 같은 상대 경로로 준비하고 C 전용 `.env`로 실행한다. 그 장비에서 PostgreSQL 포트는 루프백에 바인딩된다. 별도 장비에서 C 소유 버킷이 0개인 초기 테스트 매핑으로 시작한다.
+메타 DB와 A·B는 앱 PC에 둔다. 샤드 C PC에는 Docker Desktop과 `compose.shard-c.yaml`, `db/005-create-orders.sql`, `db/009-index-orders-by-bucket.sql`을 준비한다. 파일의 상대 경로를 유지하고 Compose 파일과 같은 폴더에 C 전용 `.env`를 만든다. [Windows용 Docker Desktop 설치](https://docs.docker.com/desktop/setup/install/windows-install/)
 
-호스트 키를 확인할 수 있고 접속이 허가된 OpenSSH 서버를 사용한다. 앱이 실행되는 PC에서 별도 PowerShell을 열어 터널을 유지한다.
+#### 같은 LAN에서 직접 연결
+
+두 PC에서 `ipconfig`로 현재 사용하는 Wi-Fi나 이더넷의 IPv4를 확인한다. 아래 예시의 `192.168.1.20`은 샤드 C PC다. 비밀번호는 실습용으로 새로 정하고 양쪽 PC에 같은 값을 설정한다.
+
+```dotenv
+SHARD_C_BIND_IP=192.168.1.20
+SHARD_C_DB_PORT=15435
+SHARD_C_DB_NAME=shards_c
+SHARD_C_DB_USER=shards_c_admin
+SHARD_C_DB_PASSWORD=REPLACE_WITH_A_PASSWORD
+```
+
+샤드 C PC의 관리자 PowerShell에서 앱 PC의 IPv4만 허용한다. `LocalAddress`에는 샤드 C PC, `RemoteAddress`에는 앱 PC 주소를 입력한다. [Windows 방화벽 명령](https://learn.microsoft.com/en-us/powershell/module/netsecurity/new-netfirewallrule)
+
+```powershell
+$shardCAddress = Read-Host '샤드 C PC의 IPv4'
+$appAddress = Read-Host '앱 PC의 IPv4'
+New-NetFirewallRule -Name 'ShardsPro-ShardC-15435' -DisplayName 'Shards Pro Shard C' `
+  -Direction Inbound -Action Allow -Protocol TCP -LocalPort 15435 `
+  -LocalAddress $shardCAddress -RemoteAddress $appAddress
+```
+
+샤드 C PC에서 Compose 파일이 있는 폴더로 이동해 실행한다.
+
+```powershell
+docker compose -f compose.shard-c.yaml up -d --wait shard-c
+docker compose -f compose.shard-c.yaml exec -T shard-c psql -U shards_c_admin -d shards_c `
+  -c "SELECT current_setting('server_version'), to_regclass('public.orders');"
+```
+
+결과에서 PostgreSQL 18.7과 `orders`를 확인한다. 앱 PC에서는 `Test-NetConnection -ComputerName 192.168.1.20 -Port 15435`를 실행한다. `TcpTestSucceeded`가 `True`이면 앱 PC의 `.env`에서 `SHARD_C_DB_HOST`에 샤드 C PC 주소를 넣고 DB 이름·계정·비밀번호를 맞춘다. [Spring Boot 연결 확인](../README.md#두-pc에서-실행)
+
+빈 원격 C로 전환하기 전에 메타 DB에서 두 쿼리 결과가 모두 0행인지 확인한다. C 소유 버킷이나 미완료 작업이 있다면 기존 C에 연결한 상태에서 해당 버킷과 작업을 정리한 뒤 전환한다. pgAdmin으로는 앱 PC에서 원격 C 주소와 `15435`를 등록해 `public.orders`를 직접 볼 수 있다.
+
+```sql
+SELECT b.bucket_id, b.state
+FROM public.bucket_mapping b JOIN public.shards s USING (shard_id)
+WHERE s.connection_key = 'shardC';
+
+SELECT job_id, bucket_id, phase
+FROM public.migration_jobs
+WHERE finished_at IS NULL;
+```
+
+#### SSH 터널로 연결
+
+SSH를 사용할 때는 샤드 C의 `SHARD_C_BIND_IP`를 `127.0.0.1`로 둔다. 호스트 키를 확인할 수 있고 접속이 허가된 OpenSSH 서버를 사용한다. 앱이 실행되는 PC에서 별도 PowerShell을 열어 터널을 유지한다.
 
 ```powershell
 ssh -N -o ExitOnForwardFailure=yes -L 127.0.0.1:25435:127.0.0.1:15435 user@shard-c-host
