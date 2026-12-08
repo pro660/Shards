@@ -1,8 +1,13 @@
-# 백엔드 실습 가이드
+# 백엔드 운영 가이드
 
-41~64회차의 코드, SQL, 실행 절차를 정리한다. 명령은 프로젝트 루트의 Windows PowerShell에서 실행한다. 이 문서의 첫 재배치 예시는 초기 A·B 매핑과 사용자 1로 시작한다. 작업 7을 마친 개발 DB에서 발표할 때는 사용자 3·10과 버킷 05를 사용한다. [현재 시연 순서](demo.md)
+Windows PowerShell에서 실행한다. 별도 경로 안내가 없으면 프로젝트 루트에서 시작한다. 로컬 API 실습은 초기 매핑과 사용자 1을 사용한다. 두 PC 발표는 버킷 05와 사용자 3·10으로 진행한다. [최종 시연 순서](final-demo.md) · [README](../README.md)
 
-## 41~50회차 재배치
+[재배치](#재배치와-잠금) · [관리 API](#관리-api) · [백업·복원](#백업복원-확인) · [장애 자료](#장애-자료-확인) · [원격 C](#별도-pc의-c) · [테스트](#회귀-테스트)
+
+## 재배치와 잠금
+
+<details>
+<summary>41~50회차 구현 기록과 관련 코드</summary>
 
 | 회차 | 코드 | 동작 |
 |---|---|---|
@@ -17,11 +22,13 @@
 | 49 | [MigrationRunner](../src/main/java/com/example/shards/migration/MigrationRunner.java) | 목적지 접근과 전환된 소유권을 확인한 뒤 출발지의 해당 버킷만 배치로 정리한다. 남은 행이 0건이면 `COMPLETED`로 기록한다. |
 | 50 | [MigrationController](../src/main/java/com/example/shards/migration/MigrationController.java), [실행기 테스트](../src/test/java/com/example/shards/migration/MigrationRunnerTest.java) | 작업 ID로 현재 상태를 확인하고 한 단계씩 진행한다. 요청이나 앱이 중단되면 같은 ID의 DB 기록으로 이어간다. |
 
+</details>
+
 잠금은 메타 DB 트랜잭션의 생명주기를 따른다. 잠금을 바로 얻을 수 없는 요청은 `503`을 받고 다시 시도할 수 있다. 복사 중에는 버킷 쓰기를 제한하고 읽기는 출발 샤드로 보내며, 소유권 전환 순간에는 그 버킷 읽기도 잠시 제한한다. 다른 버킷의 개별 주문 요청은 계속 가능하다. 잠금에 참여하는 모든 애플리케이션 인스턴스는 같은 메타 DB를 사용해야 한다. 실습 중 직접 SQL 변경은 멈춘다. [PostgreSQL advisory lock 문서](https://www.postgresql.org/docs/18/explicit-locking.html#ADVISORY-LOCKS)
 
 ### 로컬에서 한 버킷 이동
 
-1. 새 볼륨은 Compose가 메타 DB에 `001~004`·`007`, A·B·C에 `005`·`009`를 적용한다. 아래 인덱스 명령은 기존 개발용 볼륨에서도 반복 실행할 수 있다. [현재 환경의 시연 순서](demo.md)
+1. 새 볼륨은 Compose가 메타 DB에 `001~004`·`007`, A·B·C에 `005`·`009`를 적용한다. 아래 인덱스 명령은 기존 개발용 볼륨에서도 반복 실행할 수 있다. [최종 시연 순서](final-demo.md)
 
    ```powershell
    docker compose up -d --wait meta-db shard-a shard-b
@@ -37,7 +44,7 @@
    }
    ```
 
-2. C에 접속 가능함을 37회차 테스트로 확인한 뒤 메타 DB에서 실습용 A·B·C를 활성화한다.
+2. [C 연결 테스트](../README.md#두-pc에서-실행)로 접속을 확인한 뒤 메타 DB에서 실습용 A·B·C를 활성화한다.
 
    ```powershell
    $metaUser = docker compose exec -T meta-db printenv POSTGRES_USER
@@ -79,7 +86,10 @@
 
 재배치 단계는 `PENDING → COPYING → VERIFYING → SWITCHING → CLEANING → COMPLETED` 순서다. 한 번의 검증 호출은 전체 버킷을 읽으므로 주문량이 많으면 오래 걸릴 수 있다. 소유권 전환 뒤 C에 정상 쓰기가 들어오므로, 정리 전에 목적지와 예전 원본을 다시 전체 비교하는 단계는 두지 않는다. 복사가 시작된 작업은 현재 단계에서 원인 해결 후 이어간다. PENDING 작업은 관리 API로 취소할 수 있다.
 
-## 51~60회차 권한, 백업, 복원, 장애 수집
+## 권한, 백업과 장애 수집
+
+<details>
+<summary>51~60회차 구현 기록과 관련 코드</summary>
 
 | 회차 | 코드 | 동작 |
 |---|---|---|
@@ -93,6 +103,8 @@
 | 58 | [capture](../scripts/shards_incident.py) | 사고마다 별도 폴더에 안전하게 추린 로그, 작업 상태, 접근 가능한 DB 덤프를 남긴다. |
 | 59 | [운영 도구 테스트](../scripts/test_shards_ops.py) | 훼손된 덤프, 미완료 세트, 진단 로그 민감값 제외, 백분위 계산을 검사한다. |
 | 60 | [PostgreSQL 클라이언트 설정](../scripts/pg_ops.py), [C 실행 설정](../src/main/resources/application-shard-c.properties) | 로컬과 원격 C 실습에 같은 도구를 쓰며, SSH 터널을 앱 및 운영 도구에 연결할 수 있다. |
+
+</details>
 
 ### 관리 API
 
@@ -130,7 +142,10 @@ python -B scripts/shards_ops.py incident --root (Join-Path $labRoot 'incidents')
 
 `incident.json`의 `results`는 자료별 수집 결과를 기록한다. DB를 열 수 없으면 해당 덤프가 실패해도 나머지 DB 수집을 계속한다. 파일 로그는 재배치 및 알려진 샤드 연결 이벤트만 남기며, 로컬 Docker DB 로그는 상태 이벤트 집계만 저장한다. 덤프를 제외한 확인은 `--logs-only`, SSH로 연결한 C의 Docker 로그를 원격 호스트에서 따로 확인할 때는 `--remote-shard-c`를 붙인다. 사고 덤프에는 주문 데이터가 포함되므로 접근을 사용자 본인과 허가된 팀원으로 제한한다.
 
-## 61~64회차 배치 검증과 두 장비 실험
+## 두 PC 연결과 검증
+
+<details>
+<summary>61~64회차 배치 검증 기록</summary>
 
 | 회차 | 내용 |
 |---|---|
@@ -138,6 +153,8 @@ python -B scripts/shards_ops.py incident --root (Join-Path $labRoot 'incidents')
 | 62 | 원격 C의 중단, 앱의 재시작, 동일 작업 ID의 재개를 같은 절차로 확인한다. |
 | 63 | 같은 사용자·요청 수·시드·동시성으로 총 응답 수, HTTP 상태, 실패율, 처리량, p50·p95를 기록한다. |
 | 64 | 장비 조건과 실행 시점, 재배치 상태, 백업 복원 보고서를 함께 보관하고 프론트엔드에 사용할 API 계약을 확인한다. |
+
+</details>
 
 ### 별도 PC의 C
 
@@ -216,4 +233,4 @@ $env:RUN_SHARD_C_TEST = 'true'
 python -B -m unittest discover -s scripts -p test_shards_ops.py
 ```
 
-최종 검증에서 원격 C 연결 테스트를 포함해 Java 테스트 78개, Python 운영 도구 테스트 7개를 통과했다. 로컬 재배치·장애·복원과 두 장비의 자원 사용률은 시연 기록과 성능 문서에서 확인할 수 있다. [최종 발표 순서](demo.md#최종-발표-순서) · [두 PC 성능 측정 결과](performance.md#연결-회복-후-재측정)
+최종 검증에서 원격 C 연결 테스트를 포함해 Java 테스트 78개, Python 운영 도구 테스트 7개를 통과했다. 로컬 재배치·장애·복원과 두 장비의 자원 사용률은 시연 기록과 성능 문서에서 확인할 수 있다. [최종 시연 순서](final-demo.md) · [두 PC 성능 측정 결과](performance.md#연결-회복-후-재측정)
