@@ -275,6 +275,40 @@
 .sql-output th { position: sticky; top: 0; background: var(--color-paper-2); }
 .sql-output td { border-top: var(--rule-hair) solid var(--color-rule); }
 
+.performance-panel { margin-top: var(--space-xl); }
+.performance-controls { display: flex; flex-wrap: wrap; align-items: end; gap: var(--space-sm); }
+.performance-files { width: min(100%, 28rem); }
+.performance-files input { padding-inline: var(--space-xs); }
+.performance-files input::file-selector-button {
+  min-height: calc(var(--control-height) - var(--space-sm));
+  margin-inline-end: var(--space-xs);
+  border: 0;
+  padding-inline: var(--space-sm);
+  background: var(--color-accent-wash);
+  color: var(--color-accent);
+  font: inherit;
+  cursor: pointer;
+}
+.performance-note, .performance-warning { margin-top: var(--space-xs); font-size: var(--text-xs); }
+.performance-note { color: var(--color-muted); }
+.performance-note:empty { margin-top: 0; }
+.performance-warning { color: var(--color-error); overflow-wrap: anywhere; }
+.performance-scroll {
+  overflow-x: auto;
+  margin-top: var(--space-md);
+  border-block: var(--rule-hair) solid var(--color-rule);
+}
+.performance-table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
+.performance-table :is(th, td) { padding: var(--space-sm); text-align: right; white-space: nowrap; }
+.performance-table th:first-child { text-align: left; }
+.performance-table thead { color: var(--color-ink-2); background: var(--color-paper-2); }
+.performance-table tbody tr { border-top: var(--rule-hair) solid var(--color-rule); }
+.performance-table tbody tr[data-scenario="remote-c"] th { color: var(--color-accent); }
+.performance-latency { display: inline-flex; gap: var(--space-xs); align-items: center; }
+.performance-track { inline-size: 4rem; block-size: var(--space-2xs); background: var(--color-rule); }
+.performance-bar { display: block; block-size: 100%; background: var(--color-ink-2); }
+[data-scenario="remote-c"] .performance-bar { background: var(--color-accent); }
+
 /* 작은 화면에서는 입력, 버킷 지도, 샤드 표 순으로 위에서 아래로 읽어. */
 @media (max-width: 56rem) {
   .topology-layout { grid-template-columns: minmax(0, 1fr); grid-template-areas: "buckets" "shards"; }

@@ -3,6 +3,7 @@ import type { FormEvent } from 'react';
 import { MigrationPanel } from './MigrationPanel';
 import { CreateOrderPanel } from './OrderWorkbench';
 import { SqlTerminal } from './SqlTerminal';
+import { PerformancePanel } from './PerformancePanel';
 import { BUCKET_COUNT, fetchTopology, TopologyError } from './topology';
 import type { Topology } from './topology';
 
@@ -244,6 +245,7 @@ export function App() {
 
         <CreateOrderPanel />
         <SqlTerminal key={snapshot ? 'connected' : 'disconnected'} readToken={snapshot?.readToken} />
+        <PerformancePanel />
 
         <footer className="source"><span>GET</span> /admin/migrations/topology</footer>
       </main>
