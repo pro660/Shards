@@ -5,6 +5,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import com.example.shards.sharding.ShardConnectionRegistry;
+import com.zaxxer.hikari.HikariDataSource;
 import org.springframework.dao.DataAccessException;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
@@ -42,7 +43,11 @@ public class SqlConsoleController {
             access.requireWrite(token);
             return lab.execute(query.sql());
         }
-        access.requireRead(token);
+        if (query.direct()) {
+            access.requireWrite(token);
+        } else {
+            access.requireRead(token);
+        }
         if (query.database() == null) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Choose a database.");
         }
@@ -52,6 +57,13 @@ public class SqlConsoleController {
                 case "shardA", "shardB", "shardC" -> registry.getJdbcTemplate(query.database());
                 default -> throw new IllegalArgumentException("Choose Metadata, A, B or C.");
             };
+            if (query.direct()) {
+                if (jdbc.getDataSource() instanceof HikariDataSource pool && pool.getJdbcUrl() != null) {
+                    return lab.executeOnDatabase(pool.getJdbcUrl(), query.sql());
+                }
+                throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE,
+                        "The selected database has no direct SQL endpoint.");
+            }
             ConsoleSelect select = ConsoleSelect.parse(query.sql(), "metadata".equals(query.database()));
             return jdbc.query(connection -> {
                 var statement = connection.prepareStatement(select.sql());
@@ -95,7 +107,7 @@ public class SqlConsoleController {
         return ResponseEntity.status(error.getStatusCode()).headers(error.getHeaders()).body(error.getBody());
     }
 
-    public record Query(String database, String sql) {}
+    public record Query(String database, String sql, boolean direct) {}
 
     public record Result(List<Output> outputs, boolean truncated) {}
 

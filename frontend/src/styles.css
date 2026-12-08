@@ -240,6 +240,7 @@
 .sql-terminal, .sql-editor, .sql-access { display: grid; gap: var(--space-xs); }
 .sql-toolbar { display: flex; flex-wrap: wrap; align-items: end; gap: var(--space-sm); }
 .sql-toolbar .migration-field { flex: 0 1 13rem; }
+.sql-direct-option { display: flex; align-items: center; gap: var(--space-2xs); font-size: var(--text-sm); }
 .sql-access .migration-field { max-width: 19rem; }
 .sql-editor { font-size: var(--text-sm); color: var(--color-ink-2); }
 .sql-editor textarea {

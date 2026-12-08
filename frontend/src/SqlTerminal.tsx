@@ -8,13 +8,16 @@ const databases = {
   shardA: 'Shard A',
   shardB: 'Shard B',
   shardC: 'Shard C',
-  lab: 'SQL Lab',
+  lab: 'SQL Lab (temporary)',
 } as const;
 
 type Database = keyof typeof databases;
 type Output = { columns: string[]; rows: (string | null)[][]; affectedRows: number | null; truncated: boolean };
 type Result = { outputs: Output[]; truncated: boolean };
-type Command = { id: number; database: Database; sql: string; result?: Result; error?: string; milliseconds?: number };
+type Command = {
+  id: number; database: Database; direct: boolean; sql: string;
+  result?: Result; error?: string; milliseconds?: number;
+};
 
 const maxHistory = 20;
 const examples = {
@@ -27,6 +30,7 @@ const examples = {
 
 export function SqlTerminal({ readToken }: { readToken?: string }) {
   const [database, setDatabase] = useState<Database>('metadata');
+  const [direct, setDirect] = useState(false);
   const [writeToken, setWriteToken] = useState('');
   const [sql, setSql] = useState('');
   const [commands, setCommands] = useState<Command[]>([]);
@@ -45,10 +49,11 @@ export function SqlTerminal({ readToken }: { readToken?: string }) {
   }, [commands]);
 
   const lab = database === 'lab';
+  const nativeSql = lab || direct;
 
   async function run() {
     if (!readToken || !sql.trim() || requestRef.current) return;
-    const command = { id: nextId.current++, database, sql: sql.trim() };
+    const command = { id: nextId.current++, database, direct, sql: sql.trim() };
     const request = new AbortController();
     const start = performance.now();
     requestRef.current = request;
@@ -68,9 +73,9 @@ export function SqlTerminal({ readToken }: { readToken?: string }) {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          Authorization: 'Bearer ' + (lab ? writeToken.trim() || readToken : readToken),
+          Authorization: 'Bearer ' + (nativeSql ? writeToken.trim() || readToken : readToken),
         },
-        body: JSON.stringify({ database, sql: command.sql }),
+        body: JSON.stringify({ database, direct, sql: command.sql }),
         signal: AbortSignal.any([request.signal, AbortSignal.timeout(12_000)]),
       });
       const responseBody = await readResponse(response);
@@ -81,7 +86,7 @@ export function SqlTerminal({ readToken }: { readToken?: string }) {
     } catch (failure) {
       const error = failure instanceof Error && failure.name === 'Error'
         ? failure.message : 'The SQL API did not respond. Check the database before retrying writes.';
-      finish({ error: lab && error.startsWith('HTTP 403') ? error + ' Enter the write token for SQL Lab.' : error });
+      finish({ error: nativeSql && error.startsWith('HTTP 403') ? error + ' Enter the write token.' : error });
     } finally {
       requestRef.current = null;
       if (!request.signal.aborted) {
@@ -109,7 +114,7 @@ export function SqlTerminal({ readToken }: { readToken?: string }) {
     const atHistoryBoundary = up ? input.selectionStart === 0 : input.selectionEnd === sql.length;
     if ((!singleLine && !atHistoryBoundary) || input.selectionStart !== input.selectionEnd) return;
 
-    const history = commands.filter(command => command.database === database);
+    const history = commands.filter(command => command.database === database && command.direct === direct);
     const index = historyIndex ?? history.length;
     const next = index + (up ? -1 : 1);
     if (next < 0 || next > history.length) return;
@@ -123,7 +128,7 @@ export function SqlTerminal({ readToken }: { readToken?: string }) {
     <section className="panel workbench-panel" aria-labelledby="sql-heading">
       <div className="panel-heading">
         <h2 id="sql-heading">SQL terminal</h2>
-        <span className="panel-meta">{lab ? 'Read / write' : 'Read only'}</span>
+        <span className="panel-meta">{lab ? 'Temporary database' : direct ? 'Direct SQL' : 'Read only'}</span>
       </div>
       {readToken ? (
         <form className="sql-terminal" onSubmit={event => { event.preventDefault(); void run(); }}>
@@ -131,17 +136,25 @@ export function SqlTerminal({ readToken }: { readToken?: string }) {
             <label className="migration-field">Database
               <select value={database} disabled={pending} onChange={event => {
                 setDatabase(event.target.value as Database);
+                setDirect(false);
                 setHistoryIndex(null);
               }}>
                 {Object.entries(databases).map(([key, label]) => <option value={key} key={key}>{label}</option>)}
               </select>
             </label>
+            {!lab && <label className="sql-direct-option">
+              <input type="checkbox" checked={direct} disabled={pending} onChange={event => {
+                setDirect(event.target.checked);
+                setHistoryIndex(null);
+              }} />
+              Run native SQL on this database
+            </label>}
             <button type="button" className="secondary-button" disabled={pending} onClick={() => {
-              edit(lab ? examples.lab : database === 'metadata' ? examples.metadata : examples.shard);
+              edit(nativeSql ? examples.lab : database === 'metadata' ? examples.metadata : examples.shard);
               editor.current?.focus();
             }}>Load example</button>
           </div>
-          {lab && (
+          {nativeSql && (
             <div className="sql-access">
               <label className="migration-field">Write token
                 <input type="password" value={writeToken} autoComplete="off" readOnly={pending}
@@ -154,10 +167,11 @@ export function SqlTerminal({ readToken }: { readToken?: string }) {
             <textarea id="terminal-sql" aria-label="SQL command" aria-describedby="terminal-help"
                       ref={editor} value={sql} onChange={event => edit(event.target.value)}
                       readOnly={pending} onKeyDown={keyboard} spellCheck={false} autoCapitalize="off"
-                      rows={5} maxLength={lab ? 16000 : 2000} placeholder="SELECT ..." />
+                      rows={5} maxLength={nativeSql ? 16000 : 2000} placeholder="SELECT ..." />
           </label>
           <p id="terminal-help" className="migration-note">
             {lab ? 'PostgreSQL scripts · temporary database'
+              : direct ? 'Project tables in public are read-only. Changes in sql_lab are saved on this database.'
               : database === 'metadata' ? 'SELECT · bucket_mapping, shards, migration_jobs' : 'SELECT · orders'}
             {' '}· Enter run · Shift+Enter new line · ↑↓ history
           </p>
@@ -175,7 +189,7 @@ export function SqlTerminal({ readToken }: { readToken?: string }) {
             <div className="sql-history" ref={viewport} role="log" aria-label="Executed SQL" tabIndex={0}>
               {commands.map(command => (
                 <div className="sql-history-entry" key={command.id}>
-                  <p className="migration-note">{databases[command.database]}</p>
+                  <p className="migration-note">{databases[command.database]}{command.direct ? ' · Direct SQL' : ''}</p>
                   <pre className="sql-history-command">{command.sql}</pre>
                   {command.error && <p className="migration-error" role="alert">{command.error}</p>}
                   {command.result?.outputs.map((output, index) => <QueryOutput output={output} key={index} />)}

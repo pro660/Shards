@@ -113,7 +113,9 @@ def query(database, sql, output=None):
 
 
 def dump(database, path):
-    run(["pg_dump", *database.endpoint(), "-Fc", f"--dbname={database.name}", f"--file={path}"], database)
+    # Application backups must omit SQL-console objects created by a browser session.
+    run(["pg_dump", *database.endpoint(), "-Fc", "--exclude-schema=sql_lab",
+         f"--dbname={database.name}", f"--file={path}"], database)
 
 
 def write_json(path, document):
