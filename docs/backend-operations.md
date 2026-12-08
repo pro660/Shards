@@ -165,6 +165,8 @@ New-NetFirewallRule -Name 'ShardsPro-ShardC-15435' -DisplayName 'Shards Pro Shar
   -LocalAddress $shardCAddress -RemoteAddress $appAddress
 ```
 
+같은 규칙을 이미 만들었다면 핫스팟으로 옮길 때 새 규칙 대신 기존 `ShardsPro-ShardC-15435`의 로컬 주소와 원격 주소를 갱신한다. 두 PC의 주소가 바뀔 수 있다. C PC의 Compose 폴더에서 `SHARD_C_BIND_IP`를 새 C 주소로 바꾸고 아래 명령을 다시 실행한다. 앱 PC에서는 `SHARD_C_DB_HOST`를 바꾸고 Spring을 다시 시작한다. pgAdmin의 C 호스트 주소도 함께 확인한다.
+
 샤드 C PC에서 Compose 파일이 있는 폴더로 이동해 실행한다.
 
 ```powershell
@@ -204,7 +206,7 @@ ssh -N -o ExitOnForwardFailure=yes -L 127.0.0.1:25435:127.0.0.1:15435 user@shard
 python -B scripts/shards_experiment.py verify-order --user 1 --bucket 3 --owner shardC --order-id $testOrder.orderId
 ```
 
-주문 데이터를 먼저 준비하고 같은 목록으로 이동 전·복사 중·완료 후를 측정한다. `by_user`에는 사용자별 성공·오류와 지연 시간이 기록된다. 현재 시연은 버킷 05의 사용자 3과 버킷 10의 사용자 101을 사용한다. 각 구간의 실행 횟수, 시드, 결과 해석은 [성능 측정 문서](performance.md)를 따른다. 장애 실험은 C를 다시 연결한 뒤 같은 주문 번호로 조회하고, 미완료 작업이 있다면 같은 작업 번호로 재개한다.
+주문 데이터를 먼저 준비하고 같은 목록으로 이동 전·복사 중·완료 후를 확인한다. 발표에서 이동 대상은 버킷 05의 사용자 3·10, 대조군은 버킷 10의 사용자 101이다. 부하 분담 실험에서는 버킷 03의 사용자 1을 A에 남기고 사용자 3의 부하를 집중시켰다. `by_user`에는 각 사용자의 성공·오류와 지연 시간이 기록된다. 같은 시간대의 양쪽 CPU와 디스크는 [자원 수집 스크립트](../scripts/Measure-ShardResources.ps1)로 수집한다. 장애 실험은 C를 다시 연결한 뒤 같은 주문 번호로 조회하고, 미완료 작업이 있다면 같은 작업 번호로 재개한다. [실험 조건과 결과](performance.md)
 
 ### 회귀 테스트
 
@@ -214,4 +216,4 @@ $env:RUN_SHARD_C_TEST = 'true'
 python -B -m unittest discover -s scripts -p test_shards_ops.py
 ```
 
-초기 배치와 버킷 03·05를 C로 이동한 배치에서 Java 테스트 64개씩을 통과했다. 로컬 재배치·장애·복원 결과는 시연 기록에, 같은 주문으로 측정한 지연 시간과 처리량은 성능 문서에 있다. 별도 장비의 네트워크와 성능은 해당 장비에서 추가 측정한다. [로컬 검증 결과](demo.md#로컬-검증-결과) · [성능 측정 결과](performance.md)
+최종 검증에서 원격 C 연결 테스트를 포함해 Java 테스트 78개, Python 운영 도구 테스트 7개를 통과했다. 로컬 재배치·장애·복원과 두 장비의 자원 사용률은 시연 기록과 성능 문서에서 확인할 수 있다. [최종 발표 순서](demo.md#최종-발표-순서) · [두 PC 성능 측정 결과](performance.md#연결-회복-후-재측정)

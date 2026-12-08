@@ -1,0 +1,945 @@
+{
+  "measured_on": "2026-12-08",
+  "workload": {
+    "endpoint": "GET /orders?userId=…",
+    "scheduled_requests_per_second": 250,
+    "max_concurrent_requests": 32,
+    "samples_per_round": 7500,
+    "rounds_per_phase": 2,
+    "seed": 42,
+    "moved_user": 3,
+    "staying_user": 1,
+    "moved_bucket": 5
+  },
+  "experiments": {
+    "connection_interruption": {
+      "shard_c_source": {
+        "filename": "shard-c-resources-20261208-170107.csv",
+        "sha256": "51df796f74ef6f0987659733850d1e95f04ca321deee9d4475d0abe6ebbefdba"
+      },
+      "migration_jobs": [
+        {
+          "job_id": 21,
+          "source": "shardC",
+          "target": "shardA",
+          "phase": "COMPLETED"
+        },
+        {
+          "job_id": 22,
+          "source": "shardA",
+          "target": "shardC",
+          "phase": "COMPLETED"
+        }
+      ],
+      "phases": {
+        "hot-on-a": {
+          "windows": [
+            {
+              "start_utc": "2026-12-08T08:03:35.872141+00:00",
+              "end_utc": "2026-12-08T08:04:05.908855+00:00"
+            },
+            {
+              "start_utc": "2026-12-08T08:04:06.066897+00:00",
+              "end_utc": "2026-12-08T08:04:36.109236+00:00"
+            }
+          ],
+          "statuses": {
+            "200": 15000
+          },
+          "successful_rps": 249.69,
+          "mean_ms": 16.11,
+          "p95_ms": 28.69,
+          "by_user": {
+            "1": {
+              "requests": 1450,
+              "successful": 1450,
+              "p95_ms": 28.84
+            },
+            "3": {
+              "requests": 13550,
+              "successful": 13550,
+              "p95_ms": 28.67
+            }
+          },
+          "resources": {
+            "shard-a": {
+              "all_rounds": {
+                "samples": 30,
+                "means": {
+                  "container_cpu_percent": 3.87,
+                  "host_cpu_percent": 45.4,
+                  "host_disk_busy_percent": 1.63,
+                  "host_disk_read_bytes_per_second": 38938.5,
+                  "host_disk_write_bytes_per_second": 167191.13
+                },
+                "container_block_io": [
+                  "3.6MB / 1.01MB",
+                  "3.6MB / 1.02MB"
+                ],
+                "sample_utc": [
+                  "2026-12-08T08:03:37.8214851Z",
+                  "2026-12-08T08:04:35.9881490Z"
+                ]
+              },
+              "rounds": [
+                {
+                  "samples": 15,
+                  "means": {
+                    "container_cpu_percent": 4.79,
+                    "host_cpu_percent": 47.53,
+                    "host_disk_busy_percent": 1.73,
+                    "host_disk_read_bytes_per_second": 77877.0,
+                    "host_disk_write_bytes_per_second": 219944.27
+                  },
+                  "container_block_io": [
+                    "3.6MB / 1.01MB",
+                    "3.6MB / 1.02MB"
+                  ],
+                  "sample_utc": [
+                    "2026-12-08T08:03:37.8214851Z",
+                    "2026-12-08T08:04:05.8901937Z"
+                  ]
+                },
+                {
+                  "samples": 15,
+                  "means": {
+                    "container_cpu_percent": 2.95,
+                    "host_cpu_percent": 43.27,
+                    "host_disk_busy_percent": 1.53,
+                    "host_disk_read_bytes_per_second": 0.0,
+                    "host_disk_write_bytes_per_second": 114438.0
+                  },
+                  "container_block_io": [
+                    "3.6MB / 1.02MB",
+                    "3.6MB / 1.02MB"
+                  ],
+                  "sample_utc": [
+                    "2026-12-08T08:04:07.9051276Z",
+                    "2026-12-08T08:04:35.9881490Z"
+                  ]
+                }
+              ]
+            },
+            "shard-c": {
+              "all_rounds": {
+                "samples": 30,
+                "means": {
+                  "container_cpu_percent": 3.23,
+                  "host_cpu_percent": 13.47,
+                  "host_disk_busy_percent": 1.5,
+                  "host_disk_read_bytes_per_second": 50098.97,
+                  "host_disk_write_bytes_per_second": 360044.37
+                },
+                "container_block_io": [
+                  "69.5MB / 1.16MB",
+                  "69.5MB / 1.16MB"
+                ],
+                "sample_utc": [
+                  "2026-12-08T08:03:36.4393227Z",
+                  "2026-12-08T08:04:34.7380321Z"
+                ]
+              },
+              "rounds": [
+                {
+                  "samples": 15,
+                  "means": {
+                    "container_cpu_percent": 3.95,
+                    "host_cpu_percent": 11.0,
+                    "host_disk_busy_percent": 1.4,
+                    "host_disk_read_bytes_per_second": 79926.6,
+                    "host_disk_write_bytes_per_second": 468042.4
+                  },
+                  "container_block_io": [
+                    "69.5MB / 1.16MB",
+                    "69.5MB / 1.16MB"
+                  ],
+                  "sample_utc": [
+                    "2026-12-08T08:03:36.4393227Z",
+                    "2026-12-08T08:04:04.5770517Z"
+                  ]
+                },
+                {
+                  "samples": 15,
+                  "means": {
+                    "container_cpu_percent": 2.5,
+                    "host_cpu_percent": 15.93,
+                    "host_disk_busy_percent": 1.6,
+                    "host_disk_read_bytes_per_second": 20271.33,
+                    "host_disk_write_bytes_per_second": 252046.33
+                  },
+                  "container_block_io": [
+                    "69.5MB / 1.16MB",
+                    "69.5MB / 1.16MB"
+                  ],
+                  "sample_utc": [
+                    "2026-12-08T08:04:06.5772590Z",
+                    "2026-12-08T08:04:34.7380321Z"
+                  ]
+                }
+              ]
+            }
+          },
+          "rounds": [
+            {
+              "statuses": {
+                "200": 7500
+              },
+              "successful_requests_per_second": 249.7,
+              "successful_latency_ms": {
+                "mean": 16.31,
+                "p50": 18.46,
+                "p95": 28.64
+              },
+              "by_user": {
+                "1": {
+                  "statuses": {
+                    "200": 725
+                  },
+                  "successful_latency_ms": {
+                    "mean": 16.36,
+                    "p50": 18.12,
+                    "p95": 28.87
+                  }
+                },
+                "3": {
+                  "statuses": {
+                    "200": 6775
+                  },
+                  "successful_latency_ms": {
+                    "mean": 16.3,
+                    "p50": 18.5,
+                    "p95": 28.62
+                  }
+                }
+              }
+            },
+            {
+              "statuses": {
+                "200": 7500
+              },
+              "successful_requests_per_second": 249.69,
+              "successful_latency_ms": {
+                "mean": 15.9,
+                "p50": 17.61,
+                "p95": 28.73
+              },
+              "by_user": {
+                "1": {
+                  "statuses": {
+                    "200": 725
+                  },
+                  "successful_latency_ms": {
+                    "mean": 16.19,
+                    "p50": 18.11,
+                    "p95": 28.8
+                  }
+                },
+                "3": {
+                  "statuses": {
+                    "200": 6775
+                  },
+                  "successful_latency_ms": {
+                    "mean": 15.87,
+                    "p50": 17.54,
+                    "p95": 28.72
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "hot-on-c": {
+          "windows": [
+            {
+              "start_utc": "2026-12-08T08:04:41.959592+00:00",
+              "end_utc": "2026-12-08T08:05:11.997415+00:00"
+            },
+            {
+              "start_utc": "2026-12-08T08:05:12.166090+00:00",
+              "end_utc": "2026-12-08T08:05:48.704368+00:00"
+            }
+          ],
+          "statuses": {
+            "200": 14091,
+            "client-saturated": 877,
+            "503": 29,
+            "transport-error": 3
+          },
+          "successful_rps": 215.04,
+          "mean_ms": 24.98,
+          "p95_ms": 51.23,
+          "by_user": {
+            "1": {
+              "requests": 1450,
+              "successful": 1375,
+              "p95_ms": 39.33
+            },
+            "3": {
+              "requests": 13550,
+              "successful": 12716,
+              "p95_ms": 52.11
+            }
+          },
+          "resources": {
+            "shard-a": {
+              "all_rounds": {
+                "samples": 33,
+                "means": {
+                  "container_cpu_percent": 3.19,
+                  "host_cpu_percent": 38.88,
+                  "host_disk_busy_percent": 2.21,
+                  "host_disk_read_bytes_per_second": 156625.88,
+                  "host_disk_write_bytes_per_second": 623866.61
+                },
+                "container_block_io": [
+                  "3.6MB / 1.03MB",
+                  "3.6MB / 1.03MB"
+                ],
+                "sample_utc": [
+                  "2026-12-08T08:04:41.9882743Z",
+                  "2026-12-08T08:05:48.2648464Z"
+                ]
+              },
+              "rounds": [
+                {
+                  "samples": 15,
+                  "means": {
+                    "container_cpu_percent": 4.22,
+                    "host_cpu_percent": 37.93,
+                    "host_disk_busy_percent": 1.93,
+                    "host_disk_read_bytes_per_second": 10853.53,
+                    "host_disk_write_bytes_per_second": 105121.33
+                  },
+                  "container_block_io": [
+                    "3.6MB / 1.03MB",
+                    "3.6MB / 1.03MB"
+                  ],
+                  "sample_utc": [
+                    "2026-12-08T08:04:41.9882743Z",
+                    "2026-12-08T08:05:10.1227637Z"
+                  ]
+                },
+                {
+                  "samples": 18,
+                  "means": {
+                    "container_cpu_percent": 2.34,
+                    "host_cpu_percent": 39.67,
+                    "host_disk_busy_percent": 2.44,
+                    "host_disk_read_bytes_per_second": 278102.83,
+                    "host_disk_write_bytes_per_second": 1056154.33
+                  },
+                  "container_block_io": [
+                    "3.6MB / 1.03MB",
+                    "3.6MB / 1.03MB"
+                  ],
+                  "sample_utc": [
+                    "2026-12-08T08:05:14.1187068Z",
+                    "2026-12-08T08:05:48.2648464Z"
+                  ]
+                }
+              ]
+            },
+            "shard-c": {
+              "all_rounds": {
+                "samples": 27,
+                "means": {
+                  "container_cpu_percent": 9.78,
+                  "host_cpu_percent": 28.81,
+                  "host_disk_busy_percent": 2.26,
+                  "host_disk_read_bytes_per_second": 986218.04,
+                  "host_disk_write_bytes_per_second": 506605.26
+                },
+                "container_block_io": [
+                  "69.5MB / 1.17MB",
+                  "69.5MB / 1.18MB"
+                ],
+                "sample_utc": [
+                  "2026-12-08T08:04:42.7141357Z",
+                  "2026-12-08T08:05:37.3297544Z"
+                ]
+              },
+              "rounds": [
+                {
+                  "samples": 15,
+                  "means": {
+                    "container_cpu_percent": 9.34,
+                    "host_cpu_percent": 19.67,
+                    "host_disk_busy_percent": 2.0,
+                    "host_disk_read_bytes_per_second": 46922.27,
+                    "host_disk_write_bytes_per_second": 396181.8
+                  },
+                  "container_block_io": [
+                    "69.5MB / 1.17MB",
+                    "69.5MB / 1.18MB"
+                  ],
+                  "sample_utc": [
+                    "2026-12-08T08:04:42.7141357Z",
+                    "2026-12-08T08:05:11.8490896Z"
+                  ]
+                },
+                {
+                  "samples": 12,
+                  "means": {
+                    "container_cpu_percent": 10.33,
+                    "host_cpu_percent": 40.25,
+                    "host_disk_busy_percent": 2.58,
+                    "host_disk_read_bytes_per_second": 2160337.75,
+                    "host_disk_write_bytes_per_second": 644634.58
+                  },
+                  "container_block_io": [
+                    "69.5MB / 1.18MB",
+                    "69.5MB / 1.18MB"
+                  ],
+                  "sample_utc": [
+                    "2026-12-08T08:05:13.8436360Z",
+                    "2026-12-08T08:05:37.3297544Z"
+                  ]
+                }
+              ]
+            }
+          },
+          "rounds": [
+            {
+              "statuses": {
+                "200": 7500
+              },
+              "successful_requests_per_second": 249.69,
+              "successful_latency_ms": {
+                "mean": 22.3,
+                "p50": 22.89,
+                "p95": 36.75
+              },
+              "by_user": {
+                "1": {
+                  "statuses": {
+                    "200": 725
+                  },
+                  "successful_latency_ms": {
+                    "mean": 15.85,
+                    "p50": 15.9,
+                    "p95": 30.22
+                  }
+                },
+                "3": {
+                  "statuses": {
+                    "200": 6775
+                  },
+                  "successful_latency_ms": {
+                    "mean": 22.99,
+                    "p50": 23.62,
+                    "p95": 37.07
+                  }
+                }
+              }
+            },
+            {
+              "statuses": {
+                "200": 6591,
+                "client-saturated": 877,
+                "503": 29,
+                "transport-error": 3
+              },
+              "successful_requests_per_second": 180.39,
+              "successful_latency_ms": {
+                "mean": 27.66,
+                "p50": 24.44,
+                "p95": 65.71
+              },
+              "by_user": {
+                "1": {
+                  "statuses": {
+                    "200": 650,
+                    "client-saturated": 70,
+                    "503": 5
+                  },
+                  "successful_latency_ms": {
+                    "mean": 21.09,
+                    "p50": 19.02,
+                    "p95": 48.44
+                  }
+                },
+                "3": {
+                  "statuses": {
+                    "200": 5941,
+                    "client-saturated": 807,
+                    "503": 24,
+                    "transport-error": 3
+                  },
+                  "successful_latency_ms": {
+                    "mean": 28.38,
+                    "p50": 25.34,
+                    "p95": 67.15
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "after_reconnect": {
+      "shard_c_source": {
+        "filename": "shard-c-resources-20261208-170815.csv",
+        "sha256": "cf131231e3a9ff7ce59bf5f5b83055cd7f195196772da568d15c411dbb56e308"
+      },
+      "migration_jobs": [
+        {
+          "job_id": 23,
+          "source": "shardC",
+          "target": "shardA",
+          "phase": "COMPLETED"
+        },
+        {
+          "job_id": 24,
+          "source": "shardA",
+          "target": "shardC",
+          "phase": "COMPLETED"
+        }
+      ],
+      "phases": {
+        "hot-on-a": {
+          "windows": [
+            {
+              "start_utc": "2026-12-08T08:08:34.029558+00:00",
+              "end_utc": "2026-12-08T08:09:04.055263+00:00"
+            },
+            {
+              "start_utc": "2026-12-08T08:09:04.259566+00:00",
+              "end_utc": "2026-12-08T08:09:34.289948+00:00"
+            }
+          ],
+          "statuses": {
+            "200": 14980,
+            "client-saturated": 20
+          },
+          "successful_rps": 249.44,
+          "mean_ms": 12.52,
+          "p95_ms": 28.64,
+          "by_user": {
+            "1": {
+              "requests": 1450,
+              "successful": 1450,
+              "p95_ms": 28.84
+            },
+            "3": {
+              "requests": 13550,
+              "successful": 13530,
+              "p95_ms": 28.61
+            }
+          },
+          "resources": {
+            "shard-a": {
+              "all_rounds": {
+                "samples": 30,
+                "means": {
+                  "container_cpu_percent": 6.71,
+                  "host_cpu_percent": 68.07,
+                  "host_disk_busy_percent": 69.97,
+                  "host_disk_read_bytes_per_second": 145835700.73,
+                  "host_disk_write_bytes_per_second": 57316411.9
+                },
+                "container_block_io": [
+                  "3.6MB / 1.11MB",
+                  "3.6MB / 1.12MB"
+                ],
+                "sample_utc": [
+                  "2026-12-08T08:08:34.1355554Z",
+                  "2026-12-08T08:09:33.7791335Z"
+                ]
+              },
+              "rounds": [
+                {
+                  "samples": 15,
+                  "means": {
+                    "container_cpu_percent": 5.88,
+                    "host_cpu_percent": 67.67,
+                    "host_disk_busy_percent": 39.93,
+                    "host_disk_read_bytes_per_second": 67897852.53,
+                    "host_disk_write_bytes_per_second": 15617515.73
+                  },
+                  "container_block_io": [
+                    "3.6MB / 1.11MB",
+                    "3.6MB / 1.12MB"
+                  ],
+                  "sample_utc": [
+                    "2026-12-08T08:08:34.1355554Z",
+                    "2026-12-08T08:09:02.3544536Z"
+                  ]
+                },
+                {
+                  "samples": 15,
+                  "means": {
+                    "container_cpu_percent": 7.55,
+                    "host_cpu_percent": 68.47,
+                    "host_disk_busy_percent": 100.0,
+                    "host_disk_read_bytes_per_second": 223773548.93,
+                    "host_disk_write_bytes_per_second": 99015308.07
+                  },
+                  "container_block_io": [
+                    "3.6MB / 1.12MB",
+                    "3.6MB / 1.12MB"
+                  ],
+                  "sample_utc": [
+                    "2026-12-08T08:09:04.5523053Z",
+                    "2026-12-08T08:09:33.7791335Z"
+                  ]
+                }
+              ]
+            },
+            "shard-c": {
+              "all_rounds": {
+                "samples": 30,
+                "means": {
+                  "container_cpu_percent": 4.32,
+                  "host_cpu_percent": 17.63,
+                  "host_disk_busy_percent": 1.57,
+                  "host_disk_read_bytes_per_second": 348661.3,
+                  "host_disk_write_bytes_per_second": 238149.6
+                },
+                "container_block_io": [
+                  "69.5MB / 1.26MB",
+                  "69.5MB / 1.26MB"
+                ],
+                "sample_utc": [
+                  "2026-12-08T08:08:35.7680154Z",
+                  "2026-12-08T08:09:33.9855600Z"
+                ]
+              },
+              "rounds": [
+                {
+                  "samples": 15,
+                  "means": {
+                    "container_cpu_percent": 6.02,
+                    "host_cpu_percent": 25.27,
+                    "host_disk_busy_percent": 1.13,
+                    "host_disk_read_bytes_per_second": 563089.6,
+                    "host_disk_write_bytes_per_second": 223525.0
+                  },
+                  "container_block_io": [
+                    "69.5MB / 1.26MB",
+                    "69.5MB / 1.26MB"
+                  ],
+                  "sample_utc": [
+                    "2026-12-08T08:08:35.7680154Z",
+                    "2026-12-08T08:09:03.8247385Z"
+                  ]
+                },
+                {
+                  "samples": 15,
+                  "means": {
+                    "container_cpu_percent": 2.63,
+                    "host_cpu_percent": 10.0,
+                    "host_disk_busy_percent": 2.0,
+                    "host_disk_read_bytes_per_second": 134233.0,
+                    "host_disk_write_bytes_per_second": 252774.2
+                  },
+                  "container_block_io": [
+                    "69.5MB / 1.26MB",
+                    "69.5MB / 1.26MB"
+                  ],
+                  "sample_utc": [
+                    "2026-12-08T08:09:05.8381690Z",
+                    "2026-12-08T08:09:33.9855600Z"
+                  ]
+                }
+              ]
+            }
+          },
+          "rounds": [
+            {
+              "statuses": {
+                "200": 7480,
+                "client-saturated": 20
+              },
+              "successful_requests_per_second": 249.13,
+              "successful_latency_ms": {
+                "mean": 13.18,
+                "p50": 5.34,
+                "p95": 28.67
+              },
+              "by_user": {
+                "1": {
+                  "statuses": {
+                    "200": 725
+                  },
+                  "successful_latency_ms": {
+                    "mean": 14.88,
+                    "p50": 6.13,
+                    "p95": 29.52
+                  }
+                },
+                "3": {
+                  "statuses": {
+                    "200": 6755,
+                    "client-saturated": 20
+                  },
+                  "successful_latency_ms": {
+                    "mean": 12.99,
+                    "p50": 5.3,
+                    "p95": 28.6
+                  }
+                }
+              }
+            },
+            {
+              "statuses": {
+                "200": 7500
+              },
+              "successful_requests_per_second": 249.75,
+              "successful_latency_ms": {
+                "mean": 11.87,
+                "p50": 5.15,
+                "p95": 28.6
+              },
+              "by_user": {
+                "1": {
+                  "statuses": {
+                    "200": 725
+                  },
+                  "successful_latency_ms": {
+                    "mean": 11.44,
+                    "p50": 5.2,
+                    "p95": 28.17
+                  }
+                },
+                "3": {
+                  "statuses": {
+                    "200": 6775
+                  },
+                  "successful_latency_ms": {
+                    "mean": 11.92,
+                    "p50": 5.15,
+                    "p95": 28.61
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "hot-on-c": {
+          "windows": [
+            {
+              "start_utc": "2026-12-08T08:09:40.523428+00:00",
+              "end_utc": "2026-12-08T08:10:10.558669+00:00"
+            },
+            {
+              "start_utc": "2026-12-08T08:10:10.732175+00:00",
+              "end_utc": "2026-12-08T08:10:40.780139+00:00"
+            }
+          ],
+          "statuses": {
+            "200": 14419,
+            "client-saturated": 581
+          },
+          "successful_rps": 240.0,
+          "mean_ms": 30.4,
+          "p95_ms": 65.37,
+          "by_user": {
+            "1": {
+              "requests": 1450,
+              "successful": 1400,
+              "p95_ms": 56.55
+            },
+            "3": {
+              "requests": 13550,
+              "successful": 13019,
+              "p95_ms": 66.05
+            }
+          },
+          "resources": {
+            "shard-a": {
+              "all_rounds": {
+                "samples": 29,
+                "means": {
+                  "container_cpu_percent": 2.24,
+                  "host_cpu_percent": 40.0,
+                  "host_disk_busy_percent": 99.86,
+                  "host_disk_read_bytes_per_second": 125302094.41,
+                  "host_disk_write_bytes_per_second": 145906616.45
+                },
+                "container_block_io": [
+                  "3.6MB / 1.13MB",
+                  "3.6MB / 1.13MB"
+                ],
+                "sample_utc": [
+                  "2026-12-08T08:09:41.8005316Z",
+                  "2026-12-08T08:10:38.9679820Z"
+                ]
+              },
+              "rounds": [
+                {
+                  "samples": 14,
+                  "means": {
+                    "container_cpu_percent": 1.02,
+                    "host_cpu_percent": 52.21,
+                    "host_disk_busy_percent": 100.0,
+                    "host_disk_read_bytes_per_second": 134096813.57,
+                    "host_disk_write_bytes_per_second": 140515359.5
+                  },
+                  "container_block_io": [
+                    "3.6MB / 1.13MB",
+                    "3.6MB / 1.13MB"
+                  ],
+                  "sample_utc": [
+                    "2026-12-08T08:09:41.8005316Z",
+                    "2026-12-08T08:10:07.9020341Z"
+                  ]
+                },
+                {
+                  "samples": 15,
+                  "means": {
+                    "container_cpu_percent": 3.37,
+                    "host_cpu_percent": 28.6,
+                    "host_disk_busy_percent": 99.73,
+                    "host_disk_read_bytes_per_second": 117093689.87,
+                    "host_disk_write_bytes_per_second": 150938456.27
+                  },
+                  "container_block_io": [
+                    "3.6MB / 1.13MB",
+                    "3.6MB / 1.13MB"
+                  ],
+                  "sample_utc": [
+                    "2026-12-08T08:10:10.9178310Z",
+                    "2026-12-08T08:10:38.9679820Z"
+                  ]
+                }
+              ]
+            },
+            "shard-c": {
+              "all_rounds": {
+                "samples": 29,
+                "means": {
+                  "container_cpu_percent": 7.59,
+                  "host_cpu_percent": 16.0,
+                  "host_disk_busy_percent": 1.66,
+                  "host_disk_read_bytes_per_second": 23914.79,
+                  "host_disk_write_bytes_per_second": 182405.55
+                },
+                "container_block_io": [
+                  "69.5MB / 1.27MB",
+                  "69.5MB / 1.28MB"
+                ],
+                "sample_utc": [
+                  "2026-12-08T08:09:41.9840662Z",
+                  "2026-12-08T08:10:39.1994476Z"
+                ]
+              },
+              "rounds": [
+                {
+                  "samples": 15,
+                  "means": {
+                    "container_cpu_percent": 6.65,
+                    "host_cpu_percent": 15.27,
+                    "host_disk_busy_percent": 1.67,
+                    "host_disk_read_bytes_per_second": 0.0,
+                    "host_disk_write_bytes_per_second": 113583.87
+                  },
+                  "container_block_io": [
+                    "69.5MB / 1.27MB",
+                    "69.5MB / 1.28MB"
+                  ],
+                  "sample_utc": [
+                    "2026-12-08T08:09:41.9840662Z",
+                    "2026-12-08T08:10:10.0885919Z"
+                  ]
+                },
+                {
+                  "samples": 14,
+                  "means": {
+                    "container_cpu_percent": 8.59,
+                    "host_cpu_percent": 16.79,
+                    "host_disk_busy_percent": 1.64,
+                    "host_disk_read_bytes_per_second": 49537.79,
+                    "host_disk_write_bytes_per_second": 256143.07
+                  },
+                  "container_block_io": [
+                    "69.5MB / 1.28MB",
+                    "69.5MB / 1.28MB"
+                  ],
+                  "sample_utc": [
+                    "2026-12-08T08:10:12.0851692Z",
+                    "2026-12-08T08:10:39.1994476Z"
+                  ]
+                }
+              ]
+            }
+          },
+          "rounds": [
+            {
+              "statuses": {
+                "200": 7488,
+                "client-saturated": 12
+              },
+              "successful_requests_per_second": 249.31,
+              "successful_latency_ms": {
+                "mean": 24.61,
+                "p50": 21.87,
+                "p95": 45.99
+              },
+              "by_user": {
+                "1": {
+                  "statuses": {
+                    "200": 723,
+                    "client-saturated": 2
+                  },
+                  "successful_latency_ms": {
+                    "mean": 19.5,
+                    "p50": 16.1,
+                    "p95": 46.08
+                  }
+                },
+                "3": {
+                  "statuses": {
+                    "200": 6765,
+                    "client-saturated": 10
+                  },
+                  "successful_latency_ms": {
+                    "mean": 25.16,
+                    "p50": 22.43,
+                    "p95": 45.97
+                  }
+                }
+              }
+            },
+            {
+              "statuses": {
+                "200": 6931,
+                "client-saturated": 569
+              },
+              "successful_requests_per_second": 230.68,
+              "successful_latency_ms": {
+                "mean": 36.19,
+                "p50": 21.64,
+                "p95": 84.75
+              },
+              "by_user": {
+                "1": {
+                  "statuses": {
+                    "200": 677,
+                    "client-saturated": 48
+                  },
+                  "successful_latency_ms": {
+                    "mean": 28.29,
+                    "p50": 16.0,
+                    "p95": 67.01
+                  }
+                },
+                "3": {
+                  "statuses": {
+                    "200": 6254,
+                    "client-saturated": 521
+                  },
+                  "successful_latency_ms": {
+                    "mean": 37.05,
+                    "p50": 22.26,
+                    "p95": 86.12
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

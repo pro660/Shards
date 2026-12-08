@@ -2,7 +2,7 @@
 
 사용자 ID를 해시해 주문을 16개 버킷으로 나누고, 서비스 실행 중에 버킷 단위로 주문을 다른 PostgreSQL 샤드로 옮기는 데이터베이스 캡스톤 프로젝트다. 처음에는 A가 버킷 0~7, B가 8~15를 담당하고 C는 비어 있다. 주문 번호와 버킷 번호를 유지한 채 담당 샤드를 변경할 수 있다.
 
-두 대의 Windows PC로 재배치를 검증했다. 한 PC에서 Spring Boot, React, 메타 DB, 샤드 A·B를 실행하고 다른 PC에서 샤드 C를 실행했다. 사용자 3과 10의 주문이 담긴 버킷 05를 A에서 C로 옮긴 뒤, 양쪽 PostgreSQL에서 실제 저장 위치를 확인했다. [시연 순서와 명령](docs/demo.md) · [로컬 성능 측정](docs/performance.md) · [백엔드 운영 가이드](docs/backend-operations.md) · [초기 기획서](docs/project-plan.md)
+두 대의 Windows PC로 재배치를 검증했다. 한 PC에서 Spring Boot, React, 메타 DB, 샤드 A·B를 실행하고 다른 PC에서 샤드 C를 실행했다. 사용자 3과 10의 주문이 담긴 버킷 05를 A에서 C로 옮긴 뒤 양쪽 PostgreSQL에서 실제 저장 위치를 확인했다. [최종 발표 순서](docs/demo.md#최종-발표-순서) · [성능 측정](docs/performance.md) · [백엔드 운영 가이드](docs/backend-operations.md) · [초기 기획서](docs/project-plan.md)
 
 ## 개발 환경
 
@@ -20,7 +20,7 @@
 | [order](src/main/java/com/example/shards/order), [sharding](src/main/java/com/example/shards/sharding) | 주문 API, 사용자 ID 해시, 버킷의 현재 샤드로 연결 |
 | [meta](src/main/java/com/example/shards/meta), [migration](src/main/java/com/example/shards/migration) | 메타 DB 매핑, 재배치 작업과 단계별 실행 |
 | `db/` | PostgreSQL 스키마와 초기 버킷 매핑 |
-| `frontend/` | 샤드 현황판, 버킷 재배치, 주문 생성, SQL 터미널 |
+| `frontend/` | 샤드 현황판, 버킷 재배치, 주문 생성, SQL 터미널, 성능 비교 |
 | `scripts/` | 백업·복원, 장애 수집, 배치 검증과 요청 측정 |
 
 일반 주문 요청은 `사용자 ID → 해시로 버킷 번호 계산 → 메타 DB에서 소유자 조회 → 담당 샤드의 orders 테이블` 순서로 처리한다. 같은 버킷 안에서도 사용자별 목록은 `user_id`로 구분한다. 메타 DB는 모든 경로가 공유하는 단일 지점이어서 메타 DB가 중단되면 각 샤드가 실행 중이어도 주문 라우팅이 멈춘다.
@@ -72,6 +72,8 @@ Gradle은 현재 매핑으로 테스트를 다시 실행하고 JAR를 만든다.
 
 샤드 C PC에는 [별도 PC의 C](docs/backend-operations.md#별도-pc의-c)에 따라 컨테이너를 준비한다. 앱 PC에서는 프로젝트 루트의 `.env`에 `SHARD_C_DB_HOST`로 상대 PC의 LAN IPv4, `SHARD_C_DB_PORT`로 `15435`를 지정한다. `SHARD_C_DB_NAME`, `SHARD_C_DB_USER`, `SHARD_C_DB_PASSWORD`는 양쪽에서 맞춘다.
 
+시연 장소에서 핫스팟으로 바꿨다면 두 PC의 현재 IPv4를 다시 확인한다. 주소가 달라지면 위 접속 설정과 C PC의 `SHARD_C_BIND_IP`, 방화벽의 허용 주소, pgAdmin의 C 등록 주소를 갱신한다. [발표 직전 준비](docs/demo.md#발표-직전-준비)
+
 앱 PC의 프로젝트 루트에서 메타 DB와 A·B를 켜고 C 연결 테스트를 실행한다.
 
 ```powershell
@@ -121,4 +123,5 @@ npm run dev
 - **재배치** · `PENDING → COPYING → VERIFYING → SWITCHING → CLEANING → COMPLETED` 순으로 진행한다. 복사 중에는 출발 샤드가 읽기를 담당하고 해당 버킷의 쓰기를 일시 제한한다. 검증 후 소유자가 바뀌면 도착 샤드가 읽기·쓰기를 맡는다. 전체 주문 수는 각 버킷의 현재 소유자에서만 집계한다. [단계별 시연과 물리 위치 확인](docs/demo.md#브라우저-재배치)
 - **두 PC 검증** · 작업 14에서 버킷 05의 주문 2건을 A에서 원격 C로 이동했다. 버킷 버전은 1에서 2가 됐고, 완료 뒤 A에는 0건, C에는 2건이 있었다. Spring으로 같은 주문을 다시 읽었고 재배치 동안 전체 주문 수는 8건이었다. [원격 C 검증 결과](docs/demo.md#별도-pc의-샤드-c-검증-결과)
 - **백업·장애 대응** · 로컬 폴더를 외장하드 대용으로 사용한다. 정상 시점의 네 DB를 한 세트로 백업하고 별도 DB에 복원해 매핑·건수·주문 내용을 대조한다. 장애 시에는 앱 로그와 접근 가능한 DB의 덤프를 별도로 수집한다. [백업·복원과 장애 시연](docs/demo.md#백업과-장애-대응)
-- **성능** · 한 PC의 PostgreSQL 컨테이너 네 개로 같은 주문 목록을 구간별 1,000회 조회했다. 전체 p95는 이동 전 29.64 ms, 복사 직후 29.43 ms, 완료 후 27.57 ms였다. 별도 장비로 C를 분리했을 때의 네트워크 비용과 성능은 추가 측정 대상이다. [측정 조건과 결과](docs/performance.md)
+- **성능** · 같은 주문 조회를 `A·B만 사용`, `로컬 C`, `원격 C`에서 각각 1,000건씩 실행했다. 전체 p95는 각각 **31.93 ms**, **31.02 ms**, **38.59 ms**였고, 세 구성 모두 실패율은 0%였다. **Performance comparison**에서 이 결과를 바로 확인할 수 있으며 새 실측 JSON도 불러올 수 있다. [측정 조건과 실측 결과](docs/performance.md#2026년-12월-8일-세-구성-실측)
+- **부하 분담** · 초당 250건을 예약한 실험에서 버킷 05를 원격 C로 옮긴 뒤 A 컨테이너 평균 CPU는 **6.71% → 2.24%**, C는 **4.32% → 7.59%**였다. A에 남은 사용자의 p95는 **28.84 → 56.55 ms**로 늘었다. 두 PC가 맡은 DB 작업의 변화와 조회 지연은 실험 조건과 함께 비교한다. [양쪽 PC 자원 사용률](docs/performance.md#연결-회복-후-재측정)
