@@ -11,8 +11,8 @@
 | 역할 | Spring Boot, 부하 생성기, 메타 DB와 A·B. 로컬 C 실험에서는 C도 실행 | Docker Desktop에서 PostgreSQL 샤드 C 실행 |
 | CPU | Intel Core Ultra 7 258V (8코어·8스레드) | 11세대 Intel Core i7-1195G7 @ 2.90 GHz |
 | RAM | 31.5 GiB | 16 GB |
-| GPU | — | Intel Iris Xe Graphics (표시 메모리 128 MB) |
-| 저장소 표시 용량 | — | 954 GB |
+| GPU | Intel(R) Arc(TM) 140V GPU(16GB) | Intel Iris Xe Graphics (표시 메모리 128 MB) |
+| 저장소 표시 용량 | 477 GB | 954 GB |
 
 원격 C 연결에는 Wi-Fi를 사용했다. 당시 핫스팟 사용 여부는 기록하지 않았다.
 
