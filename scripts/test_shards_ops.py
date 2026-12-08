@@ -6,7 +6,7 @@ from unittest.mock import patch
 
 from pg_ops import OperationError, write_json
 from shards_backup import FILES, HASH_RULE, check_set, fingerprint
-from shards_experiment import measure, percentile
+from shards_experiment import measure, measurement_output, percentile, request_stats
 from shards_incident import application_events
 
 
@@ -55,6 +55,13 @@ class IncidentLogTest(unittest.TestCase):
 
 
 class MeasurementTest(unittest.TestCase):
+    def test_allows_the_project_measurement_archive(self):
+        workspace = Path(__file__).resolve().parent.parent
+        output = workspace / ".local" / "measurements" / "test-report.json"
+        self.assertEqual(measurement_output(output), output)
+        with self.assertRaisesRegex(OperationError, "outside the project"):
+            measurement_output(workspace / "test-report.json")
+
     def test_separates_moved_user_results_from_control_user_and_includes_failures(self):
         args = SimpleNamespace(url="http://127.0.0.1:8080", label="test", users=[3, 101],
                                samples=12, workers=2, seed=42)
@@ -65,14 +72,23 @@ class MeasurementTest(unittest.TestCase):
         moved, control = report["by_user"]["3"], report["by_user"]["101"]
         self.assertEqual(moved["error_rate"], 1)
         self.assertIsNone(moved["successful_latency_ms"]["p50"])
+        self.assertIsNone(moved["successful_latency_ms"]["mean"])
         self.assertEqual(control["error_rate"], 0)
         self.assertEqual(control["latency_ms"]["p95"], 5.0)
+        self.assertEqual(control["successful_latency_ms"]["mean"], 5.0)
+        self.assertLess(report["successful_requests_per_second"], report["requests_per_second"])
         self.assertEqual(report["statuses"], {"503": moved["requests"], "200": control["requests"]})
         self.assertEqual(moved["requests"] + control["requests"], args.samples)
 
     def test_handles_empty_samples_and_nearest_rank(self):
         self.assertIsNone(percentile([], .95))
         self.assertEqual(percentile(list(range(1, 101)), .95), 95)
+
+    def test_counts_unstarted_requests_as_errors_without_timing_them(self):
+        report = request_stats([("client-saturated", 0.0), ("200", 16.0)])
+        self.assertEqual(report["statuses"], {"client-saturated": 1, "200": 1})
+        self.assertEqual(report["error_rate"], .5)
+        self.assertEqual(report["latency_ms"]["mean"], 16.0)
 
 
 if __name__ == "__main__":
