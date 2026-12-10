@@ -16,7 +16,9 @@ param(
 
     [string]$OutputPath,
 
-    [switch]$IncludeDatabaseStats
+    [switch]$IncludeDatabaseStats,
+
+    [switch]$IncludeContainerCounters
 )
 
 $ErrorActionPreference = 'Stop'
@@ -51,6 +53,11 @@ FROM pg_stat_database
 WHERE datname = current_database();
 "@
 
+$cgroupFiles = @('cpu.stat', 'memory.current', 'memory.stat', 'io.stat') |
+    ForEach-Object { "/sys/fs/cgroup/$_" }
+$hostMemoryTotal = [long](Get-CimInstance -ClassName Win32_OperatingSystem).TotalVisibleMemorySize * 1024
+if ($hostMemoryTotal -le 0) { throw 'Installed Windows memory is unavailable.' }
+
 Write-Output "Collecting $($Service -join ', ') on $env:COMPUTERNAME. Output: $destination"
 $culture = [Globalization.CultureInfo]::InvariantCulture
 $timer = [Diagnostics.Stopwatch]::StartNew()
@@ -67,8 +74,9 @@ while ($timer.Elapsed.TotalSeconds -lt $DurationSeconds) {
     }
     $cpu = Get-CimInstance Win32_PerfFormattedData_PerfOS_Processor -Filter "Name='_Total'"
     $disk = Get-CimInstance Win32_PerfFormattedData_PerfDisk_PhysicalDisk -Filter "Name='_Total'"
+    $memory = Get-CimInstance Win32_PerfFormattedData_PerfOS_Memory
     $hostAt = [DateTime]::UtcNow.ToString('o', $culture)
-    if (-not $cpu -or -not $disk) { throw 'Windows CPU or disk counters are unavailable.' }
+    if (-not $cpu -or -not $disk -or -not $memory) { throw 'Windows resource counters are unavailable.' }
 
     $rows = foreach ($name in $containers.Keys) {
         $id = $containers[$name]
@@ -87,6 +95,35 @@ while ($timer.Elapsed.TotalSeconds -lt $DurationSeconds) {
             host_disk_read_bytes_per_second = $disk.DiskReadBytesPersec
             host_disk_write_bytes_per_second = $disk.DiskWriteBytesPersec
             host_sampled_at_utc = $hostAt
+            container_memory_usage = $stats.MemUsage
+            host_memory_used_bytes = $hostMemoryTotal - [long]$memory.AvailableBytes
+            host_memory_total_bytes = $hostMemoryTotal
+        }
+        if ($IncludeContainerCounters) {
+            # Linux cgroup v2 counters retain their original precision for before/after comparisons.
+            $counterLines = @(docker exec $id cat @cgroupFiles)
+            $counterAt = [DateTime]::UtcNow.ToString('o', $culture)
+            if ($LASTEXITCODE -ne 0) { throw "Linux cgroup v2 counters are unavailable for $name." }
+            $counterText = $counterLines -join "`n"
+            $cpuCounter = [regex]::Match($counterText, '(?m)^usage_usec\s+([0-9]+)$')
+            $memoryCounter = [regex]::Match($counterText, '(?m)^([0-9]+)$')
+            $inactiveFile = [regex]::Match($counterText, '(?m)^inactive_file\s+([0-9]+)$')
+            if (-not ($cpuCounter.Success -and $memoryCounter.Success -and $inactiveFile.Success)) {
+                throw "CPU or memory counters are missing for $name."
+            }
+            $readBytes = 0L
+            $writeBytes = 0L
+            $reads = [regex]::Matches($counterText, '\brbytes=([0-9]+)')
+            foreach ($value in $reads) { $readBytes += [long]$value.Groups[1].Value }
+            foreach ($value in [regex]::Matches($counterText, '\bwbytes=([0-9]+)')) {
+                $writeBytes += [long]$value.Groups[1].Value
+            }
+            $row.container_counter_sampled_at_utc = $counterAt
+            $row.container_cpu_total_microseconds = [long]$cpuCounter.Groups[1].Value
+            $row.container_memory_working_set_bytes = [math]::Max(0L, [long]$memoryCounter.Groups[1].Value - [long]$inactiveFile.Groups[1].Value)
+            $row.container_disk_read_total_bytes = $readBytes
+            $row.container_disk_write_total_bytes = $writeBytes
+            $row.container_disk_device_count = $reads.Count
         }
         if ($IncludeDatabaseStats) {
             $dbJson = $dbQuery | docker exec -i $id sh -c 'exec psql -XAt -v ON_ERROR_STOP=1 -U $POSTGRES_USER -d $POSTGRES_DB'
