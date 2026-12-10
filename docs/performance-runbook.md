@@ -230,3 +230,11 @@ Matplotlib과 맑은 고딕 또는 Noto Sans CJK KR이 설치되어 있으면, �
 ```powershell
 python scripts/render-k6-pool-report.py docs/measurements/2026-12-10-k6-meta-pool.json docs/images
 ```
+
+## 원격 C 실험 차트 재생성
+
+저장소 루트에서 원격 k6 집계를 사용해 흑백 차트 세 개를 생성한다. 실선은 메타 풀 3개, 점선은 16개다.
+
+```powershell
+python scripts/render-k6-remote-pool-report.py docs/measurements/2026-12-10-k6-remote-meta-pool.json docs/images
+```
