@@ -71,6 +71,8 @@ for (const { userId } of users) {
 let nextStart = config.warmupSeconds + config.graceSeconds + 1;
 for (const rate of rates) {
     for (let repetition = 1; repetition <= config.repetitions; repetition++) {
+        const combinedLatency = `r${rate}_n${repetition}_latency`;
+        const roundTrend = new Trend(combinedLatency, true);
         const names = users.map(({ userId }) => {
             const name = `r${rate}_n${repetition}_u${userId}`;
             addScenario(name, userId, rate, nextStart, config.stageSeconds);
@@ -78,13 +80,16 @@ for (const rate of rates) {
                 completed: new Counter(`${name}_completed`),
                 successful: new Counter(`${name}_successful`),
                 latency: new Trend(`${name}_latency`, true),
+                roundTrend,
+                transportErrors: new Counter(`${name}_transport_errors`),
+                unavailable: new Counter(`${name}_http_503`),
                 startTime: new Gauge(`${name}_start_time`),
             };
             // 시나리오별 미전송 건수를 요약에 포함시킵니다. 성능 통과 여부는 아래에서 판정합니다.
             thresholds[`dropped_iterations{scenario:${name}}`] = ['count>=0'];
             return name;
         });
-        rounds.push({ rate, repetition, names });
+        rounds.push({ rate, repetition, names, combinedLatency });
         nextStart += config.stageSeconds + config.graceSeconds + 1;
     }
 }
@@ -93,7 +98,7 @@ export const options = {
     scenarios,
     thresholds,
     discardResponseBodies: true,
-    summaryTrendStats: ['p(95)'],
+    summaryTrendStats: ['avg', 'p(50)', 'p(95)'],
     maxRedirects: 0,
 };
 
@@ -166,6 +171,11 @@ export default function () {
     stats.successful.add(response.status === 200 ? 1 : 0);
     if (response.status === 200) {
         stats.latency.add(elapsed);
+        stats.roundTrend.add(elapsed);
+    } else if (response.status === 0) {
+        stats.transportErrors.add(1);
+    } else if (response.status === 503) {
+        stats.unavailable.add(1);
     }
 }
 
@@ -190,7 +200,10 @@ function summarizeRound(round, metrics) {
         const completed = metrics[`${name}_completed`]?.values.count ?? 0;
         const successful = metrics[`${name}_successful`]?.values.count ?? 0;
         const dropped = metrics[`dropped_iterations{scenario:${name}}`]?.values.count ?? 0;
-        const p95Ms = successful ? metrics[`${name}_latency`]?.values['p(95)'] ?? null : null;
+        const latency = metrics[`${name}_latency`]?.values;
+        const p95Ms = latency?.['p(95)'] ?? null;
+        const transportErrors = metrics[`${name}_transport_errors`]?.values.count ?? 0;
+        const unavailable = metrics[`${name}_http_503`]?.values.count ?? 0;
         const started = metrics[`${name}_start_time`]?.values.value;
         // k6가 종료 경계에서 추가로 예약한 요청도 분모에 넣습니다.
         const scheduled = Math.max(targetRequests, completed + dropped);
@@ -204,16 +217,26 @@ function summarizeRound(round, metrics) {
             successful,
             dropped,
             otherUncompleted: scheduled - completed - dropped,
+            transportErrors,
+            unavailable,
+            otherHttpErrors: completed - successful - transportErrors - unavailable,
+            averageMs: latency?.avg ?? null,
+            p50Ms: latency?.['p(50)'] ?? null,
             p95Ms,
             successPercent,
             passed: p95Ms !== null && p95Ms <= config.p95LimitMs
                 && successful * 100 >= scheduled * config.minSuccessPercent,
         };
     });
+    const latency = metrics[round.combinedLatency]?.values;
     return {
         rate: round.rate,
         repetition: round.repetition,
         users: results,
+        averageMs: latency?.avg ?? null,
+        p50Ms: latency?.['p(50)'] ?? null,
+        p95Ms: latency?.['p(95)'] ?? null,
+        completedRps: results.reduce((total, user) => total + user.completed, 0) / config.stageSeconds,
         successfulRps: results.reduce((total, user) => total + user.successful, 0) / config.stageSeconds,
         passed: results.every(user => user.passed),
     };

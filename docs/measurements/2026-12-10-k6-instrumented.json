@@ -1,0 +1,5795 @@
+{
+  "site": "single Windows PC; k6, Spring Boot, metadata and active shards share the host",
+  "backendCommit": "a77e531080f1856a8fd5cab97c2c787ba7ff2591",
+  "k6": "k6.exe v2.4.0 (commit/dd9395906d, go1.26.11, windows/amd64)",
+  "hardware": {
+    "cpu": "Intel(R) Core(TM) Ultra 7 258V",
+    "dockerCoresAndRamBytes": "8 16508383232"
+  },
+  "postgres": {
+    "A": "18.7 (Debian 18.7-1.pgdg13+5)",
+    "B": "18.7 (Debian 18.7-1.pgdg13+5)",
+    "C": "18.7 (Debian 18.7-1.pgdg13+5)",
+    "Meta": "18.7 (Debian 18.7-1.pgdg13+5)"
+  },
+  "orderCounts": {
+    "user101": 1,
+    "user3": 6,
+    "user1": 6
+  },
+  "workload": {
+    "users": [
+      {
+        "userId": 1,
+        "bucketId": 3
+      },
+      {
+        "userId": 3,
+        "bucketId": 5
+      }
+    ],
+    "rates": [
+      100,
+      200,
+      300,
+      400,
+      500,
+      750,
+      1000
+    ],
+    "stageSeconds": 15,
+    "repetitions": 3,
+    "vusPerUser": 32,
+    "warmupSeconds": 5,
+    "warmupRate": 100,
+    "graceSeconds": 6,
+    "requestTimeout": "5s",
+    "p95LimitMs": 50,
+    "minSuccessPercent": 99
+  },
+  "telemetryIntervalSeconds": 3,
+  "migration": {
+    "bucketId": 5,
+    "phaseHistory": [
+      "PENDING",
+      "COPYING",
+      "COPYING",
+      "VERIFYING",
+      "SWITCHING",
+      "CLEANING",
+      "CLEANING",
+      "COMPLETED"
+    ],
+    "rowCounts": {
+      "A05Before": 6,
+      "A05After": 0,
+      "C05After": 6
+    },
+    "user101ControlMatches": true,
+    "measuredOrdersMatch": true
+  },
+  "phases": [
+    {
+      "phase": "before",
+      "buckets": [
+        {
+          "bucketId": 3,
+          "owner": "shardA",
+          "version": 1
+        },
+        {
+          "owner": "shardA",
+          "version": 1,
+          "bucketId": 5
+        }
+      ],
+      "rounds": [
+        {
+          "rate": 100,
+          "repetition": 1,
+          "users": [
+            {
+              "userId": 1,
+              "startedAtUtc": "2026-12-10T05:38:12.239Z",
+              "targetRequests": 750,
+              "scheduled": 750,
+              "completed": 750,
+              "successful": 750,
+              "dropped": 0,
+              "otherUncompleted": 0,
+              "transportErrors": 0,
+              "unavailable": 0,
+              "otherHttpErrors": 0,
+              "averageMs": 4.976,
+              "p50Ms": 5,
+              "p95Ms": 8,
+              "successPercent": 100,
+              "passed": true
+            },
+            {
+              "userId": 3,
+              "startedAtUtc": "2026-12-10T05:38:12.239Z",
+              "targetRequests": 750,
+              "scheduled": 751,
+              "completed": 751,
+              "successful": 751,
+              "dropped": 0,
+              "otherUncompleted": 0,
+              "transportErrors": 0,
+              "unavailable": 0,
+              "otherHttpErrors": 0,
+              "averageMs": 4.978695073235686,
+              "p50Ms": 4,
+              "p95Ms": 8,
+              "successPercent": 100,
+              "passed": true
+            }
+          ],
+          "averageMs": 4.977348434377082,
+          "p50Ms": 4,
+          "p95Ms": 8,
+          "completedRps": 100.06666666666666,
+          "successfulRps": 100.06666666666666,
+          "passed": true,
+          "telemetry": {
+            "host": {
+              "cpuPercent": 53.6,
+              "diskBusyPercent": 2.4,
+              "diskReadMBps": 0.0130096,
+              "diskWriteMBps": 0.2620736,
+              "samples": 5
+            },
+            "services": {
+              "meta-db": {
+                "dockerSamples": 5,
+                "databaseSamples": 5,
+                "cpuPercent": 5.494,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 534.7692307692307,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 102.38461538461539
+              },
+              "shard-a": {
+                "dockerSamples": 5,
+                "databaseSamples": 5,
+                "cpuPercent": 3.8980000000000006,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 302.61538461538464,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 102.46153846153847
+              },
+              "shard-b": {
+                "dockerSamples": 5,
+                "databaseSamples": 5,
+                "cpuPercent": 2.1260000000000003,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 99.84615384615384,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 1.0769230769230769
+              }
+            }
+          },
+          "telemetryWindowUtc": [
+            "2026-12-10T05:38:12.239000+00:00",
+            "2026-12-10T05:38:27.239000+00:00"
+          ]
+        },
+        {
+          "rate": 100,
+          "repetition": 2,
+          "users": [
+            {
+              "userId": 1,
+              "startedAtUtc": "2026-12-10T05:38:34.240Z",
+              "targetRequests": 750,
+              "scheduled": 750,
+              "completed": 750,
+              "successful": 750,
+              "dropped": 0,
+              "otherUncompleted": 0,
+              "transportErrors": 0,
+              "unavailable": 0,
+              "otherHttpErrors": 0,
+              "averageMs": 4.728,
+              "p50Ms": 4,
+              "p95Ms": 7,
+              "successPercent": 100,
+              "passed": true
+            },
+            {
+              "userId": 3,
+              "startedAtUtc": "2026-12-10T05:38:34.240Z",
+              "targetRequests": 750,
+              "scheduled": 751,
+              "completed": 751,
+              "successful": 751,
+              "dropped": 0,
+              "otherUncompleted": 0,
+              "transportErrors": 0,
+              "unavailable": 0,
+              "otherHttpErrors": 0,
+              "averageMs": 4.707057256990679,
+              "p50Ms": 4,
+              "p95Ms": 7.5,
+              "successPercent": 100,
+              "passed": true
+            }
+          ],
+          "averageMs": 4.717521652231845,
+          "p50Ms": 4,
+          "p95Ms": 7,
+          "completedRps": 100.06666666666666,
+          "successfulRps": 100.06666666666666,
+          "passed": true,
+          "telemetry": {
+            "host": {
+              "cpuPercent": 44.8,
+              "diskBusyPercent": 2.0,
+              "diskReadMBps": 0.0,
+              "diskWriteMBps": 0.1276572,
+              "samples": 5
+            },
+            "services": {
+              "meta-db": {
+                "dockerSamples": 5,
+                "databaseSamples": 5,
+                "cpuPercent": 7.382,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 515.1666666666666,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 102.91666666666667
+              },
+              "shard-a": {
+                "dockerSamples": 5,
+                "databaseSamples": 5,
+                "cpuPercent": 2.8579999999999997,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 300.3333333333333,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 98.16666666666667
+              },
+              "shard-b": {
+                "dockerSamples": 5,
+                "databaseSamples": 5,
+                "cpuPercent": 3.8899999999999997,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 99.84615384615384,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 1.0769230769230769
+              }
+            }
+          },
+          "telemetryWindowUtc": [
+            "2026-12-10T05:38:34.240000+00:00",
+            "2026-12-10T05:38:49.240000+00:00"
+          ]
+        },
+        {
+          "rate": 100,
+          "repetition": 3,
+          "users": [
+            {
+              "userId": 1,
+              "startedAtUtc": "2026-12-10T05:38:56.240Z",
+              "targetRequests": 750,
+              "scheduled": 751,
+              "completed": 751,
+              "successful": 751,
+              "dropped": 0,
+              "otherUncompleted": 0,
+              "transportErrors": 0,
+              "unavailable": 0,
+              "otherHttpErrors": 0,
+              "averageMs": 4.203728362183755,
+              "p50Ms": 4,
+              "p95Ms": 6,
+              "successPercent": 100,
+              "passed": true
+            },
+            {
+              "userId": 3,
+              "startedAtUtc": "2026-12-10T05:38:56.240Z",
+              "targetRequests": 750,
+              "scheduled": 751,
+              "completed": 751,
+              "successful": 751,
+              "dropped": 0,
+              "otherUncompleted": 0,
+              "transportErrors": 0,
+              "unavailable": 0,
+              "otherHttpErrors": 0,
+              "averageMs": 4.206391478029294,
+              "p50Ms": 4,
+              "p95Ms": 6,
+              "successPercent": 100,
+              "passed": true
+            }
+          ],
+          "averageMs": 4.205059920106525,
+          "p50Ms": 4,
+          "p95Ms": 6,
+          "completedRps": 100.13333333333334,
+          "successfulRps": 100.13333333333334,
+          "passed": true,
+          "telemetry": {
+            "host": {
+              "cpuPercent": 36.4,
+              "diskBusyPercent": 2.0,
+              "diskReadMBps": 0.050423800000000005,
+              "diskWriteMBps": 0.113427,
+              "samples": 5
+            },
+            "services": {
+              "meta-db": {
+                "dockerSamples": 4,
+                "databaseSamples": 5,
+                "cpuPercent": 4.64,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 498.0,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 94.08333333333333
+              },
+              "shard-a": {
+                "dockerSamples": 4,
+                "databaseSamples": 4,
+                "cpuPercent": 4.1975,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 276.0,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 90.88888888888889
+              },
+              "shard-b": {
+                "dockerSamples": 4,
+                "databaseSamples": 5,
+                "cpuPercent": 2.6725,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 115.18181818181819,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 1.1818181818181819
+              }
+            }
+          },
+          "telemetryWindowUtc": [
+            "2026-12-10T05:38:56.240000+00:00",
+            "2026-12-10T05:39:11.240000+00:00"
+          ]
+        },
+        {
+          "rate": 200,
+          "repetition": 1,
+          "users": [
+            {
+              "userId": 1,
+              "startedAtUtc": "2026-12-10T05:39:18.240Z",
+              "targetRequests": 1500,
+              "scheduled": 1501,
+              "completed": 1501,
+              "successful": 1501,
+              "dropped": 0,
+              "otherUncompleted": 0,
+              "transportErrors": 0,
+              "unavailable": 0,
+              "otherHttpErrors": 0,
+              "averageMs": 3.9013990672884744,
+              "p50Ms": 4,
+              "p95Ms": 5,
+              "successPercent": 100,
+              "passed": true
+            },
+            {
+              "userId": 3,
+              "startedAtUtc": "2026-12-10T05:39:18.240Z",
+              "targetRequests": 1500,
+              "scheduled": 1500,
+              "completed": 1500,
+              "successful": 1500,
+              "dropped": 0,
+              "otherUncompleted": 0,
+              "transportErrors": 0,
+              "unavailable": 0,
+              "otherHttpErrors": 0,
+              "averageMs": 3.9,
+              "p50Ms": 4,
+              "p95Ms": 5,
+              "successPercent": 100,
+              "passed": true
+            }
+          ],
+          "averageMs": 3.9006997667444185,
+          "p50Ms": 4,
+          "p95Ms": 5,
+          "completedRps": 200.06666666666666,
+          "successfulRps": 200.06666666666666,
+          "passed": true,
+          "telemetry": {
+            "host": {
+              "cpuPercent": 45.6,
+              "diskBusyPercent": 2.0,
+              "diskReadMBps": 0.0583534,
+              "diskWriteMBps": 0.09717819999999999,
+              "samples": 5
+            },
+            "services": {
+              "meta-db": {
+                "dockerSamples": 5,
+                "databaseSamples": 5,
+                "cpuPercent": 7.372,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 924.25,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 203.83333333333334
+              },
+              "shard-a": {
+                "dockerSamples": 5,
+                "databaseSamples": 5,
+                "cpuPercent": 4.668,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 517.25,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 202.83333333333334
+              },
+              "shard-b": {
+                "dockerSamples": 5,
+                "databaseSamples": 5,
+                "cpuPercent": 1.7580000000000002,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 114.25,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 1.3333333333333333
+              }
+            }
+          },
+          "telemetryWindowUtc": [
+            "2026-12-10T05:39:18.240000+00:00",
+            "2026-12-10T05:39:33.240000+00:00"
+          ]
+        },
+        {
+          "rate": 200,
+          "repetition": 2,
+          "users": [
+            {
+              "userId": 1,
+              "startedAtUtc": "2026-12-10T05:39:40.240Z",
+              "targetRequests": 1500,
+              "scheduled": 1501,
+              "completed": 1501,
+              "successful": 1501,
+              "dropped": 0,
+              "otherUncompleted": 0,
+              "transportErrors": 0,
+              "unavailable": 0,
+              "otherHttpErrors": 0,
+              "averageMs": 6.135909393737508,
+              "p50Ms": 4,
+              "p95Ms": 9,
+              "successPercent": 100,
+              "passed": true
+            },
+            {
+              "userId": 3,
+              "startedAtUtc": "2026-12-10T05:39:40.240Z",
+              "targetRequests": 1500,
+              "scheduled": 1501,
+              "completed": 1501,
+              "successful": 1501,
+              "dropped": 0,
+              "otherUncompleted": 0,
+              "transportErrors": 0,
+              "unavailable": 0,
+              "otherHttpErrors": 0,
+              "averageMs": 6.340439706862092,
+              "p50Ms": 4,
+              "p95Ms": 9,
+              "successPercent": 100,
+              "passed": true
+            }
+          ],
+          "averageMs": 6.2381745502998,
+          "p50Ms": 4,
+          "p95Ms": 9,
+          "completedRps": 200.13333333333333,
+          "successfulRps": 200.13333333333333,
+          "passed": true,
+          "telemetry": {
+            "host": {
+              "cpuPercent": 52.2,
+              "diskBusyPercent": 2.8,
+              "diskReadMBps": 0.3537312,
+              "diskWriteMBps": 0.243533,
+              "samples": 5
+            },
+            "services": {
+              "meta-db": {
+                "dockerSamples": 5,
+                "databaseSamples": 5,
+                "cpuPercent": 8.056000000000001,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.00824934809526677,
+                "pgHitsPerSecond": 840.8461538461538,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 186.84615384615384
+              },
+              "shard-a": {
+                "dockerSamples": 5,
+                "databaseSamples": 5,
+                "cpuPercent": 4.314,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.00824934809526677,
+                "pgHitsPerSecond": 511.5,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 202.83333333333334
+              },
+              "shard-b": {
+                "dockerSamples": 5,
+                "databaseSamples": 5,
+                "cpuPercent": 2.3939999999999997,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.00824934809526677,
+                "pgHitsPerSecond": 108.16666666666667,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 1.1666666666666667
+              }
+            }
+          },
+          "telemetryWindowUtc": [
+            "2026-12-10T05:39:40.240000+00:00",
+            "2026-12-10T05:39:55.240000+00:00"
+          ]
+        },
+        {
+          "rate": 200,
+          "repetition": 3,
+          "users": [
+            {
+              "userId": 1,
+              "startedAtUtc": "2026-12-10T05:40:02.240Z",
+              "targetRequests": 1500,
+              "scheduled": 1501,
+              "completed": 1501,
+              "successful": 1501,
+              "dropped": 0,
+              "otherUncompleted": 0,
+              "transportErrors": 0,
+              "unavailable": 0,
+              "otherHttpErrors": 0,
+              "averageMs": 3.7834776815456364,
+              "p50Ms": 3,
+              "p95Ms": 6,
+              "successPercent": 100,
+              "passed": true
+            },
+            {
+              "userId": 3,
+              "startedAtUtc": "2026-12-10T05:40:02.240Z",
+              "targetRequests": 1500,
+              "scheduled": 1501,
+              "completed": 1501,
+              "successful": 1501,
+              "dropped": 0,
+              "otherUncompleted": 0,
+              "transportErrors": 0,
+              "unavailable": 0,
+              "otherHttpErrors": 0,
+              "averageMs": 3.79147235176549,
+              "p50Ms": 3,
+              "p95Ms": 5,
+              "successPercent": 100,
+              "passed": true
+            }
+          ],
+          "averageMs": 3.787475016655563,
+          "p50Ms": 3,
+          "p95Ms": 5,
+          "completedRps": 200.13333333333333,
+          "successfulRps": 200.13333333333333,
+          "passed": true,
+          "telemetry": {
+            "host": {
+              "cpuPercent": 50.833333333333336,
+              "diskBusyPercent": 0.8333333333333334,
+              "diskReadMBps": 0.0,
+              "diskWriteMBps": 0.088498,
+              "samples": 6
+            },
+            "services": {
+              "meta-db": {
+                "dockerSamples": 6,
+                "databaseSamples": 6,
+                "cpuPercent": 6.776666666666666,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 922.5,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 203.14285714285714
+              },
+              "shard-a": {
+                "dockerSamples": 6,
+                "databaseSamples": 6,
+                "cpuPercent": 4.138333333333333,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 518.7857142857143,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 203.21428571428572
+              },
+              "shard-b": {
+                "dockerSamples": 6,
+                "databaseSamples": 6,
+                "cpuPercent": 1.5766666666666669,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 114.78571428571429,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 1.2142857142857142
+              }
+            }
+          },
+          "telemetryWindowUtc": [
+            "2026-12-10T05:40:02.240000+00:00",
+            "2026-12-10T05:40:17.240000+00:00"
+          ]
+        },
+        {
+          "rate": 300,
+          "repetition": 1,
+          "users": [
+            {
+              "userId": 1,
+              "startedAtUtc": "2026-12-10T05:40:24.240Z",
+              "targetRequests": 2250,
+              "scheduled": 2250,
+              "completed": 2250,
+              "successful": 2250,
+              "dropped": 0,
+              "otherUncompleted": 0,
+              "transportErrors": 0,
+              "unavailable": 0,
+              "otherHttpErrors": 0,
+              "averageMs": 4.664888888888889,
+              "p50Ms": 3,
+              "p95Ms": 7,
+              "successPercent": 100,
+              "passed": true
+            },
+            {
+              "userId": 3,
+              "startedAtUtc": "2026-12-10T05:40:24.240Z",
+              "targetRequests": 2250,
+              "scheduled": 2251,
+              "completed": 2251,
+              "successful": 2251,
+              "dropped": 0,
+              "otherUncompleted": 0,
+              "transportErrors": 0,
+              "unavailable": 0,
+              "otherHttpErrors": 0,
+              "averageMs": 4.678809418036428,
+              "p50Ms": 3,
+              "p95Ms": 7,
+              "successPercent": 100,
+              "passed": true
+            }
+          ],
+          "averageMs": 4.671850699844479,
+          "p50Ms": 3,
+          "p95Ms": 7,
+          "completedRps": 300.06666666666666,
+          "successfulRps": 300.06666666666666,
+          "passed": true,
+          "telemetry": {
+            "host": {
+              "cpuPercent": 49.4,
+              "diskBusyPercent": 2.8,
+              "diskReadMBps": 0.0,
+              "diskWriteMBps": 11.5869466,
+              "samples": 5
+            },
+            "services": {
+              "meta-db": {
+                "dockerSamples": 5,
+                "databaseSamples": 5,
+                "cpuPercent": 8.844,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 1327.2727272727273,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 302.72727272727275
+              },
+              "shard-a": {
+                "dockerSamples": 5,
+                "databaseSamples": 5,
+                "cpuPercent": 4.5200000000000005,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 724.9090909090909,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 303.0
+              },
+              "shard-b": {
+                "dockerSamples": 5,
+                "databaseSamples": 5,
+                "cpuPercent": 3.2119999999999997,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 121.81818181818181,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 1.3636363636363635
+              }
+            }
+          },
+          "telemetryWindowUtc": [
+            "2026-12-10T05:40:24.240000+00:00",
+            "2026-12-10T05:40:39.240000+00:00"
+          ]
+        },
+        {
+          "rate": 300,
+          "repetition": 2,
+          "users": [
+            {
+              "userId": 1,
+              "startedAtUtc": "2026-12-10T05:40:46.240Z",
+              "targetRequests": 2250,
+              "scheduled": 2251,
+              "completed": 2251,
+              "successful": 2251,
+              "dropped": 0,
+              "otherUncompleted": 0,
+              "transportErrors": 0,
+              "unavailable": 0,
+              "otherHttpErrors": 0,
+              "averageMs": 3.785428698356286,
+              "p50Ms": 3,
+              "p95Ms": 6,
+              "successPercent": 100,
+              "passed": true
+            },
+            {
+              "userId": 3,
+              "startedAtUtc": "2026-12-10T05:40:46.240Z",
+              "targetRequests": 2250,
+              "scheduled": 2251,
+              "completed": 2251,
+              "successful": 2251,
+              "dropped": 0,
+              "otherUncompleted": 0,
+              "transportErrors": 0,
+              "unavailable": 0,
+              "otherHttpErrors": 0,
+              "averageMs": 3.768103065304309,
+              "p50Ms": 3,
+              "p95Ms": 6.5,
+              "successPercent": 100,
+              "passed": true
+            }
+          ],
+          "averageMs": 3.776765881830298,
+          "p50Ms": 3,
+          "p95Ms": 6,
+          "completedRps": 300.1333333333333,
+          "successfulRps": 300.1333333333333,
+          "passed": true,
+          "telemetry": {
+            "host": {
+              "cpuPercent": 52.2,
+              "diskBusyPercent": 1.2,
+              "diskReadMBps": 0.0,
+              "diskWriteMBps": 0.1041706,
+              "samples": 5
+            },
+            "services": {
+              "meta-db": {
+                "dockerSamples": 5,
+                "databaseSamples": 5,
+                "cpuPercent": 8.962,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.015306712460268558,
+                "pgHitsPerSecond": 1266.8461538461538,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 292.3076923076923
+              },
+              "shard-a": {
+                "dockerSamples": 5,
+                "databaseSamples": 5,
+                "cpuPercent": 3.9979999999999998,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.007653356230134279,
+                "pgHitsPerSecond": 698.3076923076923,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 300.3076923076923
+              },
+              "shard-b": {
+                "dockerSamples": 5,
+                "databaseSamples": 5,
+                "cpuPercent": 0.7859999999999999,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.015306712460268558,
+                "pgHitsPerSecond": 99.84615384615384,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 1.0769230769230769
+              }
+            }
+          },
+          "telemetryWindowUtc": [
+            "2026-12-10T05:40:46.240000+00:00",
+            "2026-12-10T05:41:01.240000+00:00"
+          ]
+        },
+        {
+          "rate": 300,
+          "repetition": 3,
+          "users": [
+            {
+              "userId": 1,
+              "startedAtUtc": "2026-12-10T05:41:08.240Z",
+              "targetRequests": 2250,
+              "scheduled": 2250,
+              "completed": 2250,
+              "successful": 2250,
+              "dropped": 0,
+              "otherUncompleted": 0,
+              "transportErrors": 0,
+              "unavailable": 0,
+              "otherHttpErrors": 0,
+              "averageMs": 4.165333333333334,
+              "p50Ms": 3,
+              "p95Ms": 8,
+              "successPercent": 100,
+              "passed": true
+            },
+            {
+              "userId": 3,
+              "startedAtUtc": "2026-12-10T05:41:08.240Z",
+              "targetRequests": 2250,
+              "scheduled": 2251,
+              "completed": 2251,
+              "successful": 2251,
+              "dropped": 0,
+              "otherUncompleted": 0,
+              "transportErrors": 0,
+              "unavailable": 0,
+              "otherHttpErrors": 0,
+              "averageMs": 4.151932474455798,
+              "p50Ms": 3,
+              "p95Ms": 8,
+              "successPercent": 100,
+              "passed": true
+            }
+          ],
+          "averageMs": 4.158631415241057,
+          "p50Ms": 3,
+          "p95Ms": 8,
+          "completedRps": 300.06666666666666,
+          "successfulRps": 300.06666666666666,
+          "passed": true,
+          "telemetry": {
+            "host": {
+              "cpuPercent": 67.75,
+              "diskBusyPercent": 2.0,
+              "diskReadMBps": 0.0,
+              "diskWriteMBps": 0.2362455,
+              "samples": 4
+            },
+            "services": {
+              "meta-db": {
+                "dockerSamples": 4,
+                "databaseSamples": 4,
+                "cpuPercent": 11.1525,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 1290.888888888889,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 297.22222222222223
+              },
+              "shard-a": {
+                "dockerSamples": 4,
+                "databaseSamples": 4,
+                "cpuPercent": 6.785,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 700.2222222222222,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 298.0
+              },
+              "shard-b": {
+                "dockerSamples": 4,
+                "databaseSamples": 4,
+                "cpuPercent": 1.9749999999999999,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 106.44444444444444,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 1.1111111111111112
+              }
+            }
+          },
+          "telemetryWindowUtc": [
+            "2026-12-10T05:41:08.240000+00:00",
+            "2026-12-10T05:41:23.240000+00:00"
+          ]
+        },
+        {
+          "rate": 400,
+          "repetition": 1,
+          "users": [
+            {
+              "userId": 1,
+              "startedAtUtc": "2026-12-10T05:41:30.239Z",
+              "targetRequests": 3000,
+              "scheduled": 3001,
+              "completed": 3001,
+              "successful": 3001,
+              "dropped": 0,
+              "otherUncompleted": 0,
+              "transportErrors": 0,
+              "unavailable": 0,
+              "otherHttpErrors": 0,
+              "averageMs": 7.775408197267577,
+              "p50Ms": 3,
+              "p95Ms": 15,
+              "successPercent": 100,
+              "passed": true
+            },
+            {
+              "userId": 3,
+              "startedAtUtc": "2026-12-10T05:41:30.239Z",
+              "targetRequests": 3000,
+              "scheduled": 3001,
+              "completed": 3001,
+              "successful": 3001,
+              "dropped": 0,
+              "otherUncompleted": 0,
+              "transportErrors": 0,
+              "unavailable": 0,
+              "otherHttpErrors": 0,
+              "averageMs": 7.782405864711762,
+              "p50Ms": 3,
+              "p95Ms": 16,
+              "successPercent": 100,
+              "passed": true
+            }
+          ],
+          "averageMs": 7.77890703098967,
+          "p50Ms": 3,
+          "p95Ms": 15.949999999999818,
+          "completedRps": 400.1333333333333,
+          "successfulRps": 400.1333333333333,
+          "passed": true,
+          "telemetry": {
+            "host": {
+              "cpuPercent": 53.166666666666664,
+              "diskBusyPercent": 2.5,
+              "diskReadMBps": 1.8980356666666667,
+              "diskWriteMBps": 0.2114505,
+              "samples": 6
+            },
+            "services": {
+              "meta-db": {
+                "dockerSamples": 5,
+                "databaseSamples": 5,
+                "cpuPercent": 12.738,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 1721.0,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 402.6363636363636
+              },
+              "shard-a": {
+                "dockerSamples": 5,
+                "databaseSamples": 5,
+                "cpuPercent": 6.808,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 920.7272727272727,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 402.6363636363636
+              },
+              "shard-b": {
+                "dockerSamples": 5,
+                "databaseSamples": 5,
+                "cpuPercent": 1.232,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 118.0,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 1.2727272727272727
+              }
+            }
+          },
+          "telemetryWindowUtc": [
+            "2026-12-10T05:41:30.239000+00:00",
+            "2026-12-10T05:41:45.239000+00:00"
+          ]
+        },
+        {
+          "rate": 400,
+          "repetition": 2,
+          "users": [
+            {
+              "userId": 1,
+              "startedAtUtc": "2026-12-10T05:41:52.240Z",
+              "targetRequests": 3000,
+              "scheduled": 3000,
+              "completed": 3000,
+              "successful": 3000,
+              "dropped": 0,
+              "otherUncompleted": 0,
+              "transportErrors": 0,
+              "unavailable": 0,
+              "otherHttpErrors": 0,
+              "averageMs": 4.015,
+              "p50Ms": 3,
+              "p95Ms": 7,
+              "successPercent": 100,
+              "passed": true
+            },
+            {
+              "userId": 3,
+              "startedAtUtc": "2026-12-10T05:41:52.240Z",
+              "targetRequests": 3000,
+              "scheduled": 3001,
+              "completed": 3001,
+              "successful": 3001,
+              "dropped": 0,
+              "otherUncompleted": 0,
+              "transportErrors": 0,
+              "unavailable": 0,
+              "otherHttpErrors": 0,
+              "averageMs": 3.9896701099633454,
+              "p50Ms": 3,
+              "p95Ms": 7,
+              "successPercent": 100,
+              "passed": true
+            }
+          ],
+          "averageMs": 4.002332944509249,
+          "p50Ms": 3,
+          "p95Ms": 7,
+          "completedRps": 400.06666666666666,
+          "successfulRps": 400.06666666666666,
+          "passed": true,
+          "telemetry": {
+            "host": {
+              "cpuPercent": 60.0,
+              "diskBusyPercent": 1.6,
+              "diskReadMBps": 0.0,
+              "diskWriteMBps": 0.0859394,
+              "samples": 5
+            },
+            "services": {
+              "meta-db": {
+                "dockerSamples": 5,
+                "databaseSamples": 5,
+                "cpuPercent": 11.645999999999999,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 1706.923076923077,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 402.84615384615387
+              },
+              "shard-a": {
+                "dockerSamples": 5,
+                "databaseSamples": 5,
+                "cpuPercent": 6.540000000000001,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 904.7692307692307,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 403.6923076923077
+              },
+              "shard-b": {
+                "dockerSamples": 5,
+                "databaseSamples": 5,
+                "cpuPercent": 1.844,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 99.84615384615384,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 1.0769230769230769
+              }
+            }
+          },
+          "telemetryWindowUtc": [
+            "2026-12-10T05:41:52.240000+00:00",
+            "2026-12-10T05:42:07.240000+00:00"
+          ]
+        },
+        {
+          "rate": 400,
+          "repetition": 3,
+          "users": [
+            {
+              "userId": 1,
+              "startedAtUtc": "2026-12-10T05:42:14.240Z",
+              "targetRequests": 3000,
+              "scheduled": 3001,
+              "completed": 2988,
+              "successful": 2988,
+              "dropped": 13,
+              "otherUncompleted": 0,
+              "transportErrors": 0,
+              "unavailable": 0,
+              "otherHttpErrors": 0,
+              "averageMs": 9.259036144578314,
+              "p50Ms": 3,
+              "p95Ms": 52,
+              "successPercent": 99.56681106297901,
+              "passed": false
+            },
+            {
+              "userId": 3,
+              "startedAtUtc": "2026-12-10T05:42:14.240Z",
+              "targetRequests": 3000,
+              "scheduled": 3000,
+              "completed": 2988,
+              "successful": 2988,
+              "dropped": 12,
+              "otherUncompleted": 0,
+              "transportErrors": 0,
+              "unavailable": 0,
+              "otherHttpErrors": 0,
+              "averageMs": 9.365796519410978,
+              "p50Ms": 3,
+              "p95Ms": 54.65000000000009,
+              "successPercent": 99.6,
+              "passed": false
+            }
+          ],
+          "averageMs": 9.312416331994646,
+          "p50Ms": 3,
+          "p95Ms": 54,
+          "completedRps": 398.4,
+          "successfulRps": 398.4,
+          "passed": false,
+          "telemetry": {
+            "host": {
+              "cpuPercent": 60.2,
+              "diskBusyPercent": 2.6,
+              "diskReadMBps": 0.0035128000000000004,
+              "diskWriteMBps": 3.2170842000000004,
+              "samples": 5
+            },
+            "services": {
+              "meta-db": {
+                "dockerSamples": 5,
+                "databaseSamples": 5,
+                "cpuPercent": 14.404,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 1709.9166666666667,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 402.1666666666667
+              },
+              "shard-a": {
+                "dockerSamples": 5,
+                "databaseSamples": 5,
+                "cpuPercent": 7.029999999999999,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 912.6666666666666,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 403.4166666666667
+              },
+              "shard-b": {
+                "dockerSamples": 5,
+                "databaseSamples": 5,
+                "cpuPercent": 0.932,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 108.16666666666667,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 1.1666666666666667
+              }
+            }
+          },
+          "telemetryWindowUtc": [
+            "2026-12-10T05:42:14.240000+00:00",
+            "2026-12-10T05:42:29.240000+00:00"
+          ]
+        },
+        {
+          "rate": 500,
+          "repetition": 1,
+          "users": [
+            {
+              "userId": 1,
+              "startedAtUtc": "2026-12-10T05:42:36.240Z",
+              "targetRequests": 3750,
+              "scheduled": 3751,
+              "completed": 3698,
+              "successful": 3698,
+              "dropped": 53,
+              "otherUncompleted": 0,
+              "transportErrors": 0,
+              "unavailable": 0,
+              "otherHttpErrors": 0,
+              "averageMs": 11.351811790156841,
+              "p50Ms": 3,
+              "p95Ms": 65.14999999999964,
+              "successPercent": 98.58704345507864,
+              "passed": false
+            },
+            {
+              "userId": 3,
+              "startedAtUtc": "2026-12-10T05:42:36.240Z",
+              "targetRequests": 3750,
+              "scheduled": 3751,
+              "completed": 3696,
+              "successful": 3696,
+              "dropped": 55,
+              "otherUncompleted": 0,
+              "transportErrors": 0,
+              "unavailable": 0,
+              "otherHttpErrors": 0,
+              "averageMs": 11.341179653679653,
+              "p50Ms": 3,
+              "p95Ms": 65.25,
+              "successPercent": 98.53372434017595,
+              "passed": false
+            }
+          ],
+          "averageMs": 11.346497159859345,
+          "p50Ms": 3,
+          "p95Ms": 65.34999999999945,
+          "completedRps": 492.93333333333334,
+          "successfulRps": 492.93333333333334,
+          "passed": false,
+          "telemetry": {
+            "host": {
+              "cpuPercent": 61.4,
+              "diskBusyPercent": 2.4,
+              "diskReadMBps": 0.2885398,
+              "diskWriteMBps": 1.0857206000000001,
+              "samples": 5
+            },
+            "services": {
+              "meta-db": {
+                "dockerSamples": 5,
+                "databaseSamples": 5,
+                "cpuPercent": 20.008000000000003,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 1924.4615384615386,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 457.2307692307692
+              },
+              "shard-a": {
+                "dockerSamples": 5,
+                "databaseSamples": 5,
+                "cpuPercent": 9.314,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.007681019547810698,
+                "pgHitsPerSecond": 1011.0769230769231,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 456.6923076923077
+              },
+              "shard-b": {
+                "dockerSamples": 5,
+                "databaseSamples": 5,
+                "cpuPercent": 3.5120000000000005,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 108.16666666666667,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 1.1666666666666667
+              }
+            }
+          },
+          "telemetryWindowUtc": [
+            "2026-12-10T05:42:36.240000+00:00",
+            "2026-12-10T05:42:51.240000+00:00"
+          ]
+        },
+        {
+          "rate": 500,
+          "repetition": 2,
+          "users": [
+            {
+              "userId": 1,
+              "startedAtUtc": "2026-12-10T05:42:58.240Z",
+              "targetRequests": 3750,
+              "scheduled": 3750,
+              "completed": 3745,
+              "successful": 3745,
+              "dropped": 5,
+              "otherUncompleted": 0,
+              "transportErrors": 0,
+              "unavailable": 0,
+              "otherHttpErrors": 0,
+              "averageMs": 7.900667556742323,
+              "p50Ms": 3,
+              "p95Ms": 38,
+              "successPercent": 99.86666666666667,
+              "passed": true
+            },
+            {
+              "userId": 3,
+              "startedAtUtc": "2026-12-10T05:42:58.240Z",
+              "targetRequests": 3750,
+              "scheduled": 3750,
+              "completed": 3744,
+              "successful": 3744,
+              "dropped": 6,
+              "otherUncompleted": 0,
+              "transportErrors": 0,
+              "unavailable": 0,
+              "otherHttpErrors": 0,
+              "averageMs": 7.916666666666667,
+              "p50Ms": 3,
+              "p95Ms": 39,
+              "successPercent": 99.83999999999999,
+              "passed": true
+            }
+          ],
+          "averageMs": 7.908666043530512,
+          "p50Ms": 3,
+          "p95Ms": 39,
+          "completedRps": 499.26666666666665,
+          "successfulRps": 499.26666666666665,
+          "passed": true,
+          "telemetry": {
+            "host": {
+              "cpuPercent": 60.8,
+              "diskBusyPercent": 1.4,
+              "diskReadMBps": 0.0,
+              "diskWriteMBps": 0.525237,
+              "samples": 5
+            },
+            "services": {
+              "meta-db": {
+                "dockerSamples": 5,
+                "databaseSamples": 5,
+                "cpuPercent": 12.847999999999999,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 2108.25,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 501.75
+              },
+              "shard-a": {
+                "dockerSamples": 5,
+                "databaseSamples": 5,
+                "cpuPercent": 5.934,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 1024.4615384615386,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 463.38461538461536
+              },
+              "shard-b": {
+                "dockerSamples": 5,
+                "databaseSamples": 5,
+                "cpuPercent": 2.544,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 108.16666666666667,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 1.1666666666666667
+              }
+            }
+          },
+          "telemetryWindowUtc": [
+            "2026-12-10T05:42:58.240000+00:00",
+            "2026-12-10T05:43:13.240000+00:00"
+          ]
+        },
+        {
+          "rate": 500,
+          "repetition": 3,
+          "users": [
+            {
+              "userId": 1,
+              "startedAtUtc": "2026-12-10T05:43:20.240Z",
+              "targetRequests": 3750,
+              "scheduled": 3751,
+              "completed": 3751,
+              "successful": 3751,
+              "dropped": 0,
+              "otherUncompleted": 0,
+              "transportErrors": 0,
+              "unavailable": 0,
+              "otherHttpErrors": 0,
+              "averageMs": 5.734204212210077,
+              "p50Ms": 3,
+              "p95Ms": 19.5,
+              "successPercent": 100,
+              "passed": true
+            },
+            {
+              "userId": 3,
+              "startedAtUtc": "2026-12-10T05:43:20.240Z",
+              "targetRequests": 3750,
+              "scheduled": 3751,
+              "completed": 3751,
+              "successful": 3751,
+              "dropped": 0,
+              "otherUncompleted": 0,
+              "transportErrors": 0,
+              "unavailable": 0,
+              "otherHttpErrors": 0,
+              "averageMs": 5.719541455611837,
+              "p50Ms": 3,
+              "p95Ms": 20,
+              "successPercent": 100,
+              "passed": true
+            }
+          ],
+          "averageMs": 5.726872833910957,
+          "p50Ms": 3,
+          "p95Ms": 20,
+          "completedRps": 500.1333333333333,
+          "successfulRps": 500.1333333333333,
+          "passed": true,
+          "telemetry": {
+            "host": {
+              "cpuPercent": 66.0,
+              "diskBusyPercent": 6.8,
+              "diskReadMBps": 0.9638998000000001,
+              "diskWriteMBps": 0.3002884,
+              "samples": 5
+            },
+            "services": {
+              "meta-db": {
+                "dockerSamples": 5,
+                "databaseSamples": 4,
+                "cpuPercent": 15.407999999999998,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 2125.1111111111113,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 503.22222222222223
+              },
+              "shard-a": {
+                "dockerSamples": 5,
+                "databaseSamples": 5,
+                "cpuPercent": 6.1579999999999995,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 1132.4615384615386,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 503.0
+              },
+              "shard-b": {
+                "dockerSamples": 5,
+                "databaseSamples": 5,
+                "cpuPercent": 0.992,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 105.46153846153847,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 1.2307692307692308
+              }
+            }
+          },
+          "telemetryWindowUtc": [
+            "2026-12-10T05:43:20.240000+00:00",
+            "2026-12-10T05:43:35.240000+00:00"
+          ]
+        },
+        {
+          "rate": 750,
+          "repetition": 1,
+          "users": [
+            {
+              "userId": 1,
+              "startedAtUtc": "2026-12-10T05:43:42.240Z",
+              "targetRequests": 5625,
+              "scheduled": 5626,
+              "completed": 5409,
+              "successful": 5409,
+              "dropped": 217,
+              "otherUncompleted": 0,
+              "transportErrors": 0,
+              "unavailable": 0,
+              "otherHttpErrors": 0,
+              "averageMs": 31.676650027731558,
+              "p50Ms": 12,
+              "p95Ms": 100,
+              "successPercent": 96.14290792747956,
+              "passed": false
+            },
+            {
+              "userId": 3,
+              "startedAtUtc": "2026-12-10T05:43:42.240Z",
+              "targetRequests": 5625,
+              "scheduled": 5625,
+              "completed": 5409,
+              "successful": 5409,
+              "dropped": 216,
+              "otherUncompleted": 0,
+              "transportErrors": 0,
+              "unavailable": 0,
+              "otherHttpErrors": 0,
+              "averageMs": 31.75466814568312,
+              "p50Ms": 12,
+              "p95Ms": 100,
+              "successPercent": 96.16,
+              "passed": false
+            }
+          ],
+          "averageMs": 31.71565908670734,
+          "p50Ms": 12,
+          "p95Ms": 100,
+          "completedRps": 721.2,
+          "successfulRps": 721.2,
+          "passed": false,
+          "telemetry": {
+            "host": {
+              "cpuPercent": 79.2,
+              "diskBusyPercent": 3.0,
+              "diskReadMBps": 0.5175288,
+              "diskWriteMBps": 0.7264012,
+              "samples": 5
+            },
+            "services": {
+              "meta-db": {
+                "dockerSamples": 5,
+                "databaseSamples": 5,
+                "cpuPercent": 21.576,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 3276.8333333333335,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 793.3333333333334
+              },
+              "shard-a": {
+                "dockerSamples": 5,
+                "databaseSamples": 5,
+                "cpuPercent": 12.342,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 1692.8333333333333,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 793.6666666666666
+              },
+              "shard-b": {
+                "dockerSamples": 5,
+                "databaseSamples": 5,
+                "cpuPercent": 2.3619999999999997,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 108.16666666666667,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 1.1666666666666667
+              }
+            }
+          },
+          "telemetryWindowUtc": [
+            "2026-12-10T05:43:42.240000+00:00",
+            "2026-12-10T05:43:57.240000+00:00"
+          ]
+        },
+        {
+          "rate": 750,
+          "repetition": 2,
+          "users": [
+            {
+              "userId": 1,
+              "startedAtUtc": "2026-12-10T05:44:04.240Z",
+              "targetRequests": 5625,
+              "scheduled": 5625,
+              "completed": 4753,
+              "successful": 4753,
+              "dropped": 872,
+              "otherUncompleted": 0,
+              "transportErrors": 0,
+              "unavailable": 0,
+              "otherHttpErrors": 0,
+              "averageMs": 47.35977277508942,
+              "p50Ms": 6,
+              "p95Ms": 167,
+              "successPercent": 84.49777777777778,
+              "passed": false
+            },
+            {
+              "userId": 3,
+              "startedAtUtc": "2026-12-10T05:44:04.240Z",
+              "targetRequests": 5625,
+              "scheduled": 5625,
+              "completed": 4754,
+              "successful": 4754,
+              "dropped": 871,
+              "otherUncompleted": 0,
+              "transportErrors": 0,
+              "unavailable": 0,
+              "otherHttpErrors": 0,
+              "averageMs": 47.409760201935214,
+              "p50Ms": 6,
+              "p95Ms": 168,
+              "successPercent": 84.51555555555555,
+              "passed": false
+            }
+          ],
+          "averageMs": 47.384769117492375,
+          "p50Ms": 6,
+          "p95Ms": 167,
+          "completedRps": 633.8,
+          "successfulRps": 633.8,
+          "passed": false,
+          "telemetry": {
+            "host": {
+              "cpuPercent": 77.2,
+              "diskBusyPercent": 1.6,
+              "diskReadMBps": 7.6612904,
+              "diskWriteMBps": 3.6097037999999997,
+              "samples": 5
+            },
+            "services": {
+              "meta-db": {
+                "dockerSamples": 4,
+                "databaseSamples": 4,
+                "cpuPercent": 27.7975,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 2862.777777777778,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 689.4444444444445
+              },
+              "shard-a": {
+                "dockerSamples": 4,
+                "databaseSamples": 4,
+                "cpuPercent": 13.7575,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 1337.7,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 620.5
+              },
+              "shard-b": {
+                "dockerSamples": 4,
+                "databaseSamples": 4,
+                "cpuPercent": 1.235,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 98.9,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 1.1
+              }
+            }
+          },
+          "telemetryWindowUtc": [
+            "2026-12-10T05:44:04.240000+00:00",
+            "2026-12-10T05:44:19.240000+00:00"
+          ]
+        },
+        {
+          "rate": 750,
+          "repetition": 3,
+          "users": [
+            {
+              "userId": 1,
+              "startedAtUtc": "2026-12-10T05:44:26.240Z",
+              "targetRequests": 5625,
+              "scheduled": 5626,
+              "completed": 3683,
+              "successful": 3683,
+              "dropped": 1943,
+              "otherUncompleted": 0,
+              "transportErrors": 0,
+              "unavailable": 0,
+              "otherHttpErrors": 0,
+              "averageMs": 115.83681781156666,
+              "p50Ms": 122,
+              "p95Ms": 211,
+              "successPercent": 65.4639175257732,
+              "passed": false
+            },
+            {
+              "userId": 3,
+              "startedAtUtc": "2026-12-10T05:44:26.240Z",
+              "targetRequests": 5625,
+              "scheduled": 5626,
+              "completed": 3690,
+              "successful": 3690,
+              "dropped": 1936,
+              "otherUncompleted": 0,
+              "transportErrors": 0,
+              "unavailable": 0,
+              "otherHttpErrors": 0,
+              "averageMs": 115.80514905149052,
+              "p50Ms": 121,
+              "p95Ms": 210,
+              "successPercent": 65.58833985069322,
+              "passed": false
+            }
+          ],
+          "averageMs": 115.82096839820969,
+          "p50Ms": 122,
+          "p95Ms": 211,
+          "completedRps": 491.53333333333336,
+          "successfulRps": 491.53333333333336,
+          "passed": false,
+          "telemetry": {
+            "host": {
+              "cpuPercent": 96.25,
+              "diskBusyPercent": 10.5,
+              "diskReadMBps": 7.39373225,
+              "diskWriteMBps": 41.80240225,
+              "samples": 4
+            },
+            "services": {
+              "meta-db": {
+                "dockerSamples": 5,
+                "databaseSamples": 5,
+                "cpuPercent": 31.166000000000004,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 1861.5,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 439.5
+              },
+              "shard-a": {
+                "dockerSamples": 5,
+                "databaseSamples": 5,
+                "cpuPercent": 17.131999999999998,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 985.3333333333334,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 439.75
+              },
+              "shard-b": {
+                "dockerSamples": 5,
+                "databaseSamples": 4,
+                "cpuPercent": 2.54,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 95.8,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 1.0
+              }
+            }
+          },
+          "telemetryWindowUtc": [
+            "2026-12-10T05:44:26.240000+00:00",
+            "2026-12-10T05:44:41.240000+00:00"
+          ]
+        },
+        {
+          "rate": 1000,
+          "repetition": 1,
+          "users": [
+            {
+              "userId": 1,
+              "startedAtUtc": "2026-12-10T05:44:48.240Z",
+              "targetRequests": 7500,
+              "scheduled": 7501,
+              "completed": 6938,
+              "successful": 6938,
+              "dropped": 563,
+              "otherUncompleted": 0,
+              "transportErrors": 0,
+              "unavailable": 0,
+              "otherHttpErrors": 0,
+              "averageMs": 29.847650619775152,
+              "p50Ms": 14,
+              "p95Ms": 100,
+              "successPercent": 92.49433408878816,
+              "passed": false
+            },
+            {
+              "userId": 3,
+              "startedAtUtc": "2026-12-10T05:44:48.240Z",
+              "targetRequests": 7500,
+              "scheduled": 7501,
+              "completed": 6932,
+              "successful": 6932,
+              "dropped": 569,
+              "otherUncompleted": 0,
+              "transportErrors": 0,
+              "unavailable": 0,
+              "otherHttpErrors": 0,
+              "averageMs": 29.94518176572418,
+              "p50Ms": 14,
+              "p95Ms": 101,
+              "successPercent": 92.4143447540328,
+              "passed": false
+            }
+          ],
+          "averageMs": 29.896395097332373,
+          "p50Ms": 14,
+          "p95Ms": 100,
+          "completedRps": 924.6666666666666,
+          "successfulRps": 924.6666666666666,
+          "passed": false,
+          "telemetry": {
+            "host": {
+              "cpuPercent": 75.5,
+              "diskBusyPercent": 2.75,
+              "diskReadMBps": 1.39419575,
+              "diskWriteMBps": 9.901383,
+              "samples": 4
+            },
+            "services": {
+              "meta-db": {
+                "dockerSamples": 5,
+                "databaseSamples": 5,
+                "cpuPercent": 30.362000000000002,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 3447.230769230769,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 837.9230769230769
+              },
+              "shard-a": {
+                "dockerSamples": 5,
+                "databaseSamples": 5,
+                "cpuPercent": 15.178,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 1921.5,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 907.8333333333334
+              },
+              "shard-b": {
+                "dockerSamples": 5,
+                "databaseSamples": 5,
+                "cpuPercent": 0.078,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 108.16666666666667,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 1.1666666666666667
+              }
+            }
+          },
+          "telemetryWindowUtc": [
+            "2026-12-10T05:44:48.240000+00:00",
+            "2026-12-10T05:45:03.240000+00:00"
+          ]
+        },
+        {
+          "rate": 1000,
+          "repetition": 2,
+          "users": [
+            {
+              "userId": 1,
+              "startedAtUtc": "2026-12-10T05:45:10.239Z",
+              "targetRequests": 7500,
+              "scheduled": 7501,
+              "completed": 7209,
+              "successful": 7209,
+              "dropped": 292,
+              "otherUncompleted": 0,
+              "transportErrors": 0,
+              "unavailable": 0,
+              "otherHttpErrors": 0,
+              "averageMs": 26.211263698155083,
+              "p50Ms": 11,
+              "p95Ms": 78,
+              "successPercent": 96.10718570857219,
+              "passed": false
+            },
+            {
+              "userId": 3,
+              "startedAtUtc": "2026-12-10T05:45:10.239Z",
+              "targetRequests": 7500,
+              "scheduled": 7500,
+              "completed": 7203,
+              "successful": 7203,
+              "dropped": 297,
+              "otherUncompleted": 0,
+              "transportErrors": 0,
+              "unavailable": 0,
+              "otherHttpErrors": 0,
+              "averageMs": 26.155074274607802,
+              "p50Ms": 11,
+              "p95Ms": 78,
+              "successPercent": 96.04,
+              "passed": false
+            }
+          ],
+          "averageMs": 26.183180682764363,
+          "p50Ms": 11,
+          "p95Ms": 78,
+          "completedRps": 960.8,
+          "successfulRps": 960.8,
+          "passed": false,
+          "telemetry": {
+            "host": {
+              "cpuPercent": 72.4,
+              "diskBusyPercent": 2.0,
+              "diskReadMBps": 0.0072788,
+              "diskWriteMBps": 2.7152152000000003,
+              "samples": 5
+            },
+            "services": {
+              "meta-db": {
+                "dockerSamples": 5,
+                "databaseSamples": 5,
+                "cpuPercent": 27.938,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 3981.5,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 969.5
+              },
+              "shard-a": {
+                "dockerSamples": 5,
+                "databaseSamples": 5,
+                "cpuPercent": 14.544,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 2046.1666666666667,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 970.1666666666666
+              },
+              "shard-b": {
+                "dockerSamples": 5,
+                "databaseSamples": 5,
+                "cpuPercent": 1.06,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 108.16666666666667,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 1.1666666666666667
+              }
+            }
+          },
+          "telemetryWindowUtc": [
+            "2026-12-10T05:45:10.239000+00:00",
+            "2026-12-10T05:45:25.239000+00:00"
+          ]
+        },
+        {
+          "rate": 1000,
+          "repetition": 3,
+          "users": [
+            {
+              "userId": 1,
+              "startedAtUtc": "2026-12-10T05:45:32.240Z",
+              "targetRequests": 7500,
+              "scheduled": 7501,
+              "completed": 7119,
+              "successful": 7119,
+              "dropped": 382,
+              "otherUncompleted": 0,
+              "transportErrors": 0,
+              "unavailable": 0,
+              "otherHttpErrors": 0,
+              "averageMs": 32.760921477735636,
+              "p50Ms": 24,
+              "p95Ms": 87,
+              "successPercent": 94.9073456872417,
+              "passed": false
+            },
+            {
+              "userId": 3,
+              "startedAtUtc": "2026-12-10T05:45:32.240Z",
+              "targetRequests": 7500,
+              "scheduled": 7501,
+              "completed": 7111,
+              "successful": 7111,
+              "dropped": 390,
+              "otherUncompleted": 0,
+              "transportErrors": 0,
+              "unavailable": 0,
+              "otherHttpErrors": 0,
+              "averageMs": 32.75249613275207,
+              "p50Ms": 24,
+              "p95Ms": 87,
+              "successPercent": 94.80069324090121,
+              "passed": false
+            }
+          ],
+          "averageMs": 32.75671117357695,
+          "p50Ms": 24,
+          "p95Ms": 87,
+          "completedRps": 948.6666666666666,
+          "successfulRps": 948.6666666666666,
+          "passed": false,
+          "telemetry": {
+            "host": {
+              "cpuPercent": 73.2,
+              "diskBusyPercent": 2.8,
+              "diskReadMBps": 0.481734,
+              "diskWriteMBps": 3.2129974,
+              "samples": 5
+            },
+            "services": {
+              "meta-db": {
+                "dockerSamples": 5,
+                "databaseSamples": 5,
+                "cpuPercent": 24.39,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 3865.8333333333335,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 940.6666666666666
+              },
+              "shard-a": {
+                "dockerSamples": 5,
+                "databaseSamples": 5,
+                "cpuPercent": 14.807999999999998,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 1834.1538461538462,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 868.2307692307693
+              },
+              "shard-b": {
+                "dockerSamples": 5,
+                "databaseSamples": 5,
+                "cpuPercent": 3.166,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 99.84615384615384,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 1.0769230769230769
+              }
+            }
+          },
+          "telemetryWindowUtc": [
+            "2026-12-10T05:45:32.240000+00:00",
+            "2026-12-10T05:45:47.240000+00:00"
+          ]
+        }
+      ],
+      "rates": [
+        {
+          "targetRps": 100,
+          "medianSuccessfulRps": 100.06666666666666,
+          "medianCompletedRps": 100.06666666666666,
+          "passed": true,
+          "counts": {
+            "targetRequests": 4500,
+            "scheduled": 4504,
+            "completed": 4504,
+            "successful": 4504,
+            "dropped": 0,
+            "otherUncompleted": 0,
+            "transportErrors": 0,
+            "unavailable": 0,
+            "otherHttpErrors": 0
+          },
+          "successPercent": 100.0,
+          "userCounts": {
+            "1": {
+              "targetRequests": 2250,
+              "scheduled": 2251,
+              "completed": 2251,
+              "successful": 2251,
+              "dropped": 0,
+              "otherUncompleted": 0,
+              "transportErrors": 0,
+              "unavailable": 0,
+              "otherHttpErrors": 0
+            },
+            "3": {
+              "targetRequests": 2250,
+              "scheduled": 2253,
+              "completed": 2253,
+              "successful": 2253,
+              "dropped": 0,
+              "otherUncompleted": 0,
+              "transportErrors": 0,
+              "unavailable": 0,
+              "otherHttpErrors": 0
+            }
+          },
+          "userSuccessPercent": {
+            "1": 100.0,
+            "3": 100.0
+          },
+          "worstUserSuccessPercent": 100,
+          "worstUserP95Ms": {
+            "1": 8,
+            "3": 8
+          },
+          "latencyMs": {
+            "overall": {
+              "average": 4.717521652231845,
+              "p50": 4,
+              "p95": 7
+            },
+            "user1": {
+              "average": 4.728,
+              "p50": 4,
+              "p95": 7
+            },
+            "user3": {
+              "average": 4.707057256990679,
+              "p50": 4,
+              "p95": 7.5
+            }
+          },
+          "host": {
+            "cpuPercent": 44.93333333333334,
+            "diskBusyPercent": 2.1333333333333333,
+            "diskReadMBps": 0.021144466666666667,
+            "diskWriteMBps": 0.16771926666666667,
+            "samples": 15
+          },
+          "services": {
+            "meta-db": {
+              "dockerSamples": 14,
+              "databaseSamples": 15,
+              "cpuPercent": 5.838666666666666,
+              "blockReadMBps": 0.0,
+              "blockWriteMBps": 0.0,
+              "pgHitsPerSecond": 515.9786324786324,
+              "pgReadsPerSecond": 0.0,
+              "pgCommitsPerSecond": 99.79487179487178
+            },
+            "shard-a": {
+              "dockerSamples": 14,
+              "databaseSamples": 14,
+              "cpuPercent": 3.6511666666666667,
+              "blockReadMBps": 0.0,
+              "blockWriteMBps": 0.0,
+              "pgHitsPerSecond": 292.982905982906,
+              "pgReadsPerSecond": 0.0,
+              "pgCommitsPerSecond": 97.17236467236467
+            },
+            "shard-b": {
+              "dockerSamples": 14,
+              "databaseSamples": 15,
+              "cpuPercent": 2.8961666666666663,
+              "blockReadMBps": 0.0,
+              "blockWriteMBps": 0.0,
+              "pgHitsPerSecond": 104.95804195804196,
+              "pgReadsPerSecond": 0.0,
+              "pgCommitsPerSecond": 1.1118881118881119
+            }
+          }
+        },
+        {
+          "targetRps": 200,
+          "medianSuccessfulRps": 200.13333333333333,
+          "medianCompletedRps": 200.13333333333333,
+          "passed": true,
+          "counts": {
+            "targetRequests": 9000,
+            "scheduled": 9005,
+            "completed": 9005,
+            "successful": 9005,
+            "dropped": 0,
+            "otherUncompleted": 0,
+            "transportErrors": 0,
+            "unavailable": 0,
+            "otherHttpErrors": 0
+          },
+          "successPercent": 100.0,
+          "userCounts": {
+            "1": {
+              "targetRequests": 4500,
+              "scheduled": 4503,
+              "completed": 4503,
+              "successful": 4503,
+              "dropped": 0,
+              "otherUncompleted": 0,
+              "transportErrors": 0,
+              "unavailable": 0,
+              "otherHttpErrors": 0
+            },
+            "3": {
+              "targetRequests": 4500,
+              "scheduled": 4502,
+              "completed": 4502,
+              "successful": 4502,
+              "dropped": 0,
+              "otherUncompleted": 0,
+              "transportErrors": 0,
+              "unavailable": 0,
+              "otherHttpErrors": 0
+            }
+          },
+          "userSuccessPercent": {
+            "1": 100.0,
+            "3": 100.0
+          },
+          "worstUserSuccessPercent": 100,
+          "worstUserP95Ms": {
+            "1": 9,
+            "3": 9
+          },
+          "latencyMs": {
+            "overall": {
+              "average": 3.9006997667444185,
+              "p50": 4,
+              "p95": 5
+            },
+            "user1": {
+              "average": 3.9013990672884744,
+              "p50": 4,
+              "p95": 6
+            },
+            "user3": {
+              "average": 3.9,
+              "p50": 4,
+              "p95": 5
+            }
+          },
+          "host": {
+            "cpuPercent": 49.544444444444444,
+            "diskBusyPercent": 1.8777777777777775,
+            "diskReadMBps": 0.13736153333333334,
+            "diskWriteMBps": 0.1430697333333333,
+            "samples": 16
+          },
+          "services": {
+            "meta-db": {
+              "dockerSamples": 16,
+              "databaseSamples": 16,
+              "cpuPercent": 7.401555555555556,
+              "blockReadMBps": 0.0,
+              "blockWriteMBps": 0.0027497826984222568,
+              "pgHitsPerSecond": 895.8653846153846,
+              "pgReadsPerSecond": 0.0,
+              "pgCommitsPerSecond": 197.94078144078142
+            },
+            "shard-a": {
+              "dockerSamples": 16,
+              "databaseSamples": 16,
+              "cpuPercent": 4.373444444444444,
+              "blockReadMBps": 0.0,
+              "blockWriteMBps": 0.0027497826984222568,
+              "pgHitsPerSecond": 515.8452380952381,
+              "pgReadsPerSecond": 0.0,
+              "pgCommitsPerSecond": 202.96031746031747
+            },
+            "shard-b": {
+              "dockerSamples": 16,
+              "databaseSamples": 16,
+              "cpuPercent": 1.9095555555555557,
+              "blockReadMBps": 0.0,
+              "blockWriteMBps": 0.0027497826984222568,
+              "pgHitsPerSecond": 112.40079365079366,
+              "pgReadsPerSecond": 0.0,
+              "pgCommitsPerSecond": 1.2380952380952381
+            }
+          }
+        },
+        {
+          "targetRps": 300,
+          "medianSuccessfulRps": 300.06666666666666,
+          "medianCompletedRps": 300.06666666666666,
+          "passed": true,
+          "counts": {
+            "targetRequests": 13500,
+            "scheduled": 13504,
+            "completed": 13504,
+            "successful": 13504,
+            "dropped": 0,
+            "otherUncompleted": 0,
+            "transportErrors": 0,
+            "unavailable": 0,
+            "otherHttpErrors": 0
+          },
+          "successPercent": 100.0,
+          "userCounts": {
+            "1": {
+              "targetRequests": 6750,
+              "scheduled": 6751,
+              "completed": 6751,
+              "successful": 6751,
+              "dropped": 0,
+              "otherUncompleted": 0,
+              "transportErrors": 0,
+              "unavailable": 0,
+              "otherHttpErrors": 0
+            },
+            "3": {
+              "targetRequests": 6750,
+              "scheduled": 6753,
+              "completed": 6753,
+              "successful": 6753,
+              "dropped": 0,
+              "otherUncompleted": 0,
+              "transportErrors": 0,
+              "unavailable": 0,
+              "otherHttpErrors": 0
+            }
+          },
+          "userSuccessPercent": {
+            "1": 100.0,
+            "3": 100.0
+          },
+          "worstUserSuccessPercent": 100,
+          "worstUserP95Ms": {
+            "1": 8,
+            "3": 8
+          },
+          "latencyMs": {
+            "overall": {
+              "average": 4.158631415241057,
+              "p50": 3,
+              "p95": 7
+            },
+            "user1": {
+              "average": 4.165333333333334,
+              "p50": 3,
+              "p95": 7
+            },
+            "user3": {
+              "average": 4.151932474455798,
+              "p50": 3,
+              "p95": 7
+            }
+          },
+          "host": {
+            "cpuPercent": 56.449999999999996,
+            "diskBusyPercent": 2.0,
+            "diskReadMBps": 0.0,
+            "diskWriteMBps": 3.9757875666666664,
+            "samples": 14
+          },
+          "services": {
+            "meta-db": {
+              "dockerSamples": 14,
+              "databaseSamples": 14,
+              "cpuPercent": 9.652833333333334,
+              "blockReadMBps": 0.0,
+              "blockWriteMBps": 0.005102237486756186,
+              "pgHitsPerSecond": 1295.00259000259,
+              "pgReadsPerSecond": 0.0,
+              "pgCommitsPerSecond": 297.4190624190624
+            },
+            "shard-a": {
+              "dockerSamples": 14,
+              "databaseSamples": 14,
+              "cpuPercent": 5.101,
+              "blockReadMBps": 0.0,
+              "blockWriteMBps": 0.002551118743378093,
+              "pgHitsPerSecond": 707.8130018130017,
+              "pgReadsPerSecond": 0.0,
+              "pgCommitsPerSecond": 300.43589743589746
+            },
+            "shard-b": {
+              "dockerSamples": 14,
+              "databaseSamples": 14,
+              "cpuPercent": 1.9909999999999999,
+              "blockReadMBps": 0.0,
+              "blockWriteMBps": 0.005102237486756186,
+              "pgHitsPerSecond": 109.36959336959336,
+              "pgReadsPerSecond": 0.0,
+              "pgCommitsPerSecond": 1.1838901838901839
+            }
+          }
+        },
+        {
+          "targetRps": 400,
+          "medianSuccessfulRps": 400.06666666666666,
+          "medianCompletedRps": 400.06666666666666,
+          "passed": false,
+          "counts": {
+            "targetRequests": 18000,
+            "scheduled": 18004,
+            "completed": 17979,
+            "successful": 17979,
+            "dropped": 25,
+            "otherUncompleted": 0,
+            "transportErrors": 0,
+            "unavailable": 0,
+            "otherHttpErrors": 0
+          },
+          "successPercent": 99.86114196845145,
+          "userCounts": {
+            "1": {
+              "targetRequests": 9000,
+              "scheduled": 9002,
+              "completed": 8989,
+              "successful": 8989,
+              "dropped": 13,
+              "otherUncompleted": 0,
+              "transportErrors": 0,
+              "unavailable": 0,
+              "otherHttpErrors": 0
+            },
+            "3": {
+              "targetRequests": 9000,
+              "scheduled": 9002,
+              "completed": 8990,
+              "successful": 8990,
+              "dropped": 12,
+              "otherUncompleted": 0,
+              "transportErrors": 0,
+              "unavailable": 0,
+              "otherHttpErrors": 0
+            }
+          },
+          "userSuccessPercent": {
+            "1": 99.85558764718951,
+            "3": 99.8666962897134
+          },
+          "worstUserSuccessPercent": 99.56681106297901,
+          "worstUserP95Ms": {
+            "1": 52,
+            "3": 54.65000000000009
+          },
+          "latencyMs": {
+            "overall": {
+              "average": 7.77890703098967,
+              "p50": 3,
+              "p95": 15.949999999999818
+            },
+            "user1": {
+              "average": 7.775408197267577,
+              "p50": 3,
+              "p95": 15
+            },
+            "user3": {
+              "average": 7.782405864711762,
+              "p50": 3,
+              "p95": 16
+            }
+          },
+          "host": {
+            "cpuPercent": 57.78888888888889,
+            "diskBusyPercent": 2.2333333333333334,
+            "diskReadMBps": 0.6338494888888889,
+            "diskWriteMBps": 1.1714913666666669,
+            "samples": 16
+          },
+          "services": {
+            "meta-db": {
+              "dockerSamples": 15,
+              "databaseSamples": 15,
+              "cpuPercent": 12.929333333333332,
+              "blockReadMBps": 0.0,
+              "blockWriteMBps": 0.0,
+              "pgHitsPerSecond": 1712.613247863248,
+              "pgReadsPerSecond": 0.0,
+              "pgCommitsPerSecond": 402.5497280497281
+            },
+            "shard-a": {
+              "dockerSamples": 15,
+              "databaseSamples": 15,
+              "cpuPercent": 6.792666666666666,
+              "blockReadMBps": 0.0,
+              "blockWriteMBps": 0.0,
+              "pgHitsPerSecond": 912.7210567210567,
+              "pgReadsPerSecond": 0.0,
+              "pgCommitsPerSecond": 403.248445998446
+            },
+            "shard-b": {
+              "dockerSamples": 15,
+              "databaseSamples": 15,
+              "cpuPercent": 1.336,
+              "blockReadMBps": 0.0,
+              "blockWriteMBps": 0.0,
+              "pgHitsPerSecond": 108.67094017094017,
+              "pgReadsPerSecond": 0.0,
+              "pgCommitsPerSecond": 1.172105672105672
+            }
+          }
+        },
+        {
+          "targetRps": 500,
+          "medianSuccessfulRps": 499.26666666666665,
+          "medianCompletedRps": 499.26666666666665,
+          "passed": false,
+          "counts": {
+            "targetRequests": 22500,
+            "scheduled": 22504,
+            "completed": 22385,
+            "successful": 22385,
+            "dropped": 119,
+            "otherUncompleted": 0,
+            "transportErrors": 0,
+            "unavailable": 0,
+            "otherHttpErrors": 0
+          },
+          "successPercent": 99.47120511908994,
+          "userCounts": {
+            "1": {
+              "targetRequests": 11250,
+              "scheduled": 11252,
+              "completed": 11194,
+              "successful": 11194,
+              "dropped": 58,
+              "otherUncompleted": 0,
+              "transportErrors": 0,
+              "unavailable": 0,
+              "otherHttpErrors": 0
+            },
+            "3": {
+              "targetRequests": 11250,
+              "scheduled": 11252,
+              "completed": 11191,
+              "successful": 11191,
+              "dropped": 61,
+              "otherUncompleted": 0,
+              "transportErrors": 0,
+              "unavailable": 0,
+              "otherHttpErrors": 0
+            }
+          },
+          "userSuccessPercent": {
+            "1": 99.48453608247422,
+            "3": 99.45787415570565
+          },
+          "worstUserSuccessPercent": 98.53372434017595,
+          "worstUserP95Ms": {
+            "1": 65.14999999999964,
+            "3": 65.25
+          },
+          "latencyMs": {
+            "overall": {
+              "average": 7.908666043530512,
+              "p50": 3,
+              "p95": 39
+            },
+            "user1": {
+              "average": 7.900667556742323,
+              "p50": 3,
+              "p95": 38
+            },
+            "user3": {
+              "average": 7.916666666666667,
+              "p50": 3,
+              "p95": 39
+            }
+          },
+          "host": {
+            "cpuPercent": 62.73333333333333,
+            "diskBusyPercent": 3.533333333333333,
+            "diskReadMBps": 0.41747986666666675,
+            "diskWriteMBps": 0.637082,
+            "samples": 15
+          },
+          "services": {
+            "meta-db": {
+              "dockerSamples": 15,
+              "databaseSamples": 14,
+              "cpuPercent": 16.087999999999997,
+              "blockReadMBps": 0.0,
+              "blockWriteMBps": 0.0,
+              "pgHitsPerSecond": 2052.60754985755,
+              "pgReadsPerSecond": 0.0,
+              "pgCommitsPerSecond": 487.40099715099717
+            },
+            "shard-a": {
+              "dockerSamples": 15,
+              "databaseSamples": 15,
+              "cpuPercent": 7.135333333333333,
+              "blockReadMBps": 0.0,
+              "blockWriteMBps": 0.0025603398492702327,
+              "pgHitsPerSecond": 1056.0,
+              "pgReadsPerSecond": 0.0,
+              "pgCommitsPerSecond": 474.35897435897436
+            },
+            "shard-b": {
+              "dockerSamples": 15,
+              "databaseSamples": 15,
+              "cpuPercent": 2.3493333333333335,
+              "blockReadMBps": 0.0,
+              "blockWriteMBps": 0.0,
+              "pgHitsPerSecond": 107.26495726495727,
+              "pgReadsPerSecond": 0.0,
+              "pgCommitsPerSecond": 1.188034188034188
+            }
+          }
+        },
+        {
+          "targetRps": 750,
+          "medianSuccessfulRps": 633.8,
+          "medianCompletedRps": 633.8,
+          "passed": false,
+          "counts": {
+            "targetRequests": 33750,
+            "scheduled": 33753,
+            "completed": 27698,
+            "successful": 27698,
+            "dropped": 6055,
+            "otherUncompleted": 0,
+            "transportErrors": 0,
+            "unavailable": 0,
+            "otherHttpErrors": 0
+          },
+          "successPercent": 82.06085385002815,
+          "userCounts": {
+            "1": {
+              "targetRequests": 16875,
+              "scheduled": 16877,
+              "completed": 13845,
+              "successful": 13845,
+              "dropped": 3032,
+              "otherUncompleted": 0,
+              "transportErrors": 0,
+              "unavailable": 0,
+              "otherHttpErrors": 0
+            },
+            "3": {
+              "targetRequests": 16875,
+              "scheduled": 16876,
+              "completed": 13853,
+              "successful": 13853,
+              "dropped": 3023,
+              "otherUncompleted": 0,
+              "transportErrors": 0,
+              "unavailable": 0,
+              "otherHttpErrors": 0
+            }
+          },
+          "userSuccessPercent": {
+            "1": 82.03472181074835,
+            "3": 82.08698743778146
+          },
+          "worstUserSuccessPercent": 65.4639175257732,
+          "worstUserP95Ms": {
+            "1": 211,
+            "3": 210
+          },
+          "latencyMs": {
+            "overall": {
+              "average": 47.384769117492375,
+              "p50": 12,
+              "p95": 167
+            },
+            "user1": {
+              "average": 47.35977277508942,
+              "p50": 12,
+              "p95": 167
+            },
+            "user3": {
+              "average": 47.409760201935214,
+              "p50": 12,
+              "p95": 168
+            }
+          },
+          "host": {
+            "cpuPercent": 84.21666666666667,
+            "diskBusyPercent": 5.033333333333333,
+            "diskReadMBps": 5.1908504833333335,
+            "diskWriteMBps": 15.379502416666666,
+            "samples": 14
+          },
+          "services": {
+            "meta-db": {
+              "dockerSamples": 14,
+              "databaseSamples": 14,
+              "cpuPercent": 26.846500000000002,
+              "blockReadMBps": 0.0,
+              "blockWriteMBps": 0.0,
+              "pgHitsPerSecond": 2667.037037037037,
+              "pgReadsPerSecond": 0.0,
+              "pgCommitsPerSecond": 640.7592592592592
+            },
+            "shard-a": {
+              "dockerSamples": 14,
+              "databaseSamples": 14,
+              "cpuPercent": 14.410499999999999,
+              "blockReadMBps": 0.0,
+              "blockWriteMBps": 0.0,
+              "pgHitsPerSecond": 1338.6222222222223,
+              "pgReadsPerSecond": 0.0,
+              "pgCommitsPerSecond": 617.9722222222222
+            },
+            "shard-b": {
+              "dockerSamples": 14,
+              "databaseSamples": 13,
+              "cpuPercent": 2.0456666666666665,
+              "blockReadMBps": 0.0,
+              "blockWriteMBps": 0.0,
+              "pgHitsPerSecond": 100.95555555555556,
+              "pgReadsPerSecond": 0.0,
+              "pgCommitsPerSecond": 1.0888888888888888
+            }
+          }
+        },
+        {
+          "targetRps": 1000,
+          "medianSuccessfulRps": 948.6666666666666,
+          "medianCompletedRps": 948.6666666666666,
+          "passed": false,
+          "counts": {
+            "targetRequests": 45000,
+            "scheduled": 45005,
+            "completed": 42512,
+            "successful": 42512,
+            "dropped": 2493,
+            "otherUncompleted": 0,
+            "transportErrors": 0,
+            "unavailable": 0,
+            "otherHttpErrors": 0
+          },
+          "successPercent": 94.4606154871681,
+          "userCounts": {
+            "1": {
+              "targetRequests": 22500,
+              "scheduled": 22503,
+              "completed": 21266,
+              "successful": 21266,
+              "dropped": 1237,
+              "otherUncompleted": 0,
+              "transportErrors": 0,
+              "unavailable": 0,
+              "otherHttpErrors": 0
+            },
+            "3": {
+              "targetRequests": 22500,
+              "scheduled": 22502,
+              "completed": 21246,
+              "successful": 21246,
+              "dropped": 1256,
+              "otherUncompleted": 0,
+              "transportErrors": 0,
+              "unavailable": 0,
+              "otherHttpErrors": 0
+            }
+          },
+          "userSuccessPercent": {
+            "1": 94.50295516153402,
+            "3": 94.41827393120612
+          },
+          "worstUserSuccessPercent": 92.4143447540328,
+          "worstUserP95Ms": {
+            "1": 100,
+            "3": 101
+          },
+          "latencyMs": {
+            "overall": {
+              "average": 29.896395097332373,
+              "p50": 14,
+              "p95": 87
+            },
+            "user1": {
+              "average": 29.847650619775152,
+              "p50": 14,
+              "p95": 87
+            },
+            "user3": {
+              "average": 29.94518176572418,
+              "p50": 14,
+              "p95": 87
+            }
+          },
+          "host": {
+            "cpuPercent": 73.7,
+            "diskBusyPercent": 2.5166666666666666,
+            "diskReadMBps": 0.6277361833333334,
+            "diskWriteMBps": 5.276531866666667,
+            "samples": 14
+          },
+          "services": {
+            "meta-db": {
+              "dockerSamples": 15,
+              "databaseSamples": 15,
+              "cpuPercent": 27.563333333333333,
+              "blockReadMBps": 0.0,
+              "blockWriteMBps": 0.0,
+              "pgHitsPerSecond": 3764.8547008547007,
+              "pgReadsPerSecond": 0.0,
+              "pgCommitsPerSecond": 916.0299145299145
+            },
+            "shard-a": {
+              "dockerSamples": 15,
+              "databaseSamples": 15,
+              "cpuPercent": 14.843333333333334,
+              "blockReadMBps": 0.0,
+              "blockWriteMBps": 0.0,
+              "pgHitsPerSecond": 1933.940170940171,
+              "pgReadsPerSecond": 0.0,
+              "pgCommitsPerSecond": 915.4102564102565
+            },
+            "shard-b": {
+              "dockerSamples": 15,
+              "databaseSamples": 15,
+              "cpuPercent": 1.4346666666666668,
+              "blockReadMBps": 0.0,
+              "blockWriteMBps": 0.0,
+              "pgHitsPerSecond": 105.3931623931624,
+              "pgReadsPerSecond": 0.0,
+              "pgCommitsPerSecond": 1.136752136752137
+            }
+          }
+        }
+      ]
+    },
+    {
+      "phase": "after",
+      "buckets": [
+        {
+          "bucketId": 3,
+          "owner": "shardA",
+          "version": 1
+        },
+        {
+          "bucketId": 5,
+          "owner": "shardC",
+          "version": 2
+        }
+      ],
+      "rounds": [
+        {
+          "rate": 100,
+          "repetition": 1,
+          "users": [
+            {
+              "userId": 1,
+              "startedAtUtc": "2026-12-10T05:46:08.200Z",
+              "targetRequests": 750,
+              "scheduled": 751,
+              "completed": 751,
+              "successful": 751,
+              "dropped": 0,
+              "otherUncompleted": 0,
+              "transportErrors": 0,
+              "unavailable": 0,
+              "otherHttpErrors": 0,
+              "averageMs": 3.4061251664447405,
+              "p50Ms": 3,
+              "p95Ms": 5,
+              "successPercent": 100,
+              "passed": true
+            },
+            {
+              "userId": 3,
+              "startedAtUtc": "2026-12-10T05:46:08.200Z",
+              "targetRequests": 750,
+              "scheduled": 751,
+              "completed": 751,
+              "successful": 751,
+              "dropped": 0,
+              "otherUncompleted": 0,
+              "transportErrors": 0,
+              "unavailable": 0,
+              "otherHttpErrors": 0,
+              "averageMs": 3.4154460719041277,
+              "p50Ms": 3,
+              "p95Ms": 5,
+              "successPercent": 100,
+              "passed": true
+            }
+          ],
+          "averageMs": 3.410785619174434,
+          "p50Ms": 3,
+          "p95Ms": 5,
+          "completedRps": 100.13333333333334,
+          "successfulRps": 100.13333333333334,
+          "passed": true,
+          "telemetry": {
+            "host": {
+              "cpuPercent": 32.0,
+              "diskBusyPercent": 1.0,
+              "diskReadMBps": 0.0,
+              "diskWriteMBps": 0.1204512,
+              "samples": 5
+            },
+            "services": {
+              "meta-db": {
+                "dockerSamples": 5,
+                "databaseSamples": 5,
+                "cpuPercent": 4.09,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 513.1666666666666,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 102.5
+              },
+              "shard-a": {
+                "dockerSamples": 5,
+                "databaseSamples": 5,
+                "cpuPercent": 3.4539999999999997,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 205.83333333333334,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 50.083333333333336
+              },
+              "shard-b": {
+                "dockerSamples": 5,
+                "databaseSamples": 5,
+                "cpuPercent": 1.81,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 108.16666666666667,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 1.1666666666666667
+              },
+              "shard-c": {
+                "dockerSamples": 5,
+                "databaseSamples": 5,
+                "cpuPercent": 1.352,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.04943765084148237,
+                "pgHitsPerSecond": 297.9166666666667,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 52.416666666666664
+              }
+            }
+          },
+          "telemetryWindowUtc": [
+            "2026-12-10T05:46:08.200000+00:00",
+            "2026-12-10T05:46:23.200000+00:00"
+          ]
+        },
+        {
+          "rate": 100,
+          "repetition": 2,
+          "users": [
+            {
+              "userId": 1,
+              "startedAtUtc": "2026-12-10T05:46:30.201Z",
+              "targetRequests": 750,
+              "scheduled": 750,
+              "completed": 750,
+              "successful": 750,
+              "dropped": 0,
+              "otherUncompleted": 0,
+              "transportErrors": 0,
+              "unavailable": 0,
+              "otherHttpErrors": 0,
+              "averageMs": 3.8533333333333335,
+              "p50Ms": 4,
+              "p95Ms": 5.5499999999999545,
+              "successPercent": 100,
+              "passed": true
+            },
+            {
+              "userId": 3,
+              "startedAtUtc": "2026-12-10T05:46:30.201Z",
+              "targetRequests": 750,
+              "scheduled": 750,
+              "completed": 750,
+              "successful": 750,
+              "dropped": 0,
+              "otherUncompleted": 0,
+              "transportErrors": 0,
+              "unavailable": 0,
+              "otherHttpErrors": 0,
+              "averageMs": 3.8693333333333335,
+              "p50Ms": 4,
+              "p95Ms": 6,
+              "successPercent": 100,
+              "passed": true
+            }
+          ],
+          "averageMs": 3.8613333333333335,
+          "p50Ms": 4,
+          "p95Ms": 6,
+          "completedRps": 100,
+          "successfulRps": 100,
+          "passed": true,
+          "telemetry": {
+            "host": {
+              "cpuPercent": 51.2,
+              "diskBusyPercent": 6.8,
+              "diskReadMBps": 9.1991676,
+              "diskWriteMBps": 0.32603,
+              "samples": 5
+            },
+            "services": {
+              "meta-db": {
+                "dockerSamples": 5,
+                "databaseSamples": 5,
+                "cpuPercent": 4.529999999999999,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 511.8333333333333,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 102.08333333333333
+              },
+              "shard-a": {
+                "dockerSamples": 5,
+                "databaseSamples": 5,
+                "cpuPercent": 3.5460000000000003,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 211.16666666666666,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 52.666666666666664
+              },
+              "shard-b": {
+                "dockerSamples": 5,
+                "databaseSamples": 5,
+                "cpuPercent": 2.154,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 108.16666666666667,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 1.1666666666666667
+              },
+              "shard-c": {
+                "dockerSamples": 5,
+                "databaseSamples": 5,
+                "cpuPercent": 2.73,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.008222683423399126,
+                "pgHitsPerSecond": 274.9230769230769,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 48.23076923076923
+              }
+            }
+          },
+          "telemetryWindowUtc": [
+            "2026-12-10T05:46:30.201000+00:00",
+            "2026-12-10T05:46:45.201000+00:00"
+          ]
+        },
+        {
+          "rate": 100,
+          "repetition": 3,
+          "users": [
+            {
+              "userId": 1,
+              "startedAtUtc": "2026-12-10T05:46:52.200Z",
+              "targetRequests": 750,
+              "scheduled": 751,
+              "completed": 751,
+              "successful": 751,
+              "dropped": 0,
+              "otherUncompleted": 0,
+              "transportErrors": 0,
+              "unavailable": 0,
+              "otherHttpErrors": 0,
+              "averageMs": 3.097203728362184,
+              "p50Ms": 3,
+              "p95Ms": 4,
+              "successPercent": 100,
+              "passed": true
+            },
+            {
+              "userId": 3,
+              "startedAtUtc": "2026-12-10T05:46:52.200Z",
+              "targetRequests": 750,
+              "scheduled": 751,
+              "completed": 751,
+              "successful": 751,
+              "dropped": 0,
+              "otherUncompleted": 0,
+              "transportErrors": 0,
+              "unavailable": 0,
+              "otherHttpErrors": 0,
+              "averageMs": 3.1198402130492675,
+              "p50Ms": 3,
+              "p95Ms": 4,
+              "successPercent": 100,
+              "passed": true
+            }
+          ],
+          "averageMs": 3.1085219707057257,
+          "p50Ms": 3,
+          "p95Ms": 4,
+          "completedRps": 100.13333333333334,
+          "successfulRps": 100.13333333333334,
+          "passed": true,
+          "telemetry": {
+            "host": {
+              "cpuPercent": 25.2,
+              "diskBusyPercent": 3.2,
+              "diskReadMBps": 0.0197004,
+              "diskWriteMBps": 0.1926902,
+              "samples": 5
+            },
+            "services": {
+              "meta-db": {
+                "dockerSamples": 5,
+                "databaseSamples": 5,
+                "cpuPercent": 4.0520000000000005,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 481.5,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 94.5
+              },
+              "shard-a": {
+                "dockerSamples": 5,
+                "databaseSamples": 4,
+                "cpuPercent": 2.59,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 190.1,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 46.7
+              },
+              "shard-b": {
+                "dockerSamples": 5,
+                "databaseSamples": 5,
+                "cpuPercent": 2.1420000000000003,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 108.16666666666667,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 1.1666666666666667
+              },
+              "shard-c": {
+                "dockerSamples": 5,
+                "databaseSamples": 5,
+                "cpuPercent": 2.65,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 334.0,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 52.416666666666664
+              }
+            }
+          },
+          "telemetryWindowUtc": [
+            "2026-12-10T05:46:52.200000+00:00",
+            "2026-12-10T05:47:07.200000+00:00"
+          ]
+        },
+        {
+          "rate": 200,
+          "repetition": 1,
+          "users": [
+            {
+              "userId": 1,
+              "startedAtUtc": "2026-12-10T05:47:14.200Z",
+              "targetRequests": 1500,
+              "scheduled": 1501,
+              "completed": 1501,
+              "successful": 1501,
+              "dropped": 0,
+              "otherUncompleted": 0,
+              "transportErrors": 0,
+              "unavailable": 0,
+              "otherHttpErrors": 0,
+              "averageMs": 3.3997335109926716,
+              "p50Ms": 3,
+              "p95Ms": 5,
+              "successPercent": 100,
+              "passed": true
+            },
+            {
+              "userId": 3,
+              "startedAtUtc": "2026-12-10T05:47:14.200Z",
+              "targetRequests": 1500,
+              "scheduled": 1501,
+              "completed": 1501,
+              "successful": 1501,
+              "dropped": 0,
+              "otherUncompleted": 0,
+              "transportErrors": 0,
+              "unavailable": 0,
+              "otherHttpErrors": 0,
+              "averageMs": 3.3777481678880745,
+              "p50Ms": 3,
+              "p95Ms": 5,
+              "successPercent": 100,
+              "passed": true
+            }
+          ],
+          "averageMs": 3.388740839440373,
+          "p50Ms": 3,
+          "p95Ms": 5,
+          "completedRps": 200.13333333333333,
+          "successfulRps": 200.13333333333333,
+          "passed": true,
+          "telemetry": {
+            "host": {
+              "cpuPercent": 41.8,
+              "diskBusyPercent": 2.6,
+              "diskReadMBps": 0.1657506,
+              "diskWriteMBps": 11.8915404,
+              "samples": 5
+            },
+            "services": {
+              "meta-db": {
+                "dockerSamples": 5,
+                "databaseSamples": 5,
+                "cpuPercent": 9.11,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 854.6923076923077,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 188.6153846153846
+              },
+              "shard-a": {
+                "dockerSamples": 5,
+                "databaseSamples": 5,
+                "cpuPercent": 4.14,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 315.5,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 103.16666666666667
+              },
+              "shard-b": {
+                "dockerSamples": 5,
+                "databaseSamples": 5,
+                "cpuPercent": 3.064,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 111.66666666666667,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 1.25
+              },
+              "shard-c": {
+                "dockerSamples": 5,
+                "databaseSamples": 5,
+                "cpuPercent": 3.8920000000000003,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 388.9166666666667,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 95.08333333333333
+              }
+            }
+          },
+          "telemetryWindowUtc": [
+            "2026-12-10T05:47:14.200000+00:00",
+            "2026-12-10T05:47:29.200000+00:00"
+          ]
+        },
+        {
+          "rate": 200,
+          "repetition": 2,
+          "users": [
+            {
+              "userId": 1,
+              "startedAtUtc": "2026-12-10T05:47:36.201Z",
+              "targetRequests": 1500,
+              "scheduled": 1501,
+              "completed": 1501,
+              "successful": 1501,
+              "dropped": 0,
+              "otherUncompleted": 0,
+              "transportErrors": 0,
+              "unavailable": 0,
+              "otherHttpErrors": 0,
+              "averageMs": 2.8674217188540974,
+              "p50Ms": 3,
+              "p95Ms": 4,
+              "successPercent": 100,
+              "passed": true
+            },
+            {
+              "userId": 3,
+              "startedAtUtc": "2026-12-10T05:47:36.201Z",
+              "targetRequests": 1500,
+              "scheduled": 1500,
+              "completed": 1500,
+              "successful": 1500,
+              "dropped": 0,
+              "otherUncompleted": 0,
+              "transportErrors": 0,
+              "unavailable": 0,
+              "otherHttpErrors": 0,
+              "averageMs": 2.8453333333333335,
+              "p50Ms": 3,
+              "p95Ms": 4,
+              "successPercent": 100,
+              "passed": true
+            }
+          ],
+          "averageMs": 2.8563812062645786,
+          "p50Ms": 3,
+          "p95Ms": 4,
+          "completedRps": 200.06666666666666,
+          "successfulRps": 200.06666666666666,
+          "passed": true,
+          "telemetry": {
+            "host": {
+              "cpuPercent": 38.4,
+              "diskBusyPercent": 2.6,
+              "diskReadMBps": 0.90104,
+              "diskWriteMBps": 0.4241882,
+              "samples": 5
+            },
+            "services": {
+              "meta-db": {
+                "dockerSamples": 5,
+                "databaseSamples": 5,
+                "cpuPercent": 7.0680000000000005,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 916.8333333333334,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 203.33333333333334
+              },
+              "shard-a": {
+                "dockerSamples": 5,
+                "databaseSamples": 5,
+                "cpuPercent": 2.996,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 307.5,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 100.91666666666667
+              },
+              "shard-b": {
+                "dockerSamples": 5,
+                "databaseSamples": 5,
+                "cpuPercent": 2.222,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 108.16666666666667,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 1.1666666666666667
+              },
+              "shard-c": {
+                "dockerSamples": 5,
+                "databaseSamples": 5,
+                "cpuPercent": 2.682,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 395.8333333333333,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 101.41666666666667
+              }
+            }
+          },
+          "telemetryWindowUtc": [
+            "2026-12-10T05:47:36.201000+00:00",
+            "2026-12-10T05:47:51.201000+00:00"
+          ]
+        },
+        {
+          "rate": 200,
+          "repetition": 3,
+          "users": [
+            {
+              "userId": 1,
+              "startedAtUtc": "2026-12-10T05:47:58.200Z",
+              "targetRequests": 1500,
+              "scheduled": 1500,
+              "completed": 1500,
+              "successful": 1500,
+              "dropped": 0,
+              "otherUncompleted": 0,
+              "transportErrors": 0,
+              "unavailable": 0,
+              "otherHttpErrors": 0,
+              "averageMs": 3.4766666666666666,
+              "p50Ms": 3,
+              "p95Ms": 4,
+              "successPercent": 100,
+              "passed": true
+            },
+            {
+              "userId": 3,
+              "startedAtUtc": "2026-12-10T05:47:58.200Z",
+              "targetRequests": 1500,
+              "scheduled": 1500,
+              "completed": 1500,
+              "successful": 1500,
+              "dropped": 0,
+              "otherUncompleted": 0,
+              "transportErrors": 0,
+              "unavailable": 0,
+              "otherHttpErrors": 0,
+              "averageMs": 3.4526666666666666,
+              "p50Ms": 3,
+              "p95Ms": 4,
+              "successPercent": 100,
+              "passed": true
+            }
+          ],
+          "averageMs": 3.4646666666666666,
+          "p50Ms": 3,
+          "p95Ms": 4,
+          "completedRps": 200,
+          "successfulRps": 200,
+          "passed": true,
+          "telemetry": {
+            "host": {
+              "cpuPercent": 45.8,
+              "diskBusyPercent": 3.0,
+              "diskReadMBps": 0.5485146,
+              "diskWriteMBps": 0.4289384,
+              "samples": 5
+            },
+            "services": {
+              "meta-db": {
+                "dockerSamples": 4,
+                "databaseSamples": 4,
+                "cpuPercent": 6.675,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 898.4444444444445,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 199.11111111111111
+              },
+              "shard-a": {
+                "dockerSamples": 4,
+                "databaseSamples": 4,
+                "cpuPercent": 4.92,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 287.3333333333333,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 91.55555555555556
+              },
+              "shard-b": {
+                "dockerSamples": 4,
+                "databaseSamples": 4,
+                "cpuPercent": 1.7975,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 106.44444444444444,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 1.1111111111111112
+              },
+              "shard-c": {
+                "dockerSamples": 4,
+                "databaseSamples": 4,
+                "cpuPercent": 4.49,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 461.55555555555554,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 104.55555555555556
+              }
+            }
+          },
+          "telemetryWindowUtc": [
+            "2026-12-10T05:47:58.200000+00:00",
+            "2026-12-10T05:48:13.200000+00:00"
+          ]
+        },
+        {
+          "rate": 300,
+          "repetition": 1,
+          "users": [
+            {
+              "userId": 1,
+              "startedAtUtc": "2026-12-10T05:48:20.200Z",
+              "targetRequests": 2250,
+              "scheduled": 2251,
+              "completed": 2251,
+              "successful": 2251,
+              "dropped": 0,
+              "otherUncompleted": 0,
+              "transportErrors": 0,
+              "unavailable": 0,
+              "otherHttpErrors": 0,
+              "averageMs": 2.8720568636161707,
+              "p50Ms": 3,
+              "p95Ms": 4,
+              "successPercent": 100,
+              "passed": true
+            },
+            {
+              "userId": 3,
+              "startedAtUtc": "2026-12-10T05:48:20.200Z",
+              "targetRequests": 2250,
+              "scheduled": 2251,
+              "completed": 2251,
+              "successful": 2251,
+              "dropped": 0,
+              "otherUncompleted": 0,
+              "transportErrors": 0,
+              "unavailable": 0,
+              "otherHttpErrors": 0,
+              "averageMs": 2.8676143936028433,
+              "p50Ms": 3,
+              "p95Ms": 4,
+              "successPercent": 100,
+              "passed": true
+            }
+          ],
+          "averageMs": 2.869835628609507,
+          "p50Ms": 3,
+          "p95Ms": 4,
+          "completedRps": 300.1333333333333,
+          "successfulRps": 300.1333333333333,
+          "passed": true,
+          "telemetry": {
+            "host": {
+              "cpuPercent": 29.0,
+              "diskBusyPercent": 2.75,
+              "diskReadMBps": 0.760924,
+              "diskWriteMBps": 0.39774225,
+              "samples": 4
+            },
+            "services": {
+              "meta-db": {
+                "dockerSamples": 5,
+                "databaseSamples": 5,
+                "cpuPercent": 10.046,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 1224.9166666666667,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 279.0
+              },
+              "shard-a": {
+                "dockerSamples": 5,
+                "databaseSamples": 5,
+                "cpuPercent": 4.034000000000001,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 394.25,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 141.33333333333334
+              },
+              "shard-b": {
+                "dockerSamples": 5,
+                "databaseSamples": 5,
+                "cpuPercent": 2.544,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 114.25,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 1.3333333333333333
+              },
+              "shard-c": {
+                "dockerSamples": 5,
+                "databaseSamples": 5,
+                "cpuPercent": 3.152,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 481.0833333333333,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 141.33333333333334
+              }
+            }
+          },
+          "telemetryWindowUtc": [
+            "2026-12-10T05:48:20.200000+00:00",
+            "2026-12-10T05:48:35.200000+00:00"
+          ]
+        },
+        {
+          "rate": 300,
+          "repetition": 2,
+          "users": [
+            {
+              "userId": 1,
+              "startedAtUtc": "2026-12-10T05:48:42.200Z",
+              "targetRequests": 2250,
+              "scheduled": 2251,
+              "completed": 2251,
+              "successful": 2251,
+              "dropped": 0,
+              "otherUncompleted": 0,
+              "transportErrors": 0,
+              "unavailable": 0,
+              "otherHttpErrors": 0,
+              "averageMs": 2.9511328298533983,
+              "p50Ms": 3,
+              "p95Ms": 5,
+              "successPercent": 100,
+              "passed": true
+            },
+            {
+              "userId": 3,
+              "startedAtUtc": "2026-12-10T05:48:42.200Z",
+              "targetRequests": 2250,
+              "scheduled": 2251,
+              "completed": 2251,
+              "successful": 2251,
+              "dropped": 0,
+              "otherUncompleted": 0,
+              "transportErrors": 0,
+              "unavailable": 0,
+              "otherHttpErrors": 0,
+              "averageMs": 2.956019546868059,
+              "p50Ms": 3,
+              "p95Ms": 5,
+              "successPercent": 100,
+              "passed": true
+            }
+          ],
+          "averageMs": 2.9535761883607288,
+          "p50Ms": 3,
+          "p95Ms": 5,
+          "completedRps": 300.1333333333333,
+          "successfulRps": 300.1333333333333,
+          "passed": true,
+          "telemetry": {
+            "host": {
+              "cpuPercent": 39.2,
+              "diskBusyPercent": 2.0,
+              "diskReadMBps": 0.3350586,
+              "diskWriteMBps": 0.1736812,
+              "samples": 5
+            },
+            "services": {
+              "meta-db": {
+                "dockerSamples": 5,
+                "databaseSamples": 5,
+                "cpuPercent": 8.794,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 1316.1666666666667,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 303.1666666666667
+              },
+              "shard-a": {
+                "dockerSamples": 5,
+                "databaseSamples": 5,
+                "cpuPercent": 3.5420000000000003,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 412.6666666666667,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 153.41666666666666
+              },
+              "shard-b": {
+                "dockerSamples": 5,
+                "databaseSamples": 5,
+                "cpuPercent": 1.496,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 99.84615384615384,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 1.0769230769230769
+              },
+              "shard-c": {
+                "dockerSamples": 5,
+                "databaseSamples": 5,
+                "cpuPercent": 4.176,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.016363158708158073,
+                "pgHitsPerSecond": 462.3076923076923,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 142.76923076923077
+              }
+            }
+          },
+          "telemetryWindowUtc": [
+            "2026-12-10T05:48:42.200000+00:00",
+            "2026-12-10T05:48:57.200000+00:00"
+          ]
+        },
+        {
+          "rate": 300,
+          "repetition": 3,
+          "users": [
+            {
+              "userId": 1,
+              "startedAtUtc": "2026-12-10T05:49:04.200Z",
+              "targetRequests": 2250,
+              "scheduled": 2251,
+              "completed": 2251,
+              "successful": 2251,
+              "dropped": 0,
+              "otherUncompleted": 0,
+              "transportErrors": 0,
+              "unavailable": 0,
+              "otherHttpErrors": 0,
+              "averageMs": 3.0861839182585515,
+              "p50Ms": 3,
+              "p95Ms": 4,
+              "successPercent": 100,
+              "passed": true
+            },
+            {
+              "userId": 3,
+              "startedAtUtc": "2026-12-10T05:49:04.200Z",
+              "targetRequests": 2250,
+              "scheduled": 2251,
+              "completed": 2251,
+              "successful": 2251,
+              "dropped": 0,
+              "otherUncompleted": 0,
+              "transportErrors": 0,
+              "unavailable": 0,
+              "otherHttpErrors": 0,
+              "averageMs": 3.075521990226566,
+              "p50Ms": 3,
+              "p95Ms": 4,
+              "successPercent": 100,
+              "passed": true
+            }
+          ],
+          "averageMs": 3.080852954242559,
+          "p50Ms": 3,
+          "p95Ms": 4,
+          "completedRps": 300.1333333333333,
+          "successfulRps": 300.1333333333333,
+          "passed": true,
+          "telemetry": {
+            "host": {
+              "cpuPercent": 38.6,
+              "diskBusyPercent": 4.2,
+              "diskReadMBps": 0.0588396,
+              "diskWriteMBps": 0.24557579999999998,
+              "samples": 5
+            },
+            "services": {
+              "meta-db": {
+                "dockerSamples": 5,
+                "databaseSamples": 5,
+                "cpuPercent": 8.436,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 1214.0,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 279.61538461538464
+              },
+              "shard-a": {
+                "dockerSamples": 5,
+                "databaseSamples": 5,
+                "cpuPercent": 2.896,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 381.6923076923077,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 142.0
+              },
+              "shard-b": {
+                "dockerSamples": 5,
+                "databaseSamples": 5,
+                "cpuPercent": 1.388,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 108.16666666666667,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 1.1666666666666667
+              },
+              "shard-c": {
+                "dockerSamples": 5,
+                "databaseSamples": 5,
+                "cpuPercent": 5.7,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 521.0,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 164.33333333333334
+              }
+            }
+          },
+          "telemetryWindowUtc": [
+            "2026-12-10T05:49:04.200000+00:00",
+            "2026-12-10T05:49:19.200000+00:00"
+          ]
+        },
+        {
+          "rate": 400,
+          "repetition": 1,
+          "users": [
+            {
+              "userId": 1,
+              "startedAtUtc": "2026-12-10T05:49:26.201Z",
+              "targetRequests": 3000,
+              "scheduled": 3001,
+              "completed": 3001,
+              "successful": 3001,
+              "dropped": 0,
+              "otherUncompleted": 0,
+              "transportErrors": 0,
+              "unavailable": 0,
+              "otherHttpErrors": 0,
+              "averageMs": 2.715428190603132,
+              "p50Ms": 3,
+              "p95Ms": 4,
+              "successPercent": 100,
+              "passed": true
+            },
+            {
+              "userId": 3,
+              "startedAtUtc": "2026-12-10T05:49:26.201Z",
+              "targetRequests": 3000,
+              "scheduled": 3001,
+              "completed": 3001,
+              "successful": 3001,
+              "dropped": 0,
+              "otherUncompleted": 0,
+              "transportErrors": 0,
+              "unavailable": 0,
+              "otherHttpErrors": 0,
+              "averageMs": 2.7187604131956014,
+              "p50Ms": 3,
+              "p95Ms": 4,
+              "successPercent": 100,
+              "passed": true
+            }
+          ],
+          "averageMs": 2.7170943018993667,
+          "p50Ms": 3,
+          "p95Ms": 4,
+          "completedRps": 400.1333333333333,
+          "successfulRps": 400.1333333333333,
+          "passed": true,
+          "telemetry": {
+            "host": {
+              "cpuPercent": 42.6,
+              "diskBusyPercent": 2.2,
+              "diskReadMBps": 0.003484,
+              "diskWriteMBps": 0.5005978,
+              "samples": 5
+            },
+            "services": {
+              "meta-db": {
+                "dockerSamples": 5,
+                "databaseSamples": 5,
+                "cpuPercent": 11.443999999999999,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 1822.5833333333333,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 428.5833333333333
+              },
+              "shard-a": {
+                "dockerSamples": 5,
+                "databaseSamples": 5,
+                "cpuPercent": 3.8699999999999997,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 544.4166666666666,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 216.41666666666666
+              },
+              "shard-b": {
+                "dockerSamples": 5,
+                "databaseSamples": 5,
+                "cpuPercent": 1.7420000000000002,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 114.25,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 1.3333333333333333
+              },
+              "shard-c": {
+                "dockerSamples": 5,
+                "databaseSamples": 5,
+                "cpuPercent": 3.3659999999999997,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 606.0833333333334,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 203.66666666666666
+              }
+            }
+          },
+          "telemetryWindowUtc": [
+            "2026-12-10T05:49:26.201000+00:00",
+            "2026-12-10T05:49:41.201000+00:00"
+          ]
+        },
+        {
+          "rate": 400,
+          "repetition": 2,
+          "users": [
+            {
+              "userId": 1,
+              "startedAtUtc": "2026-12-10T05:49:48.201Z",
+              "targetRequests": 3000,
+              "scheduled": 3001,
+              "completed": 3001,
+              "successful": 3001,
+              "dropped": 0,
+              "otherUncompleted": 0,
+              "transportErrors": 0,
+              "unavailable": 0,
+              "otherHttpErrors": 0,
+              "averageMs": 2.78273908697101,
+              "p50Ms": 2,
+              "p95Ms": 4,
+              "successPercent": 100,
+              "passed": true
+            },
+            {
+              "userId": 3,
+              "startedAtUtc": "2026-12-10T05:49:48.201Z",
+              "targetRequests": 3000,
+              "scheduled": 3001,
+              "completed": 3001,
+              "successful": 3001,
+              "dropped": 0,
+              "otherUncompleted": 0,
+              "transportErrors": 0,
+              "unavailable": 0,
+              "otherHttpErrors": 0,
+              "averageMs": 2.7874041986004667,
+              "p50Ms": 2,
+              "p95Ms": 4,
+              "successPercent": 100,
+              "passed": true
+            }
+          ],
+          "averageMs": 2.7850716427857383,
+          "p50Ms": 2,
+          "p95Ms": 4,
+          "completedRps": 400.1333333333333,
+          "successfulRps": 400.1333333333333,
+          "passed": true,
+          "telemetry": {
+            "host": {
+              "cpuPercent": 36.25,
+              "diskBusyPercent": 1.5,
+              "diskReadMBps": 0.0,
+              "diskWriteMBps": 3.34548125,
+              "samples": 4
+            },
+            "services": {
+              "meta-db": {
+                "dockerSamples": 4,
+                "databaseSamples": 4,
+                "cpuPercent": 11.745000000000001,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 1718.7777777777778,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 403.44444444444446
+              },
+              "shard-a": {
+                "dockerSamples": 4,
+                "databaseSamples": 4,
+                "cpuPercent": 5.405,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 511.1111111111111,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 203.44444444444446
+              },
+              "shard-b": {
+                "dockerSamples": 4,
+                "databaseSamples": 4,
+                "cpuPercent": 1.8725,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 106.44444444444444,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 1.1111111111111112
+              },
+              "shard-c": {
+                "dockerSamples": 4,
+                "databaseSamples": 4,
+                "cpuPercent": 4.605,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 551.8,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 183.8
+              }
+            }
+          },
+          "telemetryWindowUtc": [
+            "2026-12-10T05:49:48.201000+00:00",
+            "2026-12-10T05:50:03.201000+00:00"
+          ]
+        },
+        {
+          "rate": 400,
+          "repetition": 3,
+          "users": [
+            {
+              "userId": 1,
+              "startedAtUtc": "2026-12-10T05:50:10.201Z",
+              "targetRequests": 3000,
+              "scheduled": 3000,
+              "completed": 3000,
+              "successful": 3000,
+              "dropped": 0,
+              "otherUncompleted": 0,
+              "transportErrors": 0,
+              "unavailable": 0,
+              "otherHttpErrors": 0,
+              "averageMs": 3.3053333333333335,
+              "p50Ms": 3,
+              "p95Ms": 5,
+              "successPercent": 100,
+              "passed": true
+            },
+            {
+              "userId": 3,
+              "startedAtUtc": "2026-12-10T05:50:10.201Z",
+              "targetRequests": 3000,
+              "scheduled": 3001,
+              "completed": 3001,
+              "successful": 3001,
+              "dropped": 0,
+              "otherUncompleted": 0,
+              "transportErrors": 0,
+              "unavailable": 0,
+              "otherHttpErrors": 0,
+              "averageMs": 3.2875708097300897,
+              "p50Ms": 3,
+              "p95Ms": 5,
+              "successPercent": 100,
+              "passed": true
+            }
+          ],
+          "averageMs": 3.296450591568072,
+          "p50Ms": 3,
+          "p95Ms": 5,
+          "completedRps": 400.06666666666666,
+          "successfulRps": 400.06666666666666,
+          "passed": true,
+          "telemetry": {
+            "host": {
+              "cpuPercent": 39.8,
+              "diskBusyPercent": 0.8,
+              "diskReadMBps": 0.053383599999999996,
+              "diskWriteMBps": 0.0,
+              "samples": 5
+            },
+            "services": {
+              "meta-db": {
+                "dockerSamples": 4,
+                "databaseSamples": 4,
+                "cpuPercent": 11.842500000000001,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 1541.8,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 362.5
+              },
+              "shard-a": {
+                "dockerSamples": 4,
+                "databaseSamples": 4,
+                "cpuPercent": 5.1775,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 462.3,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 182.8
+              },
+              "shard-b": {
+                "dockerSamples": 4,
+                "databaseSamples": 5,
+                "cpuPercent": 2.14,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 108.16666666666667,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 1.1666666666666667
+              },
+              "shard-c": {
+                "dockerSamples": 4,
+                "databaseSamples": 5,
+                "cpuPercent": 4.6,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 632.8333333333334,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 219.75
+              }
+            }
+          },
+          "telemetryWindowUtc": [
+            "2026-12-10T05:50:10.201000+00:00",
+            "2026-12-10T05:50:25.201000+00:00"
+          ]
+        },
+        {
+          "rate": 500,
+          "repetition": 1,
+          "users": [
+            {
+              "userId": 1,
+              "startedAtUtc": "2026-12-10T05:50:32.200Z",
+              "targetRequests": 3750,
+              "scheduled": 3750,
+              "completed": 3750,
+              "successful": 3750,
+              "dropped": 0,
+              "otherUncompleted": 0,
+              "transportErrors": 0,
+              "unavailable": 0,
+              "otherHttpErrors": 0,
+              "averageMs": 3.9010666666666665,
+              "p50Ms": 2,
+              "p95Ms": 6,
+              "successPercent": 100,
+              "passed": true
+            },
+            {
+              "userId": 3,
+              "startedAtUtc": "2026-12-10T05:50:32.200Z",
+              "targetRequests": 3750,
+              "scheduled": 3750,
+              "completed": 3750,
+              "successful": 3750,
+              "dropped": 0,
+              "otherUncompleted": 0,
+              "transportErrors": 0,
+              "unavailable": 0,
+              "otherHttpErrors": 0,
+              "averageMs": 3.9101333333333335,
+              "p50Ms": 2,
+              "p95Ms": 7,
+              "successPercent": 100,
+              "passed": true
+            }
+          ],
+          "averageMs": 3.9056,
+          "p50Ms": 2,
+          "p95Ms": 7,
+          "completedRps": 500,
+          "successfulRps": 500,
+          "passed": true,
+          "telemetry": {
+            "host": {
+              "cpuPercent": 49.25,
+              "diskBusyPercent": 1.5,
+              "diskReadMBps": 0.00437875,
+              "diskWriteMBps": 0.25080025,
+              "samples": 4
+            },
+            "services": {
+              "meta-db": {
+                "dockerSamples": 5,
+                "databaseSamples": 5,
+                "cpuPercent": 14.547999999999998,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 1951.1666666666667,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 461.9166666666667
+              },
+              "shard-a": {
+                "dockerSamples": 5,
+                "databaseSamples": 5,
+                "cpuPercent": 4.8,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 571.0,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 232.58333333333334
+              },
+              "shard-b": {
+                "dockerSamples": 5,
+                "databaseSamples": 5,
+                "cpuPercent": 1.7600000000000002,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 108.16666666666667,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 1.1666666666666667
+              },
+              "shard-c": {
+                "dockerSamples": 5,
+                "databaseSamples": 4,
+                "cpuPercent": 4.6240000000000006,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 642.0,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 229.0
+              }
+            }
+          },
+          "telemetryWindowUtc": [
+            "2026-12-10T05:50:32.200000+00:00",
+            "2026-12-10T05:50:47.200000+00:00"
+          ]
+        },
+        {
+          "rate": 500,
+          "repetition": 2,
+          "users": [
+            {
+              "userId": 1,
+              "startedAtUtc": "2026-12-10T05:50:54.200Z",
+              "targetRequests": 3750,
+              "scheduled": 3751,
+              "completed": 3751,
+              "successful": 3751,
+              "dropped": 0,
+              "otherUncompleted": 0,
+              "transportErrors": 0,
+              "unavailable": 0,
+              "otherHttpErrors": 0,
+              "averageMs": 2.6299653425753133,
+              "p50Ms": 2,
+              "p95Ms": 4,
+              "successPercent": 100,
+              "passed": true
+            },
+            {
+              "userId": 3,
+              "startedAtUtc": "2026-12-10T05:50:54.200Z",
+              "targetRequests": 3750,
+              "scheduled": 3751,
+              "completed": 3751,
+              "successful": 3751,
+              "dropped": 0,
+              "otherUncompleted": 0,
+              "transportErrors": 0,
+              "unavailable": 0,
+              "otherHttpErrors": 0,
+              "averageMs": 2.6336976806185017,
+              "p50Ms": 2,
+              "p95Ms": 4,
+              "successPercent": 100,
+              "passed": true
+            }
+          ],
+          "averageMs": 2.6318315115969075,
+          "p50Ms": 2,
+          "p95Ms": 4,
+          "completedRps": 500.1333333333333,
+          "successfulRps": 500.1333333333333,
+          "passed": true,
+          "telemetry": {
+            "host": {
+              "cpuPercent": 44.8,
+              "diskBusyPercent": 2.0,
+              "diskReadMBps": 0.337617,
+              "diskWriteMBps": 0.1777572,
+              "samples": 5
+            },
+            "services": {
+              "meta-db": {
+                "dockerSamples": 5,
+                "databaseSamples": 5,
+                "cpuPercent": 12.331999999999999,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 2108.3846153846152,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 502.7692307692308
+              },
+              "shard-a": {
+                "dockerSamples": 5,
+                "databaseSamples": 5,
+                "cpuPercent": 5.628,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 561.7142857142857,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 235.5
+              },
+              "shard-b": {
+                "dockerSamples": 5,
+                "databaseSamples": 5,
+                "cpuPercent": 2.3600000000000003,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 99.84615384615384,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 1.0769230769230769
+              },
+              "shard-c": {
+                "dockerSamples": 5,
+                "databaseSamples": 5,
+                "cpuPercent": 5.49,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 687.6923076923077,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 254.6153846153846
+              }
+            }
+          },
+          "telemetryWindowUtc": [
+            "2026-12-10T05:50:54.200000+00:00",
+            "2026-12-10T05:51:09.200000+00:00"
+          ]
+        },
+        {
+          "rate": 500,
+          "repetition": 3,
+          "users": [
+            {
+              "userId": 1,
+              "startedAtUtc": "2026-12-10T05:51:16.201Z",
+              "targetRequests": 3750,
+              "scheduled": 3750,
+              "completed": 3674,
+              "successful": 3674,
+              "dropped": 76,
+              "otherUncompleted": 0,
+              "transportErrors": 0,
+              "unavailable": 0,
+              "otherHttpErrors": 0,
+              "averageMs": 20.74006532389766,
+              "p50Ms": 3,
+              "p95Ms": 130,
+              "successPercent": 97.97333333333333,
+              "passed": false
+            },
+            {
+              "userId": 3,
+              "startedAtUtc": "2026-12-10T05:51:16.201Z",
+              "targetRequests": 3750,
+              "scheduled": 3751,
+              "completed": 3678,
+              "successful": 3678,
+              "dropped": 73,
+              "otherUncompleted": 0,
+              "transportErrors": 0,
+              "unavailable": 0,
+              "otherHttpErrors": 0,
+              "averageMs": 20.77678085916259,
+              "p50Ms": 3,
+              "p95Ms": 133,
+              "successPercent": 98.05385230605171,
+              "passed": false
+            }
+          ],
+          "averageMs": 20.758433079434166,
+          "p50Ms": 3,
+          "p95Ms": 131,
+          "completedRps": 490.1333333333333,
+          "successfulRps": 490.1333333333333,
+          "passed": false,
+          "telemetry": {
+            "host": {
+              "cpuPercent": 75.0,
+              "diskBusyPercent": 8.0,
+              "diskReadMBps": 3.8337562000000003,
+              "diskWriteMBps": 15.633989,
+              "samples": 5
+            },
+            "services": {
+              "meta-db": {
+                "dockerSamples": 5,
+                "databaseSamples": 5,
+                "cpuPercent": 20.43,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 2071.6428571428573,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 494.64285714285717
+              },
+              "shard-a": {
+                "dockerSamples": 5,
+                "databaseSamples": 5,
+                "cpuPercent": 6.896000000000001,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 593.0,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 247.64285714285714
+              },
+              "shard-b": {
+                "dockerSamples": 5,
+                "databaseSamples": 5,
+                "cpuPercent": 1.004,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 100.14285714285714,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 1.2142857142857142
+              },
+              "shard-c": {
+                "dockerSamples": 5,
+                "databaseSamples": 5,
+                "cpuPercent": 6.294,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 647.0714285714286,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 230.92857142857142
+              }
+            }
+          },
+          "telemetryWindowUtc": [
+            "2026-12-10T05:51:16.201000+00:00",
+            "2026-12-10T05:51:31.201000+00:00"
+          ]
+        },
+        {
+          "rate": 750,
+          "repetition": 1,
+          "users": [
+            {
+              "userId": 1,
+              "startedAtUtc": "2026-12-10T05:51:38.200Z",
+              "targetRequests": 5625,
+              "scheduled": 5626,
+              "completed": 4871,
+              "successful": 4871,
+              "dropped": 755,
+              "otherUncompleted": 0,
+              "transportErrors": 0,
+              "unavailable": 0,
+              "otherHttpErrors": 0,
+              "averageMs": 48.476082939848084,
+              "p50Ms": 20,
+              "p95Ms": 163.5,
+              "successPercent": 86.58016352648417,
+              "passed": false
+            },
+            {
+              "userId": 3,
+              "startedAtUtc": "2026-12-10T05:51:38.200Z",
+              "targetRequests": 5625,
+              "scheduled": 5626,
+              "completed": 4868,
+              "successful": 4868,
+              "dropped": 758,
+              "otherUncompleted": 0,
+              "transportErrors": 0,
+              "unavailable": 0,
+              "otherHttpErrors": 0,
+              "averageMs": 48.37612982744454,
+              "p50Ms": 20,
+              "p95Ms": 161.64999999999964,
+              "successPercent": 86.52683967294703,
+              "passed": false
+            }
+          ],
+          "averageMs": 48.42612177841667,
+          "p50Ms": 20,
+          "p95Ms": 162,
+          "completedRps": 649.2666666666667,
+          "successfulRps": 649.2666666666667,
+          "passed": false,
+          "telemetry": {
+            "host": {
+              "cpuPercent": 93.4,
+              "diskBusyPercent": 6.8,
+              "diskReadMBps": 8.262337,
+              "diskWriteMBps": 13.7183382,
+              "samples": 5
+            },
+            "services": {
+              "meta-db": {
+                "dockerSamples": 5,
+                "databaseSamples": 5,
+                "cpuPercent": 32.674,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 2665.3846153846152,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 642.4615384615385
+              },
+              "shard-a": {
+                "dockerSamples": 5,
+                "databaseSamples": 5,
+                "cpuPercent": 7.796000000000001,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 730.9230769230769,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 316.6923076923077
+              },
+              "shard-b": {
+                "dockerSamples": 5,
+                "databaseSamples": 5,
+                "cpuPercent": 3.7199999999999998,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 99.84615384615384,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 1.0769230769230769
+              },
+              "shard-c": {
+                "dockerSamples": 5,
+                "databaseSamples": 5,
+                "cpuPercent": 10.725999999999999,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 812.7692307692307,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 317.15384615384613
+              }
+            }
+          },
+          "telemetryWindowUtc": [
+            "2026-12-10T05:51:38.200000+00:00",
+            "2026-12-10T05:51:53.200000+00:00"
+          ]
+        },
+        {
+          "rate": 750,
+          "repetition": 2,
+          "users": [
+            {
+              "userId": 1,
+              "startedAtUtc": "2026-12-10T05:52:00.200Z",
+              "targetRequests": 5625,
+              "scheduled": 5626,
+              "completed": 4195,
+              "successful": 4195,
+              "dropped": 1431,
+              "otherUncompleted": 0,
+              "transportErrors": 0,
+              "unavailable": 0,
+              "otherHttpErrors": 0,
+              "averageMs": 88.20238379022646,
+              "p50Ms": 87,
+              "p95Ms": 200,
+              "successPercent": 74.56452186277996,
+              "passed": false
+            },
+            {
+              "userId": 3,
+              "startedAtUtc": "2026-12-10T05:52:00.200Z",
+              "targetRequests": 5625,
+              "scheduled": 5626,
+              "completed": 4193,
+              "successful": 4193,
+              "dropped": 1433,
+              "otherUncompleted": 0,
+              "transportErrors": 0,
+              "unavailable": 0,
+              "otherHttpErrors": 0,
+              "averageMs": 88.42332458860005,
+              "p50Ms": 87,
+              "p95Ms": 200,
+              "successPercent": 74.52897262708852,
+              "passed": false
+            }
+          ],
+          "averageMs": 88.31282784930853,
+          "p50Ms": 87,
+          "p95Ms": 200,
+          "completedRps": 559.2,
+          "successfulRps": 559.2,
+          "passed": false,
+          "telemetry": {
+            "host": {
+              "cpuPercent": 98.25,
+              "diskBusyPercent": 5.0,
+              "diskReadMBps": 2.99184375,
+              "diskWriteMBps": 9.678361,
+              "samples": 4
+            },
+            "services": {
+              "meta-db": {
+                "dockerSamples": 4,
+                "databaseSamples": 5,
+                "cpuPercent": 31.3275,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 2234.6153846153848,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 534.7692307692307
+              },
+              "shard-a": {
+                "dockerSamples": 4,
+                "databaseSamples": 4,
+                "cpuPercent": 8.5075,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 654.9,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 279.1
+              },
+              "shard-b": {
+                "dockerSamples": 4,
+                "databaseSamples": 4,
+                "cpuPercent": 0.305,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 98.9,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 1.1
+              },
+              "shard-c": {
+                "dockerSamples": 4,
+                "databaseSamples": 4,
+                "cpuPercent": 13.485,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 748.0,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 281.9
+              }
+            }
+          },
+          "telemetryWindowUtc": [
+            "2026-12-10T05:52:00.200000+00:00",
+            "2026-12-10T05:52:15.200000+00:00"
+          ]
+        },
+        {
+          "rate": 750,
+          "repetition": 3,
+          "users": [
+            {
+              "userId": 1,
+              "startedAtUtc": "2026-12-10T05:52:22.200Z",
+              "targetRequests": 5625,
+              "scheduled": 5625,
+              "completed": 3936,
+              "successful": 3936,
+              "dropped": 1689,
+              "otherUncompleted": 0,
+              "transportErrors": 0,
+              "unavailable": 0,
+              "otherHttpErrors": 0,
+              "averageMs": 94.50381097560975,
+              "p50Ms": 91,
+              "p95Ms": 237,
+              "successPercent": 69.97333333333333,
+              "passed": false
+            },
+            {
+              "userId": 3,
+              "startedAtUtc": "2026-12-10T05:52:22.200Z",
+              "targetRequests": 5625,
+              "scheduled": 5626,
+              "completed": 3933,
+              "successful": 3933,
+              "dropped": 1693,
+              "otherUncompleted": 0,
+              "transportErrors": 0,
+              "unavailable": 0,
+              "otherHttpErrors": 0,
+              "averageMs": 94.7256547165014,
+              "p50Ms": 90,
+              "p95Ms": 235.39999999999964,
+              "successPercent": 69.90757198720227,
+              "passed": false
+            }
+          ],
+          "averageMs": 94.61469055788537,
+          "p50Ms": 90,
+          "p95Ms": 236,
+          "completedRps": 524.6,
+          "successfulRps": 524.6,
+          "passed": false,
+          "telemetry": {
+            "host": {
+              "cpuPercent": 96.75,
+              "diskBusyPercent": 3.75,
+              "diskReadMBps": 0.0712055,
+              "diskWriteMBps": 9.70525075,
+              "samples": 4
+            },
+            "services": {
+              "meta-db": {
+                "dockerSamples": 4,
+                "databaseSamples": 4,
+                "cpuPercent": 35.14,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 2381.9,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 570.9
+              },
+              "shard-a": {
+                "dockerSamples": 4,
+                "databaseSamples": 4,
+                "cpuPercent": 11.15,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 676.4,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 286.4
+              },
+              "shard-b": {
+                "dockerSamples": 4,
+                "databaseSamples": 4,
+                "cpuPercent": 1.88,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 106.2,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 1.3
+              },
+              "shard-c": {
+                "dockerSamples": 4,
+                "databaseSamples": 4,
+                "cpuPercent": 8.2725,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 696.2727272727273,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 261.27272727272725
+              }
+            }
+          },
+          "telemetryWindowUtc": [
+            "2026-12-10T05:52:22.200000+00:00",
+            "2026-12-10T05:52:37.200000+00:00"
+          ]
+        },
+        {
+          "rate": 1000,
+          "repetition": 1,
+          "users": [
+            {
+              "userId": 1,
+              "startedAtUtc": "2026-12-10T05:52:44.200Z",
+              "targetRequests": 7500,
+              "scheduled": 7501,
+              "completed": 6472,
+              "successful": 6472,
+              "dropped": 1029,
+              "otherUncompleted": 0,
+              "transportErrors": 0,
+              "unavailable": 0,
+              "otherHttpErrors": 0,
+              "averageMs": 53.55098887515451,
+              "p50Ms": 48,
+              "p95Ms": 117,
+              "successPercent": 86.28182908945475,
+              "passed": false
+            },
+            {
+              "userId": 3,
+              "startedAtUtc": "2026-12-10T05:52:44.200Z",
+              "targetRequests": 7500,
+              "scheduled": 7501,
+              "completed": 6485,
+              "successful": 6485,
+              "dropped": 1016,
+              "otherUncompleted": 0,
+              "transportErrors": 0,
+              "unavailable": 0,
+              "otherHttpErrors": 0,
+              "averageMs": 53.39953739398612,
+              "p50Ms": 48,
+              "p95Ms": 116,
+              "successPercent": 86.45513931475803,
+              "passed": false
+            }
+          ],
+          "averageMs": 53.475187157521034,
+          "p50Ms": 48,
+          "p95Ms": 117,
+          "completedRps": 863.8,
+          "successfulRps": 863.8,
+          "passed": false,
+          "telemetry": {
+            "host": {
+              "cpuPercent": 90.6,
+              "diskBusyPercent": 3.0,
+              "diskReadMBps": 0.1602326,
+              "diskWriteMBps": 1.3163158000000001,
+              "samples": 5
+            },
+            "services": {
+              "meta-db": {
+                "dockerSamples": 4,
+                "databaseSamples": 4,
+                "cpuPercent": 35.245,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 3700.1,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 901.5
+              },
+              "shard-a": {
+                "dockerSamples": 4,
+                "databaseSamples": 5,
+                "cpuPercent": 10.06,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 969.1538461538462,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 434.61538461538464
+              },
+              "shard-b": {
+                "dockerSamples": 4,
+                "databaseSamples": 5,
+                "cpuPercent": 2.5300000000000002,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 102.23076923076923,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 1.1538461538461537
+              },
+              "shard-c": {
+                "dockerSamples": 4,
+                "databaseSamples": 5,
+                "cpuPercent": 12.275,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 1053.3846153846155,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 437.46153846153845
+              }
+            }
+          },
+          "telemetryWindowUtc": [
+            "2026-12-10T05:52:44.200000+00:00",
+            "2026-12-10T05:52:59.200000+00:00"
+          ]
+        },
+        {
+          "rate": 1000,
+          "repetition": 2,
+          "users": [
+            {
+              "userId": 1,
+              "startedAtUtc": "2026-12-10T05:53:06.200Z",
+              "targetRequests": 7500,
+              "scheduled": 7501,
+              "completed": 6418,
+              "successful": 6418,
+              "dropped": 1083,
+              "otherUncompleted": 0,
+              "transportErrors": 0,
+              "unavailable": 0,
+              "otherHttpErrors": 0,
+              "averageMs": 57.75818011841695,
+              "p50Ms": 55,
+              "p95Ms": 115,
+              "successPercent": 85.56192507665644,
+              "passed": false
+            },
+            {
+              "userId": 3,
+              "startedAtUtc": "2026-12-10T05:53:06.200Z",
+              "targetRequests": 7500,
+              "scheduled": 7501,
+              "completed": 6425,
+              "successful": 6425,
+              "dropped": 1076,
+              "otherUncompleted": 0,
+              "transportErrors": 0,
+              "unavailable": 0,
+              "otherHttpErrors": 0,
+              "averageMs": 57.67330739299611,
+              "p50Ms": 54,
+              "p95Ms": 115,
+              "successPercent": 85.65524596720438,
+              "passed": false
+            }
+          ],
+          "averageMs": 57.715720626021955,
+          "p50Ms": 55,
+          "p95Ms": 115,
+          "completedRps": 856.2,
+          "successfulRps": 856.2,
+          "passed": false,
+          "telemetry": {
+            "host": {
+              "cpuPercent": 88.2,
+              "diskBusyPercent": 2.4,
+              "diskReadMBps": 0.0,
+              "diskWriteMBps": 10.9596702,
+              "samples": 5
+            },
+            "services": {
+              "meta-db": {
+                "dockerSamples": 5,
+                "databaseSamples": 5,
+                "cpuPercent": 34.164,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 3550.0,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 863.6153846153846
+              },
+              "shard-a": {
+                "dockerSamples": 5,
+                "databaseSamples": 5,
+                "cpuPercent": 8.690000000000001,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 967.7692307692307,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 433.9230769230769
+              },
+              "shard-b": {
+                "dockerSamples": 5,
+                "databaseSamples": 5,
+                "cpuPercent": 3.032,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 94.92857142857143,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 1.0714285714285714
+              },
+              "shard-c": {
+                "dockerSamples": 5,
+                "databaseSamples": 5,
+                "cpuPercent": 10.904,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 973.7142857142857,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 404.07142857142856
+              }
+            }
+          },
+          "telemetryWindowUtc": [
+            "2026-12-10T05:53:06.200000+00:00",
+            "2026-12-10T05:53:21.200000+00:00"
+          ]
+        },
+        {
+          "rate": 1000,
+          "repetition": 3,
+          "users": [
+            {
+              "userId": 1,
+              "startedAtUtc": "2026-12-10T05:53:28.202Z",
+              "targetRequests": 7500,
+              "scheduled": 7501,
+              "completed": 5720,
+              "successful": 5720,
+              "dropped": 1781,
+              "otherUncompleted": 0,
+              "transportErrors": 0,
+              "unavailable": 0,
+              "otherHttpErrors": 0,
+              "averageMs": 77.07762237762238,
+              "p50Ms": 71,
+              "p95Ms": 137,
+              "successPercent": 76.25649913344887,
+              "passed": false
+            },
+            {
+              "userId": 3,
+              "startedAtUtc": "2026-12-10T05:53:28.201Z",
+              "targetRequests": 7500,
+              "scheduled": 7501,
+              "completed": 5712,
+              "successful": 5712,
+              "dropped": 1789,
+              "otherUncompleted": 0,
+              "transportErrors": 0,
+              "unavailable": 0,
+              "otherHttpErrors": 0,
+              "averageMs": 77.7874649859944,
+              "p50Ms": 72,
+              "p95Ms": 137,
+              "successPercent": 76.14984668710838,
+              "passed": false
+            }
+          ],
+          "averageMs": 77.43229531140658,
+          "p50Ms": 71,
+          "p95Ms": 137,
+          "completedRps": 762.1333333333333,
+          "successfulRps": 762.1333333333333,
+          "passed": false,
+          "telemetry": {
+            "host": {
+              "cpuPercent": 95.25,
+              "diskBusyPercent": 5.5,
+              "diskReadMBps": 23.9987595,
+              "diskWriteMBps": 6.5941695,
+              "samples": 4
+            },
+            "services": {
+              "meta-db": {
+                "dockerSamples": 4,
+                "databaseSamples": 4,
+                "cpuPercent": 31.925,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 3116.5,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 755.5
+              },
+              "shard-a": {
+                "dockerSamples": 4,
+                "databaseSamples": 4,
+                "cpuPercent": 11.915,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 854.9,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 379.2
+              },
+              "shard-b": {
+                "dockerSamples": 4,
+                "databaseSamples": 4,
+                "cpuPercent": 6.725,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 98.9,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 1.1
+              },
+              "shard-c": {
+                "dockerSamples": 4,
+                "databaseSamples": 4,
+                "cpuPercent": 11.870000000000001,
+                "blockReadMBps": 0.0,
+                "blockWriteMBps": 0.0,
+                "pgHitsPerSecond": 945.0,
+                "pgReadsPerSecond": 0.0,
+                "pgCommitsPerSecond": 380.4
+              }
+            }
+          },
+          "telemetryWindowUtc": [
+            "2026-12-10T05:53:28.202000+00:00",
+            "2026-12-10T05:53:43.201000+00:00"
+          ]
+        }
+      ],
+      "rates": [
+        {
+          "targetRps": 100,
+          "medianSuccessfulRps": 100.13333333333334,
+          "medianCompletedRps": 100.13333333333334,
+          "passed": true,
+          "counts": {
+            "targetRequests": 4500,
+            "scheduled": 4504,
+            "completed": 4504,
+            "successful": 4504,
+            "dropped": 0,
+            "otherUncompleted": 0,
+            "transportErrors": 0,
+            "unavailable": 0,
+            "otherHttpErrors": 0
+          },
+          "successPercent": 100.0,
+          "userCounts": {
+            "1": {
+              "targetRequests": 2250,
+              "scheduled": 2252,
+              "completed": 2252,
+              "successful": 2252,
+              "dropped": 0,
+              "otherUncompleted": 0,
+              "transportErrors": 0,
+              "unavailable": 0,
+              "otherHttpErrors": 0
+            },
+            "3": {
+              "targetRequests": 2250,
+              "scheduled": 2252,
+              "completed": 2252,
+              "successful": 2252,
+              "dropped": 0,
+              "otherUncompleted": 0,
+              "transportErrors": 0,
+              "unavailable": 0,
+              "otherHttpErrors": 0
+            }
+          },
+          "userSuccessPercent": {
+            "1": 100.0,
+            "3": 100.0
+          },
+          "worstUserSuccessPercent": 100,
+          "worstUserP95Ms": {
+            "1": 5.5499999999999545,
+            "3": 6
+          },
+          "latencyMs": {
+            "overall": {
+              "average": 3.410785619174434,
+              "p50": 3,
+              "p95": 5
+            },
+            "user1": {
+              "average": 3.4061251664447405,
+              "p50": 3,
+              "p95": 5
+            },
+            "user3": {
+              "average": 3.4154460719041277,
+              "p50": 3,
+              "p95": 5
+            }
+          },
+          "host": {
+            "cpuPercent": 36.13333333333333,
+            "diskBusyPercent": 3.6666666666666665,
+            "diskReadMBps": 3.0729559999999996,
+            "diskWriteMBps": 0.21305713333333332,
+            "samples": 15
+          },
+          "services": {
+            "meta-db": {
+              "dockerSamples": 15,
+              "databaseSamples": 15,
+              "cpuPercent": 4.224,
+              "blockReadMBps": 0.0,
+              "blockWriteMBps": 0.0,
+              "pgHitsPerSecond": 502.1666666666667,
+              "pgReadsPerSecond": 0.0,
+              "pgCommitsPerSecond": 99.69444444444444
+            },
+            "shard-a": {
+              "dockerSamples": 15,
+              "databaseSamples": 14,
+              "cpuPercent": 3.1966666666666668,
+              "blockReadMBps": 0.0,
+              "blockWriteMBps": 0.0,
+              "pgHitsPerSecond": 202.36666666666667,
+              "pgReadsPerSecond": 0.0,
+              "pgCommitsPerSecond": 49.81666666666666
+            },
+            "shard-b": {
+              "dockerSamples": 15,
+              "databaseSamples": 15,
+              "cpuPercent": 2.0353333333333334,
+              "blockReadMBps": 0.0,
+              "blockWriteMBps": 0.0,
+              "pgHitsPerSecond": 108.16666666666667,
+              "pgReadsPerSecond": 0.0,
+              "pgCommitsPerSecond": 1.1666666666666667
+            },
+            "shard-c": {
+              "dockerSamples": 15,
+              "databaseSamples": 15,
+              "cpuPercent": 2.244,
+              "blockReadMBps": 0.0,
+              "blockWriteMBps": 0.019220111421627165,
+              "pgHitsPerSecond": 302.27991452991455,
+              "pgReadsPerSecond": 0.0,
+              "pgCommitsPerSecond": 51.02136752136752
+            }
+          }
+        },
+        {
+          "targetRps": 200,
+          "medianSuccessfulRps": 200.06666666666666,
+          "medianCompletedRps": 200.06666666666666,
+          "passed": true,
+          "counts": {
+            "targetRequests": 9000,
+            "scheduled": 9003,
+            "completed": 9003,
+            "successful": 9003,
+            "dropped": 0,
+            "otherUncompleted": 0,
+            "transportErrors": 0,
+            "unavailable": 0,
+            "otherHttpErrors": 0
+          },
+          "successPercent": 100.0,
+          "userCounts": {
+            "1": {
+              "targetRequests": 4500,
+              "scheduled": 4502,
+              "completed": 4502,
+              "successful": 4502,
+              "dropped": 0,
+              "otherUncompleted": 0,
+              "transportErrors": 0,
+              "unavailable": 0,
+              "otherHttpErrors": 0
+            },
+            "3": {
+              "targetRequests": 4500,
+              "scheduled": 4501,
+              "completed": 4501,
+              "successful": 4501,
+              "dropped": 0,
+              "otherUncompleted": 0,
+              "transportErrors": 0,
+              "unavailable": 0,
+              "otherHttpErrors": 0
+            }
+          },
+          "userSuccessPercent": {
+            "1": 100.0,
+            "3": 100.0
+          },
+          "worstUserSuccessPercent": 100,
+          "worstUserP95Ms": {
+            "1": 5,
+            "3": 5
+          },
+          "latencyMs": {
+            "overall": {
+              "average": 3.388740839440373,
+              "p50": 3,
+              "p95": 4
+            },
+            "user1": {
+              "average": 3.3997335109926716,
+              "p50": 3,
+              "p95": 4
+            },
+            "user3": {
+              "average": 3.3777481678880745,
+              "p50": 3,
+              "p95": 4
+            }
+          },
+          "host": {
+            "cpuPercent": 42.0,
+            "diskBusyPercent": 2.733333333333333,
+            "diskReadMBps": 0.5384350666666666,
+            "diskWriteMBps": 4.2482223333333335,
+            "samples": 15
+          },
+          "services": {
+            "meta-db": {
+              "dockerSamples": 14,
+              "databaseSamples": 14,
+              "cpuPercent": 7.6176666666666675,
+              "blockReadMBps": 0.0,
+              "blockWriteMBps": 0.0,
+              "pgHitsPerSecond": 889.9900284900285,
+              "pgReadsPerSecond": 0.0,
+              "pgCommitsPerSecond": 197.01994301994304
+            },
+            "shard-a": {
+              "dockerSamples": 14,
+              "databaseSamples": 14,
+              "cpuPercent": 4.018666666666666,
+              "blockReadMBps": 0.0,
+              "blockWriteMBps": 0.0,
+              "pgHitsPerSecond": 303.4444444444444,
+              "pgReadsPerSecond": 0.0,
+              "pgCommitsPerSecond": 98.5462962962963
+            },
+            "shard-b": {
+              "dockerSamples": 14,
+              "databaseSamples": 14,
+              "cpuPercent": 2.3611666666666666,
+              "blockReadMBps": 0.0,
+              "blockWriteMBps": 0.0,
+              "pgHitsPerSecond": 108.75925925925925,
+              "pgReadsPerSecond": 0.0,
+              "pgCommitsPerSecond": 1.1759259259259258
+            },
+            "shard-c": {
+              "dockerSamples": 14,
+              "databaseSamples": 14,
+              "cpuPercent": 3.688,
+              "blockReadMBps": 0.0,
+              "blockWriteMBps": 0.0,
+              "pgHitsPerSecond": 415.4351851851852,
+              "pgReadsPerSecond": 0.0,
+              "pgCommitsPerSecond": 100.35185185185185
+            }
+          }
+        },
+        {
+          "targetRps": 300,
+          "medianSuccessfulRps": 300.1333333333333,
+          "medianCompletedRps": 300.1333333333333,
+          "passed": true,
+          "counts": {
+            "targetRequests": 13500,
+            "scheduled": 13506,
+            "completed": 13506,
+            "successful": 13506,
+            "dropped": 0,
+            "otherUncompleted": 0,
+            "transportErrors": 0,
+            "unavailable": 0,
+            "otherHttpErrors": 0
+          },
+          "successPercent": 100.0,
+          "userCounts": {
+            "1": {
+              "targetRequests": 6750,
+              "scheduled": 6753,
+              "completed": 6753,
+              "successful": 6753,
+              "dropped": 0,
+              "otherUncompleted": 0,
+              "transportErrors": 0,
+              "unavailable": 0,
+              "otherHttpErrors": 0
+            },
+            "3": {
+              "targetRequests": 6750,
+              "scheduled": 6753,
+              "completed": 6753,
+              "successful": 6753,
+              "dropped": 0,
+              "otherUncompleted": 0,
+              "transportErrors": 0,
+              "unavailable": 0,
+              "otherHttpErrors": 0
+            }
+          },
+          "userSuccessPercent": {
+            "1": 100.0,
+            "3": 100.0
+          },
+          "worstUserSuccessPercent": 100,
+          "worstUserP95Ms": {
+            "1": 5,
+            "3": 5
+          },
+          "latencyMs": {
+            "overall": {
+              "average": 2.9535761883607288,
+              "p50": 3,
+              "p95": 4
+            },
+            "user1": {
+              "average": 2.9511328298533983,
+              "p50": 3,
+              "p95": 4
+            },
+            "user3": {
+              "average": 2.956019546868059,
+              "p50": 3,
+              "p95": 4
+            }
+          },
+          "host": {
+            "cpuPercent": 35.6,
+            "diskBusyPercent": 2.983333333333333,
+            "diskReadMBps": 0.3849407333333334,
+            "diskWriteMBps": 0.27233308333333334,
+            "samples": 14
+          },
+          "services": {
+            "meta-db": {
+              "dockerSamples": 15,
+              "databaseSamples": 15,
+              "cpuPercent": 9.092,
+              "blockReadMBps": 0.0,
+              "blockWriteMBps": 0.0,
+              "pgHitsPerSecond": 1251.6944444444446,
+              "pgReadsPerSecond": 0.0,
+              "pgCommitsPerSecond": 287.2606837606838
+            },
+            "shard-a": {
+              "dockerSamples": 15,
+              "databaseSamples": 15,
+              "cpuPercent": 3.4906666666666673,
+              "blockReadMBps": 0.0,
+              "blockWriteMBps": 0.0,
+              "pgHitsPerSecond": 396.20299145299145,
+              "pgReadsPerSecond": 0.0,
+              "pgCommitsPerSecond": 145.58333333333334
+            },
+            "shard-b": {
+              "dockerSamples": 15,
+              "databaseSamples": 15,
+              "cpuPercent": 1.8093333333333332,
+              "blockReadMBps": 0.0,
+              "blockWriteMBps": 0.0,
+              "pgHitsPerSecond": 107.42094017094017,
+              "pgReadsPerSecond": 0.0,
+              "pgCommitsPerSecond": 1.1923076923076923
+            },
+            "shard-c": {
+              "dockerSamples": 15,
+              "databaseSamples": 15,
+              "cpuPercent": 4.342666666666667,
+              "blockReadMBps": 0.0,
+              "blockWriteMBps": 0.005454386236052691,
+              "pgHitsPerSecond": 488.13034188034186,
+              "pgReadsPerSecond": 0.0,
+              "pgCommitsPerSecond": 149.47863247863248
+            }
+          }
+        },
+        {
+          "targetRps": 400,
+          "medianSuccessfulRps": 400.1333333333333,
+          "medianCompletedRps": 400.1333333333333,
+          "passed": true,
+          "counts": {
+            "targetRequests": 18000,
+            "scheduled": 18005,
+            "completed": 18005,
+            "successful": 18005,
+            "dropped": 0,
+            "otherUncompleted": 0,
+            "transportErrors": 0,
+            "unavailable": 0,
+            "otherHttpErrors": 0
+          },
+          "successPercent": 100.0,
+          "userCounts": {
+            "1": {
+              "targetRequests": 9000,
+              "scheduled": 9002,
+              "completed": 9002,
+              "successful": 9002,
+              "dropped": 0,
+              "otherUncompleted": 0,
+              "transportErrors": 0,
+              "unavailable": 0,
+              "otherHttpErrors": 0
+            },
+            "3": {
+              "targetRequests": 9000,
+              "scheduled": 9003,
+              "completed": 9003,
+              "successful": 9003,
+              "dropped": 0,
+              "otherUncompleted": 0,
+              "transportErrors": 0,
+              "unavailable": 0,
+              "otherHttpErrors": 0
+            }
+          },
+          "userSuccessPercent": {
+            "1": 100.0,
+            "3": 100.0
+          },
+          "worstUserSuccessPercent": 100,
+          "worstUserP95Ms": {
+            "1": 5,
+            "3": 5
+          },
+          "latencyMs": {
+            "overall": {
+              "average": 2.7850716427857383,
+              "p50": 3,
+              "p95": 4
+            },
+            "user1": {
+              "average": 2.78273908697101,
+              "p50": 3,
+              "p95": 4
+            },
+            "user3": {
+              "average": 2.7874041986004667,
+              "p50": 3,
+              "p95": 4
+            }
+          },
+          "host": {
+            "cpuPercent": 39.550000000000004,
+            "diskBusyPercent": 1.5,
+            "diskReadMBps": 0.018955866666666665,
+            "diskWriteMBps": 1.28202635,
+            "samples": 14
+          },
+          "services": {
+            "meta-db": {
+              "dockerSamples": 13,
+              "databaseSamples": 13,
+              "cpuPercent": 11.677166666666666,
+              "blockReadMBps": 0.0,
+              "blockWriteMBps": 0.0,
+              "pgHitsPerSecond": 1694.3870370370369,
+              "pgReadsPerSecond": 0.0,
+              "pgCommitsPerSecond": 398.1759259259259
+            },
+            "shard-a": {
+              "dockerSamples": 13,
+              "databaseSamples": 13,
+              "cpuPercent": 4.8175,
+              "blockReadMBps": 0.0,
+              "blockWriteMBps": 0.0,
+              "pgHitsPerSecond": 505.9425925925926,
+              "pgReadsPerSecond": 0.0,
+              "pgCommitsPerSecond": 200.88703703703706
+            },
+            "shard-b": {
+              "dockerSamples": 13,
+              "databaseSamples": 14,
+              "cpuPercent": 1.9181666666666668,
+              "blockReadMBps": 0.0,
+              "blockWriteMBps": 0.0,
+              "pgHitsPerSecond": 109.62037037037037,
+              "pgReadsPerSecond": 0.0,
+              "pgCommitsPerSecond": 1.2037037037037037
+            },
+            "shard-c": {
+              "dockerSamples": 13,
+              "databaseSamples": 14,
+              "cpuPercent": 4.190333333333333,
+              "blockReadMBps": 0.0,
+              "blockWriteMBps": 0.0,
+              "pgHitsPerSecond": 596.9055555555556,
+              "pgReadsPerSecond": 0.0,
+              "pgCommitsPerSecond": 202.40555555555557
+            }
+          }
+        },
+        {
+          "targetRps": 500,
+          "medianSuccessfulRps": 500,
+          "medianCompletedRps": 500,
+          "passed": false,
+          "counts": {
+            "targetRequests": 22500,
+            "scheduled": 22503,
+            "completed": 22354,
+            "successful": 22354,
+            "dropped": 149,
+            "otherUncompleted": 0,
+            "transportErrors": 0,
+            "unavailable": 0,
+            "otherHttpErrors": 0
+          },
+          "successPercent": 99.33786606230281,
+          "userCounts": {
+            "1": {
+              "targetRequests": 11250,
+              "scheduled": 11251,
+              "completed": 11175,
+              "successful": 11175,
+              "dropped": 76,
+              "otherUncompleted": 0,
+              "transportErrors": 0,
+              "unavailable": 0,
+              "otherHttpErrors": 0
+            },
+            "3": {
+              "targetRequests": 11250,
+              "scheduled": 11252,
+              "completed": 11179,
+              "successful": 11179,
+              "dropped": 73,
+              "otherUncompleted": 0,
+              "transportErrors": 0,
+              "unavailable": 0,
+              "otherHttpErrors": 0
+            }
+          },
+          "userSuccessPercent": {
+            "1": 99.32450448848991,
+            "3": 99.35122644863135
+          },
+          "worstUserSuccessPercent": 97.97333333333333,
+          "worstUserP95Ms": {
+            "1": 130,
+            "3": 133
+          },
+          "latencyMs": {
+            "overall": {
+              "average": 3.9056,
+              "p50": 2,
+              "p95": 7
+            },
+            "user1": {
+              "average": 3.9010666666666665,
+              "p50": 2,
+              "p95": 6
+            },
+            "user3": {
+              "average": 3.9101333333333335,
+              "p50": 2,
+              "p95": 7
+            }
+          },
+          "host": {
+            "cpuPercent": 56.35,
+            "diskBusyPercent": 3.8333333333333335,
+            "diskReadMBps": 1.3919173166666667,
+            "diskWriteMBps": 5.35418215,
+            "samples": 14
+          },
+          "services": {
+            "meta-db": {
+              "dockerSamples": 15,
+              "databaseSamples": 15,
+              "cpuPercent": 15.769999999999998,
+              "blockReadMBps": 0.0,
+              "blockWriteMBps": 0.0,
+              "pgHitsPerSecond": 2043.7313797313798,
+              "pgReadsPerSecond": 0.0,
+              "pgCommitsPerSecond": 486.44291819291817
+            },
+            "shard-a": {
+              "dockerSamples": 15,
+              "databaseSamples": 15,
+              "cpuPercent": 5.7746666666666675,
+              "blockReadMBps": 0.0,
+              "blockWriteMBps": 0.0,
+              "pgHitsPerSecond": 575.2380952380953,
+              "pgReadsPerSecond": 0.0,
+              "pgCommitsPerSecond": 238.57539682539684
+            },
+            "shard-b": {
+              "dockerSamples": 15,
+              "databaseSamples": 15,
+              "cpuPercent": 1.7080000000000002,
+              "blockReadMBps": 0.0,
+              "blockWriteMBps": 0.0,
+              "pgHitsPerSecond": 102.71855921855922,
+              "pgReadsPerSecond": 0.0,
+              "pgCommitsPerSecond": 1.1526251526251527
+            },
+            "shard-c": {
+              "dockerSamples": 15,
+              "databaseSamples": 14,
+              "cpuPercent": 5.469333333333334,
+              "blockReadMBps": 0.0,
+              "blockWriteMBps": 0.0,
+              "pgHitsPerSecond": 658.9212454212454,
+              "pgReadsPerSecond": 0.0,
+              "pgCommitsPerSecond": 238.1813186813187
+            }
+          }
+        },
+        {
+          "targetRps": 750,
+          "medianSuccessfulRps": 559.2,
+          "medianCompletedRps": 559.2,
+          "passed": false,
+          "counts": {
+            "targetRequests": 33750,
+            "scheduled": 33755,
+            "completed": 25996,
+            "successful": 25996,
+            "dropped": 7759,
+            "otherUncompleted": 0,
+            "transportErrors": 0,
+            "unavailable": 0,
+            "otherHttpErrors": 0
+          },
+          "successPercent": 77.01377573692787,
+          "userCounts": {
+            "1": {
+              "targetRequests": 16875,
+              "scheduled": 16877,
+              "completed": 13002,
+              "successful": 13002,
+              "dropped": 3875,
+              "otherUncompleted": 0,
+              "transportErrors": 0,
+              "unavailable": 0,
+              "otherHttpErrors": 0
+            },
+            "3": {
+              "targetRequests": 16875,
+              "scheduled": 16878,
+              "completed": 12994,
+              "successful": 12994,
+              "dropped": 3884,
+              "otherUncompleted": 0,
+              "transportErrors": 0,
+              "unavailable": 0,
+              "otherHttpErrors": 0
+            }
+          },
+          "userSuccessPercent": {
+            "1": 77.03975825087397,
+            "3": 76.9877947624126
+          },
+          "worstUserSuccessPercent": 69.90757198720227,
+          "worstUserP95Ms": {
+            "1": 237,
+            "3": 235.39999999999964
+          },
+          "latencyMs": {
+            "overall": {
+              "average": 88.31282784930853,
+              "p50": 87,
+              "p95": 200
+            },
+            "user1": {
+              "average": 88.20238379022646,
+              "p50": 87,
+              "p95": 200
+            },
+            "user3": {
+              "average": 88.42332458860005,
+              "p50": 87,
+              "p95": 200
+            }
+          },
+          "host": {
+            "cpuPercent": 96.13333333333333,
+            "diskBusyPercent": 5.183333333333334,
+            "diskReadMBps": 3.7751287500000004,
+            "diskWriteMBps": 11.033983316666665,
+            "samples": 13
+          },
+          "services": {
+            "meta-db": {
+              "dockerSamples": 13,
+              "databaseSamples": 14,
+              "cpuPercent": 33.04716666666667,
+              "blockReadMBps": 0.0,
+              "blockWriteMBps": 0.0,
+              "pgHitsPerSecond": 2427.2999999999997,
+              "pgReadsPerSecond": 0.0,
+              "pgCommitsPerSecond": 582.7102564102564
+            },
+            "shard-a": {
+              "dockerSamples": 13,
+              "databaseSamples": 13,
+              "cpuPercent": 9.151166666666667,
+              "blockReadMBps": 0.0,
+              "blockWriteMBps": 0.0,
+              "pgHitsPerSecond": 687.4076923076923,
+              "pgReadsPerSecond": 0.0,
+              "pgCommitsPerSecond": 294.06410256410254
+            },
+            "shard-b": {
+              "dockerSamples": 13,
+              "databaseSamples": 13,
+              "cpuPercent": 1.968333333333333,
+              "blockReadMBps": 0.0,
+              "blockWriteMBps": 0.0,
+              "pgHitsPerSecond": 101.64871794871794,
+              "pgReadsPerSecond": 0.0,
+              "pgCommitsPerSecond": 1.158974358974359
+            },
+            "shard-c": {
+              "dockerSamples": 13,
+              "databaseSamples": 13,
+              "cpuPercent": 10.827833333333333,
+              "blockReadMBps": 0.0,
+              "blockWriteMBps": 0.0,
+              "pgHitsPerSecond": 752.3473193473193,
+              "pgReadsPerSecond": 0.0,
+              "pgCommitsPerSecond": 286.77552447552443
+            }
+          }
+        },
+        {
+          "targetRps": 1000,
+          "medianSuccessfulRps": 856.2,
+          "medianCompletedRps": 856.2,
+          "passed": false,
+          "counts": {
+            "targetRequests": 45000,
+            "scheduled": 45006,
+            "completed": 37232,
+            "successful": 37232,
+            "dropped": 7774,
+            "otherUncompleted": 0,
+            "transportErrors": 0,
+            "unavailable": 0,
+            "otherHttpErrors": 0
+          },
+          "successPercent": 82.72674754477181,
+          "userCounts": {
+            "1": {
+              "targetRequests": 22500,
+              "scheduled": 22503,
+              "completed": 18610,
+              "successful": 18610,
+              "dropped": 3893,
+              "otherUncompleted": 0,
+              "transportErrors": 0,
+              "unavailable": 0,
+              "otherHttpErrors": 0
+            },
+            "3": {
+              "targetRequests": 22500,
+              "scheduled": 22503,
+              "completed": 18622,
+              "successful": 18622,
+              "dropped": 3881,
+              "otherUncompleted": 0,
+              "transportErrors": 0,
+              "unavailable": 0,
+              "otherHttpErrors": 0
+            }
+          },
+          "userSuccessPercent": {
+            "1": 82.70008443318669,
+            "3": 82.75341065635693
+          },
+          "worstUserSuccessPercent": 76.14984668710838,
+          "worstUserP95Ms": {
+            "1": 137,
+            "3": 137
+          },
+          "latencyMs": {
+            "overall": {
+              "average": 57.715720626021955,
+              "p50": 55,
+              "p95": 117
+            },
+            "user1": {
+              "average": 57.75818011841695,
+              "p50": 55,
+              "p95": 117
+            },
+            "user3": {
+              "average": 57.67330739299611,
+              "p50": 54,
+              "p95": 116
+            }
+          },
+          "host": {
+            "cpuPercent": 91.35000000000001,
+            "diskBusyPercent": 3.6333333333333333,
+            "diskReadMBps": 8.052997366666666,
+            "diskWriteMBps": 6.290051833333333,
+            "samples": 14
+          },
+          "services": {
+            "meta-db": {
+              "dockerSamples": 13,
+              "databaseSamples": 13,
+              "cpuPercent": 33.778,
+              "blockReadMBps": 0.0,
+              "blockWriteMBps": 0.0,
+              "pgHitsPerSecond": 3455.5333333333333,
+              "pgReadsPerSecond": 0.0,
+              "pgCommitsPerSecond": 840.2051282051283
+            },
+            "shard-a": {
+              "dockerSamples": 13,
+              "databaseSamples": 14,
+              "cpuPercent": 10.221666666666666,
+              "blockReadMBps": 0.0,
+              "blockWriteMBps": 0.0,
+              "pgHitsPerSecond": 930.6076923076922,
+              "pgReadsPerSecond": 0.0,
+              "pgCommitsPerSecond": 415.9128205128205
+            },
+            "shard-b": {
+              "dockerSamples": 13,
+              "databaseSamples": 14,
+              "cpuPercent": 4.095666666666666,
+              "blockReadMBps": 0.0,
+              "blockWriteMBps": 0.0,
+              "pgHitsPerSecond": 98.68644688644689,
+              "pgReadsPerSecond": 0.0,
+              "pgCommitsPerSecond": 1.1084249084249083
+            },
+            "shard-c": {
+              "dockerSamples": 13,
+              "databaseSamples": 14,
+              "cpuPercent": 11.683,
+              "blockReadMBps": 0.0,
+              "blockWriteMBps": 0.0,
+              "pgHitsPerSecond": 990.6996336996336,
+              "pgReadsPerSecond": 0.0,
+              "pgCommitsPerSecond": 407.31098901098903
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
