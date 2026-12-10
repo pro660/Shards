@@ -237,4 +237,4 @@ python -B -m unittest discover -s scripts -p test_shards_ops.py
 
 ## 메타 DB 연결 풀
 
-12월 10일 부하 진단에서 주문 조회가 메타 DB 연결을 기다리는 구간을 확인했다. Hikari의 메타 DB 풀 기본 상한은 앱 프로세스당 **16개**다. 설정은 Spring을 시작할 때 적용된다. 이전 측정을 재현할 때는 `SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE`로 크기를 명시한다. [설정](../src/main/resources/application.properties#L16) · [진단 결과](performance.md#2026년-12월-10일-메타-풀-병목-진단) · [비교 실험 재현](performance-runbook.md#메타-풀-크기-비교)
+Hikari 메타 DB 풀은 앱 프로세스당 최대 **16개**를 열고, 유휴 연결 **1개**를 유지하려고 한다. 설정은 Spring을 시작할 때 적용된다. 이전 측정을 재현할 때는 `SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE`로 상한을 지정한다. [설정](../src/main/resources/application.properties#L16) · [값을 정한 이유](performance.md#메타-풀-설정값을-정한-이유) · [비교 실험 재현](performance-runbook.md#메타-풀-크기-비교)
