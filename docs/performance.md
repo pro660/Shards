@@ -4,7 +4,7 @@
 
 ## 공통 조건
 
-앱 PC에서 Spring Boot의 `GET /orders?userId=…`를 호출하고 응답을 끝까지 읽는 시간을 쟀다. 메타 DB와 A·B는 앱 PC에 뒀다. 원격 C 실험에서만 친구 PC의 PostgreSQL을 사용했다. 한 실험 안에서는 조회 대상 주문과 요청 조건을 맞췄다. [장비 사양](performance-runbook.md#측정-장비)
+앱 PC에서 Spring Boot의 `GET /orders?userId=…`를 호출하고 응답을 끝까지 읽는 시간을 쟀다. 메타 DB와 A·B는 앱 PC에 뒀다. 원격 C 실험에서만 타 PC의 PostgreSQL을 사용했다. 한 실험 안에서는 조회 대상 주문과 요청 조건을 맞췄다. [장비 사양](performance-runbook.md#측정-장비)
 
 ### k6를 선택한 이유
 
