@@ -224,3 +224,9 @@ k6 run --new-machine-readable-summary=false -e PHASE=after -e 'RATES=500,750' -e
 ```
 
 연결 대기를 함께 보려면 로컬 JVM의 Hikari JMX MBean에서 `ActiveConnections`와 `ThreadsAwaitingConnection`을 수집한다. 진단 실행에서만 `spring.datasource.hikari.register-mbeans`를 활성화했다. 누적 표본은 k6에 기록된 두 사용자의 UTC 본측정 시간과 맞춰 비교한다. [Hikari JMX 지표](https://github.com/brettwooldridge/HikariCP/wiki/MBean-%28JMX%29-Monitoring-and-Management)
+
+Matplotlib과 맑은 고딕 또는 Noto Sans CJK KR이 설치되어 있으면, 저장소 루트에서 아래 명령으로 기록된 두 비교 차트를 다시 그릴 수 있다.
+
+```powershell
+python scripts/render-k6-pool-report.py docs/measurements/2026-12-10-k6-meta-pool.json docs/images
+```
