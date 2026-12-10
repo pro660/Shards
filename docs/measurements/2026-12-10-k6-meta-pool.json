@@ -1,0 +1,1233 @@
+{
+  "topology": {
+    "bucket3": "shardA",
+    "bucket5": "shardC",
+    "cLocation": "local"
+  },
+  "shardPoolSize": 3,
+  "sampleIntervalMs": 250,
+  "applicationMetaPoolDefault": 16,
+  "comparisons": {
+    "diagnosis": {
+      "workload": {
+        "users": [
+          {
+            "userId": 1,
+            "bucketId": 3
+          },
+          {
+            "userId": 3,
+            "bucketId": 5
+          }
+        ],
+        "rates": [
+          500,
+          750
+        ],
+        "stageSeconds": 10,
+        "repetitions": 2,
+        "vusPerUser": 32,
+        "warmupSeconds": 5,
+        "warmupRate": 100,
+        "graceSeconds": 6,
+        "requestTimeout": "5s",
+        "p95LimitMs": 50,
+        "minSuccessPercent": 99
+      },
+      "launchOrder": [
+        "default",
+        "meta-12",
+        "default-repeat"
+      ],
+      "rounds": [
+        {
+          "launch": "default",
+          "metaPoolSize": 3,
+          "targetRps": 500,
+          "repetition": 1,
+          "startedAtUtc": "2026-12-10T06:34:12.476000+00:00",
+          "passed": false,
+          "successfulRps": 227.6,
+          "users": [
+            {
+              "userId": 1,
+              "p95Ms": 740.3999999999999,
+              "successPercent": 45.30187924830068,
+              "scheduled": 2501,
+              "successful": 1133,
+              "dropped": 1368
+            },
+            {
+              "userId": 3,
+              "p95Ms": 708.7999999999997,
+              "successPercent": 45.70171931227509,
+              "scheduled": 2501,
+              "successful": 1143,
+              "dropped": 1358
+            }
+          ],
+          "metaPoolSamples": {
+            "count": 38,
+            "withWaitingRequests": 37,
+            "maxPending": 61,
+            "maxActive": 3
+          },
+          "tomcat": {
+            "maxBusy": 64,
+            "configuredMax": 200
+          }
+        },
+        {
+          "launch": "default",
+          "metaPoolSize": 3,
+          "targetRps": 500,
+          "repetition": 2,
+          "startedAtUtc": "2026-12-10T06:34:29.476000+00:00",
+          "passed": false,
+          "successfulRps": 466.6,
+          "users": [
+            {
+              "userId": 1,
+              "p95Ms": 196.4000000000001,
+              "successPercent": 93.28268692522991,
+              "scheduled": 2501,
+              "successful": 2333,
+              "dropped": 168
+            },
+            {
+              "userId": 3,
+              "p95Ms": 194.80000000000018,
+              "successPercent": 93.28268692522991,
+              "scheduled": 2501,
+              "successful": 2333,
+              "dropped": 168
+            }
+          ],
+          "metaPoolSamples": {
+            "count": 38,
+            "withWaitingRequests": 22,
+            "maxPending": 61,
+            "maxActive": 3
+          },
+          "tomcat": {
+            "maxBusy": 64,
+            "configuredMax": 200
+          }
+        },
+        {
+          "launch": "default",
+          "metaPoolSize": 3,
+          "targetRps": 750,
+          "repetition": 1,
+          "startedAtUtc": "2026-12-10T06:34:46.476000+00:00",
+          "passed": false,
+          "successfulRps": 500,
+          "users": [
+            {
+              "userId": 1,
+              "p95Ms": 258,
+              "successPercent": 66.62223407091442,
+              "scheduled": 3751,
+              "successful": 2499,
+              "dropped": 1252
+            },
+            {
+              "userId": 3,
+              "p95Ms": 261,
+              "successPercent": 66.69333333333334,
+              "scheduled": 3750,
+              "successful": 2501,
+              "dropped": 1249
+            }
+          ],
+          "metaPoolSamples": {
+            "count": 37,
+            "withWaitingRequests": 29,
+            "maxPending": 61,
+            "maxActive": 3
+          },
+          "tomcat": {
+            "maxBusy": 64,
+            "configuredMax": 200
+          }
+        },
+        {
+          "launch": "default",
+          "metaPoolSize": 3,
+          "targetRps": 750,
+          "repetition": 2,
+          "startedAtUtc": "2026-12-10T06:35:03.476000+00:00",
+          "passed": false,
+          "successfulRps": 432.8,
+          "users": [
+            {
+              "userId": 1,
+              "p95Ms": 254,
+              "successPercent": 57.71794188216476,
+              "scheduled": 3751,
+              "successful": 2165,
+              "dropped": 1586
+            },
+            {
+              "userId": 3,
+              "p95Ms": 253,
+              "successPercent": 57.68,
+              "scheduled": 3750,
+              "successful": 2163,
+              "dropped": 1587
+            }
+          ],
+          "metaPoolSamples": {
+            "count": 38,
+            "withWaitingRequests": 38,
+            "maxPending": 61,
+            "maxActive": 3
+          },
+          "tomcat": {
+            "maxBusy": 64,
+            "configuredMax": 200
+          }
+        },
+        {
+          "launch": "meta-12",
+          "metaPoolSize": 12,
+          "targetRps": 500,
+          "repetition": 1,
+          "startedAtUtc": "2026-12-10T06:35:34.220000+00:00",
+          "passed": true,
+          "successfulRps": 500,
+          "users": [
+            {
+              "userId": 1,
+              "p95Ms": 22,
+              "successPercent": 100,
+              "scheduled": 2500,
+              "successful": 2500,
+              "dropped": 0
+            },
+            {
+              "userId": 3,
+              "p95Ms": 21.049999999999727,
+              "successPercent": 100,
+              "scheduled": 2500,
+              "successful": 2500,
+              "dropped": 0
+            }
+          ],
+          "metaPoolSamples": {
+            "count": 38,
+            "withWaitingRequests": 2,
+            "maxPending": 16,
+            "maxActive": 12
+          },
+          "tomcat": {
+            "maxBusy": 26,
+            "configuredMax": 200
+          }
+        },
+        {
+          "launch": "meta-12",
+          "metaPoolSize": 12,
+          "targetRps": 500,
+          "repetition": 2,
+          "startedAtUtc": "2026-12-10T06:35:51.220000+00:00",
+          "passed": true,
+          "successfulRps": 499.2,
+          "users": [
+            {
+              "userId": 1,
+              "p95Ms": 37,
+              "successPercent": 99.96000000000001,
+              "scheduled": 2500,
+              "successful": 2499,
+              "dropped": 1
+            },
+            {
+              "userId": 3,
+              "p95Ms": 41,
+              "successPercent": 99.68012794882047,
+              "scheduled": 2501,
+              "successful": 2493,
+              "dropped": 8
+            }
+          ],
+          "metaPoolSamples": {
+            "count": 38,
+            "withWaitingRequests": 2,
+            "maxPending": 34,
+            "maxActive": 12
+          },
+          "tomcat": {
+            "maxBusy": 45,
+            "configuredMax": 200
+          }
+        },
+        {
+          "launch": "meta-12",
+          "metaPoolSize": 12,
+          "targetRps": 750,
+          "repetition": 1,
+          "startedAtUtc": "2026-12-10T06:36:08.220000+00:00",
+          "passed": false,
+          "successfulRps": 741.6,
+          "users": [
+            {
+              "userId": 1,
+              "p95Ms": 71,
+              "successPercent": 98.85363902959212,
+              "scheduled": 3751,
+              "successful": 3708,
+              "dropped": 43
+            },
+            {
+              "userId": 3,
+              "p95Ms": 72,
+              "successPercent": 98.85363902959212,
+              "scheduled": 3751,
+              "successful": 3708,
+              "dropped": 43
+            }
+          ],
+          "metaPoolSamples": {
+            "count": 38,
+            "withWaitingRequests": 5,
+            "maxPending": 52,
+            "maxActive": 12
+          },
+          "tomcat": {
+            "maxBusy": 63,
+            "configuredMax": 200
+          }
+        },
+        {
+          "launch": "meta-12",
+          "metaPoolSize": 12,
+          "targetRps": 750,
+          "repetition": 2,
+          "startedAtUtc": "2026-12-10T06:36:25.220000+00:00",
+          "passed": true,
+          "successfulRps": 750.1,
+          "users": [
+            {
+              "userId": 1,
+              "p95Ms": 15,
+              "successPercent": 100,
+              "scheduled": 3751,
+              "successful": 3751,
+              "dropped": 0
+            },
+            {
+              "userId": 3,
+              "p95Ms": 15,
+              "successPercent": 100,
+              "scheduled": 3750,
+              "successful": 3750,
+              "dropped": 0
+            }
+          ],
+          "metaPoolSamples": {
+            "count": 38,
+            "withWaitingRequests": 1,
+            "maxPending": 20,
+            "maxActive": 12
+          },
+          "tomcat": {
+            "maxBusy": 32,
+            "configuredMax": 200
+          }
+        },
+        {
+          "launch": "default-repeat",
+          "metaPoolSize": 3,
+          "targetRps": 500,
+          "repetition": 1,
+          "startedAtUtc": "2026-12-10T06:36:52.600000+00:00",
+          "passed": false,
+          "successfulRps": 499,
+          "users": [
+            {
+              "userId": 1,
+              "p95Ms": 58,
+              "successPercent": 99.8,
+              "scheduled": 2500,
+              "successful": 2495,
+              "dropped": 5
+            },
+            {
+              "userId": 3,
+              "p95Ms": 58,
+              "successPercent": 99.76009596161536,
+              "scheduled": 2501,
+              "successful": 2495,
+              "dropped": 6
+            }
+          ],
+          "metaPoolSamples": {
+            "count": 38,
+            "withWaitingRequests": 10,
+            "maxPending": 50,
+            "maxActive": 3
+          },
+          "tomcat": {
+            "maxBusy": 54,
+            "configuredMax": 200
+          }
+        },
+        {
+          "launch": "default-repeat",
+          "metaPoolSize": 3,
+          "targetRps": 500,
+          "repetition": 2,
+          "startedAtUtc": "2026-12-10T06:37:09.601000+00:00",
+          "passed": false,
+          "successfulRps": 490.7,
+          "users": [
+            {
+              "userId": 1,
+              "p95Ms": 108.40000000000009,
+              "successPercent": 98.08076769292283,
+              "scheduled": 2501,
+              "successful": 2453,
+              "dropped": 48
+            },
+            {
+              "userId": 3,
+              "p95Ms": 105,
+              "successPercent": 98.12075169932028,
+              "scheduled": 2501,
+              "successful": 2454,
+              "dropped": 47
+            }
+          ],
+          "metaPoolSamples": {
+            "count": 38,
+            "withWaitingRequests": 11,
+            "maxPending": 60,
+            "maxActive": 3
+          },
+          "tomcat": {
+            "maxBusy": 64,
+            "configuredMax": 200
+          }
+        },
+        {
+          "launch": "default-repeat",
+          "metaPoolSize": 3,
+          "targetRps": 750,
+          "repetition": 1,
+          "startedAtUtc": "2026-12-10T06:37:26.600000+00:00",
+          "passed": false,
+          "successfulRps": 736.2,
+          "users": [
+            {
+              "userId": 1,
+              "p95Ms": 72,
+              "successPercent": 98.13383097840575,
+              "scheduled": 3751,
+              "successful": 3681,
+              "dropped": 70
+            },
+            {
+              "userId": 3,
+              "p95Ms": 72,
+              "successPercent": 98.13383097840575,
+              "scheduled": 3751,
+              "successful": 3681,
+              "dropped": 70
+            }
+          ],
+          "metaPoolSamples": {
+            "count": 38,
+            "withWaitingRequests": 24,
+            "maxPending": 60,
+            "maxActive": 3
+          },
+          "tomcat": {
+            "maxBusy": 64,
+            "configuredMax": 200
+          }
+        },
+        {
+          "launch": "default-repeat",
+          "metaPoolSize": 3,
+          "targetRps": 750,
+          "repetition": 2,
+          "startedAtUtc": "2026-12-10T06:37:43.600000+00:00",
+          "passed": false,
+          "successfulRps": 739.6,
+          "users": [
+            {
+              "userId": 1,
+              "p95Ms": 77,
+              "successPercent": 98.61333333333333,
+              "scheduled": 3750,
+              "successful": 3698,
+              "dropped": 52
+            },
+            {
+              "userId": 3,
+              "p95Ms": 78,
+              "successPercent": 98.58704345507864,
+              "scheduled": 3751,
+              "successful": 3698,
+              "dropped": 53
+            }
+          ],
+          "metaPoolSamples": {
+            "count": 37,
+            "withWaitingRequests": 21,
+            "maxPending": 61,
+            "maxActive": 3
+          },
+          "tomcat": {
+            "maxBusy": 64,
+            "configuredMax": 200
+          }
+        }
+      ],
+      "summary": [
+        {
+          "metaPoolSize": 3,
+          "targetRps": 500,
+          "passedRounds": 0,
+          "totalRounds": 4,
+          "minWorstUserP95Ms": 58,
+          "maxWorstUserP95Ms": 740.3999999999999,
+          "minUserSuccessPercent": 45.30187924830068,
+          "medianSuccessfulRps": 478.65,
+          "metaPoolSamples": 152,
+          "metaPoolSamplesWithWait": 80,
+          "maxMetaWaiting": 61,
+          "maxMetaActive": 3
+        },
+        {
+          "metaPoolSize": 3,
+          "targetRps": 750,
+          "passedRounds": 0,
+          "totalRounds": 4,
+          "minWorstUserP95Ms": 72,
+          "maxWorstUserP95Ms": 261,
+          "minUserSuccessPercent": 57.68,
+          "medianSuccessfulRps": 618.1,
+          "metaPoolSamples": 150,
+          "metaPoolSamplesWithWait": 112,
+          "maxMetaWaiting": 61,
+          "maxMetaActive": 3
+        },
+        {
+          "metaPoolSize": 12,
+          "targetRps": 500,
+          "passedRounds": 2,
+          "totalRounds": 2,
+          "minWorstUserP95Ms": 22,
+          "maxWorstUserP95Ms": 41,
+          "minUserSuccessPercent": 99.68012794882047,
+          "medianSuccessfulRps": 499.6,
+          "metaPoolSamples": 76,
+          "metaPoolSamplesWithWait": 4,
+          "maxMetaWaiting": 34,
+          "maxMetaActive": 12
+        },
+        {
+          "metaPoolSize": 12,
+          "targetRps": 750,
+          "passedRounds": 1,
+          "totalRounds": 2,
+          "minWorstUserP95Ms": 15,
+          "maxWorstUserP95Ms": 72,
+          "minUserSuccessPercent": 98.85363902959212,
+          "medianSuccessfulRps": 745.85,
+          "metaPoolSamples": 76,
+          "metaPoolSamplesWithWait": 6,
+          "maxMetaWaiting": 52,
+          "maxMetaActive": 12
+        }
+      ]
+    },
+    "defaultValidation": {
+      "workload": {
+        "users": [
+          {
+            "userId": 1,
+            "bucketId": 3
+          },
+          {
+            "userId": 3,
+            "bucketId": 5
+          }
+        ],
+        "rates": [
+          500,
+          750
+        ],
+        "stageSeconds": 10,
+        "repetitions": 2,
+        "vusPerUser": 32,
+        "warmupSeconds": 5,
+        "warmupRate": 100,
+        "graceSeconds": 6,
+        "requestTimeout": "5s",
+        "p95LimitMs": 50,
+        "minSuccessPercent": 99
+      },
+      "launchOrder": [
+        "01-meta-12",
+        "02-meta-16",
+        "03-meta-16",
+        "04-meta-12"
+      ],
+      "rounds": [
+        {
+          "launch": "01-meta-12",
+          "metaPoolSize": 12,
+          "targetRps": 500,
+          "repetition": 1,
+          "startedAtUtc": "2026-12-10T06:55:58.148000+00:00",
+          "passed": true,
+          "successfulRps": 500.1,
+          "users": [
+            {
+              "userId": 1,
+              "p95Ms": 5,
+              "successPercent": 100,
+              "scheduled": 2500,
+              "successful": 2500,
+              "dropped": 0
+            },
+            {
+              "userId": 3,
+              "p95Ms": 5,
+              "successPercent": 100,
+              "scheduled": 2501,
+              "successful": 2501,
+              "dropped": 0
+            }
+          ],
+          "metaPoolSamples": {
+            "count": 39,
+            "withWaitingRequests": 0,
+            "maxPending": 0,
+            "maxActive": 4
+          },
+          "tomcat": {
+            "maxBusy": 3,
+            "configuredMax": 200
+          }
+        },
+        {
+          "launch": "01-meta-12",
+          "metaPoolSize": 12,
+          "targetRps": 500,
+          "repetition": 2,
+          "startedAtUtc": "2026-12-10T06:56:15.148000+00:00",
+          "passed": true,
+          "successfulRps": 500.1,
+          "users": [
+            {
+              "userId": 1,
+              "p95Ms": 5,
+              "successPercent": 100,
+              "scheduled": 2500,
+              "successful": 2500,
+              "dropped": 0
+            },
+            {
+              "userId": 3,
+              "p95Ms": 5,
+              "successPercent": 100,
+              "scheduled": 2501,
+              "successful": 2501,
+              "dropped": 0
+            }
+          ],
+          "metaPoolSamples": {
+            "count": 38,
+            "withWaitingRequests": 0,
+            "maxPending": 0,
+            "maxActive": 3
+          },
+          "tomcat": {
+            "maxBusy": 4,
+            "configuredMax": 200
+          }
+        },
+        {
+          "launch": "01-meta-12",
+          "metaPoolSize": 12,
+          "targetRps": 750,
+          "repetition": 1,
+          "startedAtUtc": "2026-12-10T06:56:32.148000+00:00",
+          "passed": true,
+          "successfulRps": 750.1,
+          "users": [
+            {
+              "userId": 1,
+              "p95Ms": 16,
+              "successPercent": 100,
+              "scheduled": 3751,
+              "successful": 3751,
+              "dropped": 0
+            },
+            {
+              "userId": 3,
+              "p95Ms": 16,
+              "successPercent": 100,
+              "scheduled": 3750,
+              "successful": 3750,
+              "dropped": 0
+            }
+          ],
+          "metaPoolSamples": {
+            "count": 38,
+            "withWaitingRequests": 2,
+            "maxPending": 27,
+            "maxActive": 12
+          },
+          "tomcat": {
+            "maxBusy": 37,
+            "configuredMax": 200
+          }
+        },
+        {
+          "launch": "01-meta-12",
+          "metaPoolSize": 12,
+          "targetRps": 750,
+          "repetition": 2,
+          "startedAtUtc": "2026-12-10T06:56:49.148000+00:00",
+          "passed": true,
+          "successfulRps": 749.6,
+          "users": [
+            {
+              "userId": 1,
+              "p95Ms": 6,
+              "successPercent": 100,
+              "scheduled": 3750,
+              "successful": 3750,
+              "dropped": 0
+            },
+            {
+              "userId": 3,
+              "p95Ms": 6,
+              "successPercent": 99.89333333333333,
+              "scheduled": 3750,
+              "successful": 3746,
+              "dropped": 4
+            }
+          ],
+          "metaPoolSamples": {
+            "count": 38,
+            "withWaitingRequests": 1,
+            "maxPending": 35,
+            "maxActive": 12
+          },
+          "tomcat": {
+            "maxBusy": 47,
+            "configuredMax": 200
+          }
+        },
+        {
+          "launch": "02-meta-16",
+          "metaPoolSize": 16,
+          "targetRps": 500,
+          "repetition": 1,
+          "startedAtUtc": "2026-12-10T06:57:16.310000+00:00",
+          "passed": true,
+          "successfulRps": 500.1,
+          "users": [
+            {
+              "userId": 1,
+              "p95Ms": 9,
+              "successPercent": 100,
+              "scheduled": 2501,
+              "successful": 2501,
+              "dropped": 0
+            },
+            {
+              "userId": 3,
+              "p95Ms": 8,
+              "successPercent": 100,
+              "scheduled": 2500,
+              "successful": 2500,
+              "dropped": 0
+            }
+          ],
+          "metaPoolSamples": {
+            "count": 38,
+            "withWaitingRequests": 1,
+            "maxPending": 2,
+            "maxActive": 6
+          },
+          "tomcat": {
+            "maxBusy": 4,
+            "configuredMax": 200
+          }
+        },
+        {
+          "launch": "02-meta-16",
+          "metaPoolSize": 16,
+          "targetRps": 500,
+          "repetition": 2,
+          "startedAtUtc": "2026-12-10T06:57:33.310000+00:00",
+          "passed": true,
+          "successfulRps": 500.1,
+          "users": [
+            {
+              "userId": 1,
+              "p95Ms": 9,
+              "successPercent": 100,
+              "scheduled": 2500,
+              "successful": 2500,
+              "dropped": 0
+            },
+            {
+              "userId": 3,
+              "p95Ms": 9,
+              "successPercent": 100,
+              "scheduled": 2501,
+              "successful": 2501,
+              "dropped": 0
+            }
+          ],
+          "metaPoolSamples": {
+            "count": 38,
+            "withWaitingRequests": 1,
+            "maxPending": 10,
+            "maxActive": 12
+          },
+          "tomcat": {
+            "maxBusy": 22,
+            "configuredMax": 200
+          }
+        },
+        {
+          "launch": "02-meta-16",
+          "metaPoolSize": 16,
+          "targetRps": 750,
+          "repetition": 1,
+          "startedAtUtc": "2026-12-10T06:57:50.310000+00:00",
+          "passed": true,
+          "successfulRps": 750.1,
+          "users": [
+            {
+              "userId": 1,
+              "p95Ms": 7,
+              "successPercent": 100,
+              "scheduled": 3750,
+              "successful": 3750,
+              "dropped": 0
+            },
+            {
+              "userId": 3,
+              "p95Ms": 7,
+              "successPercent": 100,
+              "scheduled": 3751,
+              "successful": 3751,
+              "dropped": 0
+            }
+          ],
+          "metaPoolSamples": {
+            "count": 38,
+            "withWaitingRequests": 0,
+            "maxPending": 0,
+            "maxActive": 13
+          },
+          "tomcat": {
+            "maxBusy": 16,
+            "configuredMax": 200
+          }
+        },
+        {
+          "launch": "02-meta-16",
+          "metaPoolSize": 16,
+          "targetRps": 750,
+          "repetition": 2,
+          "startedAtUtc": "2026-12-10T06:58:07.314000+00:00",
+          "passed": true,
+          "successfulRps": 750.1,
+          "users": [
+            {
+              "userId": 1,
+              "p95Ms": 9,
+              "successPercent": 100,
+              "scheduled": 3751,
+              "successful": 3751,
+              "dropped": 0
+            },
+            {
+              "userId": 3,
+              "p95Ms": 9,
+              "successPercent": 100,
+              "scheduled": 3750,
+              "successful": 3750,
+              "dropped": 0
+            }
+          ],
+          "metaPoolSamples": {
+            "count": 38,
+            "withWaitingRequests": 1,
+            "maxPending": 7,
+            "maxActive": 16
+          },
+          "tomcat": {
+            "maxBusy": 22,
+            "configuredMax": 200
+          }
+        },
+        {
+          "launch": "03-meta-16",
+          "metaPoolSize": 16,
+          "targetRps": 500,
+          "repetition": 1,
+          "startedAtUtc": "2026-12-10T06:58:35.460000+00:00",
+          "passed": true,
+          "successfulRps": 500.2,
+          "users": [
+            {
+              "userId": 1,
+              "p95Ms": 8,
+              "successPercent": 100,
+              "scheduled": 2501,
+              "successful": 2501,
+              "dropped": 0
+            },
+            {
+              "userId": 3,
+              "p95Ms": 8,
+              "successPercent": 100,
+              "scheduled": 2501,
+              "successful": 2501,
+              "dropped": 0
+            }
+          ],
+          "metaPoolSamples": {
+            "count": 38,
+            "withWaitingRequests": 1,
+            "maxPending": 16,
+            "maxActive": 7
+          },
+          "tomcat": {
+            "maxBusy": 23,
+            "configuredMax": 200
+          }
+        },
+        {
+          "launch": "03-meta-16",
+          "metaPoolSize": 16,
+          "targetRps": 500,
+          "repetition": 2,
+          "startedAtUtc": "2026-12-10T06:58:52.460000+00:00",
+          "passed": true,
+          "successfulRps": 500,
+          "users": [
+            {
+              "userId": 1,
+              "p95Ms": 12,
+              "successPercent": 99.96001599360255,
+              "scheduled": 2501,
+              "successful": 2500,
+              "dropped": 1
+            },
+            {
+              "userId": 3,
+              "p95Ms": 14,
+              "successPercent": 99.96001599360255,
+              "scheduled": 2501,
+              "successful": 2500,
+              "dropped": 1
+            }
+          ],
+          "metaPoolSamples": {
+            "count": 39,
+            "withWaitingRequests": 2,
+            "maxPending": 14,
+            "maxActive": 15
+          },
+          "tomcat": {
+            "maxBusy": 55,
+            "configuredMax": 200
+          }
+        },
+        {
+          "launch": "03-meta-16",
+          "metaPoolSize": 16,
+          "targetRps": 750,
+          "repetition": 1,
+          "startedAtUtc": "2026-12-10T06:59:09.460000+00:00",
+          "passed": true,
+          "successfulRps": 750.1,
+          "users": [
+            {
+              "userId": 1,
+              "p95Ms": 5,
+              "successPercent": 100,
+              "scheduled": 3750,
+              "successful": 3750,
+              "dropped": 0
+            },
+            {
+              "userId": 3,
+              "p95Ms": 5,
+              "successPercent": 100,
+              "scheduled": 3751,
+              "successful": 3751,
+              "dropped": 0
+            }
+          ],
+          "metaPoolSamples": {
+            "count": 38,
+            "withWaitingRequests": 0,
+            "maxPending": 0,
+            "maxActive": 5
+          },
+          "tomcat": {
+            "maxBusy": 4,
+            "configuredMax": 200
+          }
+        },
+        {
+          "launch": "03-meta-16",
+          "metaPoolSize": 16,
+          "targetRps": 750,
+          "repetition": 2,
+          "startedAtUtc": "2026-12-10T06:59:26.460000+00:00",
+          "passed": true,
+          "successfulRps": 750.2,
+          "users": [
+            {
+              "userId": 1,
+              "p95Ms": 5,
+              "successPercent": 100,
+              "scheduled": 3751,
+              "successful": 3751,
+              "dropped": 0
+            },
+            {
+              "userId": 3,
+              "p95Ms": 5,
+              "successPercent": 100,
+              "scheduled": 3751,
+              "successful": 3751,
+              "dropped": 0
+            }
+          ],
+          "metaPoolSamples": {
+            "count": 38,
+            "withWaitingRequests": 0,
+            "maxPending": 0,
+            "maxActive": 6
+          },
+          "tomcat": {
+            "maxBusy": 5,
+            "configuredMax": 200
+          }
+        },
+        {
+          "launch": "04-meta-12",
+          "metaPoolSize": 12,
+          "targetRps": 500,
+          "repetition": 1,
+          "startedAtUtc": "2026-12-10T06:59:54.185000+00:00",
+          "passed": true,
+          "successfulRps": 500.2,
+          "users": [
+            {
+              "userId": 1,
+              "p95Ms": 7,
+              "successPercent": 100,
+              "scheduled": 2501,
+              "successful": 2501,
+              "dropped": 0
+            },
+            {
+              "userId": 3,
+              "p95Ms": 7,
+              "successPercent": 100,
+              "scheduled": 2501,
+              "successful": 2501,
+              "dropped": 0
+            }
+          ],
+          "metaPoolSamples": {
+            "count": 38,
+            "withWaitingRequests": 1,
+            "maxPending": 1,
+            "maxActive": 4
+          },
+          "tomcat": {
+            "maxBusy": 2,
+            "configuredMax": 200
+          }
+        },
+        {
+          "launch": "04-meta-12",
+          "metaPoolSize": 12,
+          "targetRps": 500,
+          "repetition": 2,
+          "startedAtUtc": "2026-12-10T07:00:11.185000+00:00",
+          "passed": true,
+          "successfulRps": 500.1,
+          "users": [
+            {
+              "userId": 1,
+              "p95Ms": 19,
+              "successPercent": 100,
+              "scheduled": 2501,
+              "successful": 2501,
+              "dropped": 0
+            },
+            {
+              "userId": 3,
+              "p95Ms": 18,
+              "successPercent": 99.96001599360255,
+              "scheduled": 2501,
+              "successful": 2500,
+              "dropped": 1
+            }
+          ],
+          "metaPoolSamples": {
+            "count": 39,
+            "withWaitingRequests": 1,
+            "maxPending": 16,
+            "maxActive": 12
+          },
+          "tomcat": {
+            "maxBusy": 28,
+            "configuredMax": 200
+          }
+        },
+        {
+          "launch": "04-meta-12",
+          "metaPoolSize": 12,
+          "targetRps": 750,
+          "repetition": 1,
+          "startedAtUtc": "2026-12-10T07:00:28.185000+00:00",
+          "passed": true,
+          "successfulRps": 750,
+          "users": [
+            {
+              "userId": 1,
+              "p95Ms": 6,
+              "successPercent": 100,
+              "scheduled": 3750,
+              "successful": 3750,
+              "dropped": 0
+            },
+            {
+              "userId": 3,
+              "p95Ms": 6,
+              "successPercent": 100,
+              "scheduled": 3750,
+              "successful": 3750,
+              "dropped": 0
+            }
+          ],
+          "metaPoolSamples": {
+            "count": 40,
+            "withWaitingRequests": 1,
+            "maxPending": 15,
+            "maxActive": 12
+          },
+          "tomcat": {
+            "maxBusy": 28,
+            "configuredMax": 200
+          }
+        },
+        {
+          "launch": "04-meta-12",
+          "metaPoolSize": 12,
+          "targetRps": 750,
+          "repetition": 2,
+          "startedAtUtc": "2026-12-10T07:00:45.185000+00:00",
+          "passed": true,
+          "successfulRps": 750.2,
+          "users": [
+            {
+              "userId": 1,
+              "p95Ms": 4,
+              "successPercent": 100,
+              "scheduled": 3751,
+              "successful": 3751,
+              "dropped": 0
+            },
+            {
+              "userId": 3,
+              "p95Ms": 4,
+              "successPercent": 100,
+              "scheduled": 3751,
+              "successful": 3751,
+              "dropped": 0
+            }
+          ],
+          "metaPoolSamples": {
+            "count": 40,
+            "withWaitingRequests": 0,
+            "maxPending": 0,
+            "maxActive": 6
+          },
+          "tomcat": {
+            "maxBusy": 4,
+            "configuredMax": 200
+          }
+        }
+      ],
+      "summary": [
+        {
+          "metaPoolSize": 12,
+          "targetRps": 500,
+          "passedRounds": 4,
+          "totalRounds": 4,
+          "minWorstUserP95Ms": 5,
+          "maxWorstUserP95Ms": 19,
+          "minUserSuccessPercent": 99.96001599360255,
+          "medianSuccessfulRps": 500.1,
+          "metaPoolSamples": 154,
+          "metaPoolSamplesWithWait": 2,
+          "maxMetaWaiting": 16,
+          "maxMetaActive": 12
+        },
+        {
+          "metaPoolSize": 12,
+          "targetRps": 750,
+          "passedRounds": 4,
+          "totalRounds": 4,
+          "minWorstUserP95Ms": 4,
+          "maxWorstUserP95Ms": 16,
+          "minUserSuccessPercent": 99.89333333333333,
+          "medianSuccessfulRps": 750.05,
+          "metaPoolSamples": 156,
+          "metaPoolSamplesWithWait": 4,
+          "maxMetaWaiting": 35,
+          "maxMetaActive": 12
+        },
+        {
+          "metaPoolSize": 16,
+          "targetRps": 500,
+          "passedRounds": 4,
+          "totalRounds": 4,
+          "minWorstUserP95Ms": 8,
+          "maxWorstUserP95Ms": 14,
+          "minUserSuccessPercent": 99.96001599360255,
+          "medianSuccessfulRps": 500.1,
+          "metaPoolSamples": 153,
+          "metaPoolSamplesWithWait": 5,
+          "maxMetaWaiting": 16,
+          "maxMetaActive": 15
+        },
+        {
+          "metaPoolSize": 16,
+          "targetRps": 750,
+          "passedRounds": 4,
+          "totalRounds": 4,
+          "minWorstUserP95Ms": 5,
+          "maxWorstUserP95Ms": 9,
+          "minUserSuccessPercent": 100,
+          "medianSuccessfulRps": 750.1,
+          "metaPoolSamples": 152,
+          "metaPoolSamplesWithWait": 1,
+          "maxMetaWaiting": 7,
+          "maxMetaActive": 16
+        }
+      ]
+    }
+  }
+}

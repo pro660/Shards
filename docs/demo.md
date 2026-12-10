@@ -88,7 +88,7 @@ Invoke-RestMethod "$($practiceUrl)?userId=3" -Method Delete -ErrorAction Stop
 curl.exe -s -o NUL -w "HTTP %{http_code}\n" "$($practiceUrl)?userId=3"
 ```
 
-한 PC의 재배치 전후 실험을 재현한다면 연습 주문을 삭제한 뒤 `before`를 측정한다. 세 가지 배치를 비교할 때는 별도의 측정 순서를 따른다. [기존 한 PC 실측](performance.md#기존-한-pc-실측) · [A·B와 로컬 C·원격 C 비교](performance.md#ab-로컬-c-원격-c-비교)
+한 PC의 재배치 전후 실험을 재현한다면 연습 주문을 삭제한 뒤 `before`를 측정한다. 세 배치 비교는 별도의 측정 순서를 따른다. [기존 한 PC 실측](performance.md#기존-한-pc-실측) · [세 배치 비교 재현](performance-runbook.md#ab-로컬-c-원격-c-비교)
 
 ### 작업 등록
 
@@ -292,3 +292,5 @@ Invoke-RestMethod $detailUrl -ErrorAction Stop
 소유권 버전은 1에서 2가 됐고 전체 주문 수는 이동 내내 8건이었다. 이동 후 Spring Boot로 같은 주문 UUID와 주문 내용을 확인했다. 프론트엔드 빌드가 통과했고 Vite를 경유한 토폴로지 응답에서도 버킷 05의 소유자가 C로 표시됐다.
 
 후속 실험에서는 원격 C로 옮기기 전후의 주문 조회 p95와 두 PC의 CPU·디스크를 함께 측정했다. 도중에 원격 C 연결이 시간 초과돼 주문 조회가 `503`을 반환한 회차도 기록했다. 시연 직전에는 TCP 포트와 함께 C 로그인 및 기존 주문 조회까지 확인한다. [두 PC 성능 측정 결과](performance.md#연결-회복-후-재측정)
+
+12월 10일에는 로컬에서 k6 단계적 부하를 재현하고 메타 DB 연결 풀 크기를 비교했다. [로컬 k6 결과](performance.md#2026년-12월-10일-로컬-k6-실측) · [풀 크기 비교](performance.md#2026년-12월-10일-메타-풀-16개-검증)
