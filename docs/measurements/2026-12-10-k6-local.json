@@ -1,0 +1,1693 @@
+{
+  "site": "single Windows PC; k6, Spring Boot, metadata and active shards share the host",
+  "backendCommit": "c5a97da5bdf0c460ddf1034bd82b95be32c133ce",
+  "k6": "k6.exe v2.4.0 (commit/dd9395906d, go1.26.11, windows/amd64)",
+  "hardware": {
+    "cpu": "Intel(R) Core(TM) Ultra 7 258V",
+    "dockerCoresAndRamBytes": "8 16508383232"
+  },
+  "postgres": {
+    "B": "18.7 (Debian 18.7-1.pgdg13+5)",
+    "C": "18.7 (Debian 18.7-1.pgdg13+5)",
+    "Meta": "18.7 (Debian 18.7-1.pgdg13+5)",
+    "A": "18.7 (Debian 18.7-1.pgdg13+5)"
+  },
+  "orderCounts": {
+    "user1": 6,
+    "user101": 1,
+    "user3": 6
+  },
+  "workload": {
+    "users": [
+      {
+        "userId": 1,
+        "bucketId": 3
+      },
+      {
+        "userId": 3,
+        "bucketId": 5
+      }
+    ],
+    "rates": [
+      100,
+      200,
+      300,
+      400,
+      500,
+      750,
+      1000
+    ],
+    "stageSeconds": 15,
+    "repetitions": 3,
+    "vusPerUser": 32,
+    "warmupSeconds": 5,
+    "warmupRate": 100,
+    "graceSeconds": 6,
+    "requestTimeout": "5s",
+    "p95LimitMs": 50,
+    "minSuccessPercent": 99
+  },
+  "migration": {
+    "jobId": 1,
+    "bucketId": 5,
+    "phaseHistory": [
+      "PENDING",
+      "COPYING",
+      "COPYING",
+      "VERIFYING",
+      "SWITCHING",
+      "CLEANING",
+      "CLEANING",
+      "COMPLETED"
+    ],
+    "rowCounts": {
+      "A05Before": 6,
+      "A05After": 0,
+      "C05After": 6
+    },
+    "user101ControlMatches": true,
+    "measuredOrdersMatch": true
+  },
+  "phases": [
+    {
+      "phase": "before",
+      "buckets": [
+        {
+          "bucketId": 3,
+          "owner": "shardA",
+          "version": 1
+        },
+        {
+          "bucketId": 5,
+          "owner": "shardA",
+          "version": 1
+        }
+      ],
+      "rounds": [
+        {
+          "rate": 100,
+          "repetition": 1,
+          "users": [
+            {
+              "userId": 1,
+              "startedAtUtc": "2026-12-10T05:06:25.070Z",
+              "targetRequests": 750,
+              "scheduled": 751,
+              "completed": 751,
+              "successful": 751,
+              "dropped": 0,
+              "otherUncompleted": 0,
+              "p95Ms": 11,
+              "successPercent": 100,
+              "passed": true
+            },
+            {
+              "userId": 3,
+              "startedAtUtc": "2026-12-10T05:06:25.070Z",
+              "targetRequests": 750,
+              "scheduled": 751,
+              "completed": 751,
+              "successful": 751,
+              "dropped": 0,
+              "otherUncompleted": 0,
+              "p95Ms": 11,
+              "successPercent": 100,
+              "passed": true
+            }
+          ],
+          "successfulRps": 100.13333333333334,
+          "passed": true
+        },
+        {
+          "rate": 100,
+          "repetition": 2,
+          "users": [
+            {
+              "userId": 1,
+              "startedAtUtc": "2026-12-10T05:06:47.069Z",
+              "targetRequests": 750,
+              "scheduled": 751,
+              "completed": 751,
+              "successful": 751,
+              "dropped": 0,
+              "otherUncompleted": 0,
+              "p95Ms": 14,
+              "successPercent": 100,
+              "passed": true
+            },
+            {
+              "userId": 3,
+              "startedAtUtc": "2026-12-10T05:06:47.069Z",
+              "targetRequests": 750,
+              "scheduled": 751,
+              "completed": 751,
+              "successful": 751,
+              "dropped": 0,
+              "otherUncompleted": 0,
+              "p95Ms": 14.5,
+              "successPercent": 100,
+              "passed": true
+            }
+          ],
+          "successfulRps": 100.13333333333334,
+          "passed": true
+        },
+        {
+          "rate": 100,
+          "repetition": 3,
+          "users": [
+            {
+              "userId": 1,
+              "startedAtUtc": "2026-12-10T05:07:09.069Z",
+              "targetRequests": 750,
+              "scheduled": 750,
+              "completed": 750,
+              "successful": 750,
+              "dropped": 0,
+              "otherUncompleted": 0,
+              "p95Ms": 7,
+              "successPercent": 100,
+              "passed": true
+            },
+            {
+              "userId": 3,
+              "startedAtUtc": "2026-12-10T05:07:09.069Z",
+              "targetRequests": 750,
+              "scheduled": 751,
+              "completed": 751,
+              "successful": 751,
+              "dropped": 0,
+              "otherUncompleted": 0,
+              "p95Ms": 7,
+              "successPercent": 100,
+              "passed": true
+            }
+          ],
+          "successfulRps": 100.06666666666666,
+          "passed": true
+        },
+        {
+          "rate": 200,
+          "repetition": 1,
+          "users": [
+            {
+              "userId": 1,
+              "startedAtUtc": "2026-12-10T05:07:31.069Z",
+              "targetRequests": 1500,
+              "scheduled": 1500,
+              "completed": 1500,
+              "successful": 1500,
+              "dropped": 0,
+              "otherUncompleted": 0,
+              "p95Ms": 5,
+              "successPercent": 100,
+              "passed": true
+            },
+            {
+              "userId": 3,
+              "startedAtUtc": "2026-12-10T05:07:31.069Z",
+              "targetRequests": 1500,
+              "scheduled": 1501,
+              "completed": 1501,
+              "successful": 1501,
+              "dropped": 0,
+              "otherUncompleted": 0,
+              "p95Ms": 5,
+              "successPercent": 100,
+              "passed": true
+            }
+          ],
+          "successfulRps": 200.06666666666666,
+          "passed": true
+        },
+        {
+          "rate": 200,
+          "repetition": 2,
+          "users": [
+            {
+              "userId": 1,
+              "startedAtUtc": "2026-12-10T05:07:53.069Z",
+              "targetRequests": 1500,
+              "scheduled": 1501,
+              "completed": 1501,
+              "successful": 1501,
+              "dropped": 0,
+              "otherUncompleted": 0,
+              "p95Ms": 4,
+              "successPercent": 100,
+              "passed": true
+            },
+            {
+              "userId": 3,
+              "startedAtUtc": "2026-12-10T05:07:53.069Z",
+              "targetRequests": 1500,
+              "scheduled": 1501,
+              "completed": 1501,
+              "successful": 1501,
+              "dropped": 0,
+              "otherUncompleted": 0,
+              "p95Ms": 4,
+              "successPercent": 100,
+              "passed": true
+            }
+          ],
+          "successfulRps": 200.13333333333333,
+          "passed": true
+        },
+        {
+          "rate": 200,
+          "repetition": 3,
+          "users": [
+            {
+              "userId": 1,
+              "startedAtUtc": "2026-12-10T05:08:15.069Z",
+              "targetRequests": 1500,
+              "scheduled": 1501,
+              "completed": 1501,
+              "successful": 1501,
+              "dropped": 0,
+              "otherUncompleted": 0,
+              "p95Ms": 5,
+              "successPercent": 100,
+              "passed": true
+            },
+            {
+              "userId": 3,
+              "startedAtUtc": "2026-12-10T05:08:15.069Z",
+              "targetRequests": 1500,
+              "scheduled": 1501,
+              "completed": 1501,
+              "successful": 1501,
+              "dropped": 0,
+              "otherUncompleted": 0,
+              "p95Ms": 5,
+              "successPercent": 100,
+              "passed": true
+            }
+          ],
+          "successfulRps": 200.13333333333333,
+          "passed": true
+        },
+        {
+          "rate": 300,
+          "repetition": 1,
+          "users": [
+            {
+              "userId": 1,
+              "startedAtUtc": "2026-12-10T05:08:37.069Z",
+              "targetRequests": 2250,
+              "scheduled": 2250,
+              "completed": 2250,
+              "successful": 2250,
+              "dropped": 0,
+              "otherUncompleted": 0,
+              "p95Ms": 5,
+              "successPercent": 100,
+              "passed": true
+            },
+            {
+              "userId": 3,
+              "startedAtUtc": "2026-12-10T05:08:37.069Z",
+              "targetRequests": 2250,
+              "scheduled": 2251,
+              "completed": 2251,
+              "successful": 2251,
+              "dropped": 0,
+              "otherUncompleted": 0,
+              "p95Ms": 5,
+              "successPercent": 100,
+              "passed": true
+            }
+          ],
+          "successfulRps": 300.06666666666666,
+          "passed": true
+        },
+        {
+          "rate": 300,
+          "repetition": 2,
+          "users": [
+            {
+              "userId": 1,
+              "startedAtUtc": "2026-12-10T05:08:59.069Z",
+              "targetRequests": 2250,
+              "scheduled": 2251,
+              "completed": 2251,
+              "successful": 2251,
+              "dropped": 0,
+              "otherUncompleted": 0,
+              "p95Ms": 5,
+              "successPercent": 100,
+              "passed": true
+            },
+            {
+              "userId": 3,
+              "startedAtUtc": "2026-12-10T05:08:59.069Z",
+              "targetRequests": 2250,
+              "scheduled": 2250,
+              "completed": 2250,
+              "successful": 2250,
+              "dropped": 0,
+              "otherUncompleted": 0,
+              "p95Ms": 5,
+              "successPercent": 100,
+              "passed": true
+            }
+          ],
+          "successfulRps": 300.06666666666666,
+          "passed": true
+        },
+        {
+          "rate": 300,
+          "repetition": 3,
+          "users": [
+            {
+              "userId": 1,
+              "startedAtUtc": "2026-12-10T05:09:21.069Z",
+              "targetRequests": 2250,
+              "scheduled": 2250,
+              "completed": 2250,
+              "successful": 2250,
+              "dropped": 0,
+              "otherUncompleted": 0,
+              "p95Ms": 6,
+              "successPercent": 100,
+              "passed": true
+            },
+            {
+              "userId": 3,
+              "startedAtUtc": "2026-12-10T05:09:21.069Z",
+              "targetRequests": 2250,
+              "scheduled": 2251,
+              "completed": 2251,
+              "successful": 2251,
+              "dropped": 0,
+              "otherUncompleted": 0,
+              "p95Ms": 6,
+              "successPercent": 100,
+              "passed": true
+            }
+          ],
+          "successfulRps": 300.06666666666666,
+          "passed": true
+        },
+        {
+          "rate": 400,
+          "repetition": 1,
+          "users": [
+            {
+              "userId": 1,
+              "startedAtUtc": "2026-12-10T05:09:43.069Z",
+              "targetRequests": 3000,
+              "scheduled": 3000,
+              "completed": 3000,
+              "successful": 3000,
+              "dropped": 0,
+              "otherUncompleted": 0,
+              "p95Ms": 22,
+              "successPercent": 100,
+              "passed": true
+            },
+            {
+              "userId": 3,
+              "startedAtUtc": "2026-12-10T05:09:43.069Z",
+              "targetRequests": 3000,
+              "scheduled": 3001,
+              "completed": 3001,
+              "successful": 3001,
+              "dropped": 0,
+              "otherUncompleted": 0,
+              "p95Ms": 23,
+              "successPercent": 100,
+              "passed": true
+            }
+          ],
+          "successfulRps": 400.06666666666666,
+          "passed": true
+        },
+        {
+          "rate": 400,
+          "repetition": 2,
+          "users": [
+            {
+              "userId": 1,
+              "startedAtUtc": "2026-12-10T05:10:05.069Z",
+              "targetRequests": 3000,
+              "scheduled": 3001,
+              "completed": 3001,
+              "successful": 3001,
+              "dropped": 0,
+              "otherUncompleted": 0,
+              "p95Ms": 4,
+              "successPercent": 100,
+              "passed": true
+            },
+            {
+              "userId": 3,
+              "startedAtUtc": "2026-12-10T05:10:05.069Z",
+              "targetRequests": 3000,
+              "scheduled": 3001,
+              "completed": 3001,
+              "successful": 3001,
+              "dropped": 0,
+              "otherUncompleted": 0,
+              "p95Ms": 4,
+              "successPercent": 100,
+              "passed": true
+            }
+          ],
+          "successfulRps": 400.1333333333333,
+          "passed": true
+        },
+        {
+          "rate": 400,
+          "repetition": 3,
+          "users": [
+            {
+              "userId": 1,
+              "startedAtUtc": "2026-12-10T05:10:27.069Z",
+              "targetRequests": 3000,
+              "scheduled": 3001,
+              "completed": 3001,
+              "successful": 3001,
+              "dropped": 0,
+              "otherUncompleted": 0,
+              "p95Ms": 5,
+              "successPercent": 100,
+              "passed": true
+            },
+            {
+              "userId": 3,
+              "startedAtUtc": "2026-12-10T05:10:27.069Z",
+              "targetRequests": 3000,
+              "scheduled": 3000,
+              "completed": 3000,
+              "successful": 3000,
+              "dropped": 0,
+              "otherUncompleted": 0,
+              "p95Ms": 5,
+              "successPercent": 100,
+              "passed": true
+            }
+          ],
+          "successfulRps": 400.06666666666666,
+          "passed": true
+        },
+        {
+          "rate": 500,
+          "repetition": 1,
+          "users": [
+            {
+              "userId": 1,
+              "startedAtUtc": "2026-12-10T05:10:49.069Z",
+              "targetRequests": 3750,
+              "scheduled": 3751,
+              "completed": 3751,
+              "successful": 3751,
+              "dropped": 0,
+              "otherUncompleted": 0,
+              "p95Ms": 5,
+              "successPercent": 100,
+              "passed": true
+            },
+            {
+              "userId": 3,
+              "startedAtUtc": "2026-12-10T05:10:49.069Z",
+              "targetRequests": 3750,
+              "scheduled": 3751,
+              "completed": 3751,
+              "successful": 3751,
+              "dropped": 0,
+              "otherUncompleted": 0,
+              "p95Ms": 5,
+              "successPercent": 100,
+              "passed": true
+            }
+          ],
+          "successfulRps": 500.1333333333333,
+          "passed": true
+        },
+        {
+          "rate": 500,
+          "repetition": 2,
+          "users": [
+            {
+              "userId": 1,
+              "startedAtUtc": "2026-12-10T05:11:11.069Z",
+              "targetRequests": 3750,
+              "scheduled": 3751,
+              "completed": 3707,
+              "successful": 3707,
+              "dropped": 44,
+              "otherUncompleted": 0,
+              "p95Ms": 35,
+              "successPercent": 98.82697947214076,
+              "passed": false
+            },
+            {
+              "userId": 3,
+              "startedAtUtc": "2026-12-10T05:11:11.069Z",
+              "targetRequests": 3750,
+              "scheduled": 3751,
+              "completed": 3708,
+              "successful": 3708,
+              "dropped": 43,
+              "otherUncompleted": 0,
+              "p95Ms": 34.649999999999636,
+              "successPercent": 98.85363902959212,
+              "passed": false
+            }
+          ],
+          "successfulRps": 494.3333333333333,
+          "passed": false
+        },
+        {
+          "rate": 500,
+          "repetition": 3,
+          "users": [
+            {
+              "userId": 1,
+              "startedAtUtc": "2026-12-10T05:11:33.069Z",
+              "targetRequests": 3750,
+              "scheduled": 3751,
+              "completed": 3751,
+              "successful": 3751,
+              "dropped": 0,
+              "otherUncompleted": 0,
+              "p95Ms": 7,
+              "successPercent": 100,
+              "passed": true
+            },
+            {
+              "userId": 3,
+              "startedAtUtc": "2026-12-10T05:11:33.069Z",
+              "targetRequests": 3750,
+              "scheduled": 3750,
+              "completed": 3750,
+              "successful": 3750,
+              "dropped": 0,
+              "otherUncompleted": 0,
+              "p95Ms": 8,
+              "successPercent": 100,
+              "passed": true
+            }
+          ],
+          "successfulRps": 500.06666666666666,
+          "passed": true
+        },
+        {
+          "rate": 750,
+          "repetition": 1,
+          "users": [
+            {
+              "userId": 1,
+              "startedAtUtc": "2026-12-10T05:11:55.069Z",
+              "targetRequests": 5625,
+              "scheduled": 5625,
+              "completed": 5625,
+              "successful": 5625,
+              "dropped": 0,
+              "otherUncompleted": 0,
+              "p95Ms": 9,
+              "successPercent": 100,
+              "passed": true
+            },
+            {
+              "userId": 3,
+              "startedAtUtc": "2026-12-10T05:11:55.069Z",
+              "targetRequests": 5625,
+              "scheduled": 5626,
+              "completed": 5626,
+              "successful": 5626,
+              "dropped": 0,
+              "otherUncompleted": 0,
+              "p95Ms": 9,
+              "successPercent": 100,
+              "passed": true
+            }
+          ],
+          "successfulRps": 750.0666666666667,
+          "passed": true
+        },
+        {
+          "rate": 750,
+          "repetition": 2,
+          "users": [
+            {
+              "userId": 1,
+              "startedAtUtc": "2026-12-10T05:12:17.069Z",
+              "targetRequests": 5625,
+              "scheduled": 5625,
+              "completed": 5616,
+              "successful": 5616,
+              "dropped": 9,
+              "otherUncompleted": 0,
+              "p95Ms": 37,
+              "successPercent": 99.83999999999999,
+              "passed": true
+            },
+            {
+              "userId": 3,
+              "startedAtUtc": "2026-12-10T05:12:17.069Z",
+              "targetRequests": 5625,
+              "scheduled": 5626,
+              "completed": 5614,
+              "successful": 5614,
+              "dropped": 12,
+              "otherUncompleted": 0,
+              "p95Ms": 38,
+              "successPercent": 99.78670458585141,
+              "passed": true
+            }
+          ],
+          "successfulRps": 748.6666666666666,
+          "passed": true
+        },
+        {
+          "rate": 750,
+          "repetition": 3,
+          "users": [
+            {
+              "userId": 1,
+              "startedAtUtc": "2026-12-10T05:12:39.069Z",
+              "targetRequests": 5625,
+              "scheduled": 5626,
+              "completed": 5342,
+              "successful": 5342,
+              "dropped": 284,
+              "otherUncompleted": 0,
+              "p95Ms": 77,
+              "successPercent": 94.95200853181657,
+              "passed": false
+            },
+            {
+              "userId": 3,
+              "startedAtUtc": "2026-12-10T05:12:39.069Z",
+              "targetRequests": 5625,
+              "scheduled": 5626,
+              "completed": 5344,
+              "successful": 5344,
+              "dropped": 282,
+              "otherUncompleted": 0,
+              "p95Ms": 77,
+              "successPercent": 94.98755776750801,
+              "passed": false
+            }
+          ],
+          "successfulRps": 712.4,
+          "passed": false
+        },
+        {
+          "rate": 1000,
+          "repetition": 1,
+          "users": [
+            {
+              "userId": 1,
+              "startedAtUtc": "2026-12-10T05:13:01.069Z",
+              "targetRequests": 7500,
+              "scheduled": 7501,
+              "completed": 7200,
+              "successful": 7200,
+              "dropped": 301,
+              "otherUncompleted": 0,
+              "p95Ms": 82,
+              "successPercent": 95.98720170643914,
+              "passed": false
+            },
+            {
+              "userId": 3,
+              "startedAtUtc": "2026-12-10T05:13:01.069Z",
+              "targetRequests": 7500,
+              "scheduled": 7501,
+              "completed": 7193,
+              "successful": 7193,
+              "dropped": 308,
+              "otherUncompleted": 0,
+              "p95Ms": 83.39999999999964,
+              "successPercent": 95.89388081589122,
+              "passed": false
+            }
+          ],
+          "successfulRps": 959.5333333333333,
+          "passed": false
+        },
+        {
+          "rate": 1000,
+          "repetition": 2,
+          "users": [
+            {
+              "userId": 1,
+              "startedAtUtc": "2026-12-10T05:13:23.069Z",
+              "targetRequests": 7500,
+              "scheduled": 7500,
+              "completed": 7436,
+              "successful": 7436,
+              "dropped": 64,
+              "otherUncompleted": 0,
+              "p95Ms": 52,
+              "successPercent": 99.14666666666668,
+              "passed": false
+            },
+            {
+              "userId": 3,
+              "startedAtUtc": "2026-12-10T05:13:23.069Z",
+              "targetRequests": 7500,
+              "scheduled": 7501,
+              "completed": 7438,
+              "successful": 7438,
+              "dropped": 63,
+              "otherUncompleted": 0,
+              "p95Ms": 52,
+              "successPercent": 99.16011198506865,
+              "passed": false
+            }
+          ],
+          "successfulRps": 991.6,
+          "passed": false
+        },
+        {
+          "rate": 1000,
+          "repetition": 3,
+          "users": [
+            {
+              "userId": 1,
+              "startedAtUtc": "2026-12-10T05:13:45.069Z",
+              "targetRequests": 7500,
+              "scheduled": 7501,
+              "completed": 7441,
+              "successful": 7441,
+              "dropped": 60,
+              "otherUncompleted": 0,
+              "p95Ms": 32,
+              "successPercent": 99.20010665244634,
+              "passed": true
+            },
+            {
+              "userId": 3,
+              "startedAtUtc": "2026-12-10T05:13:45.069Z",
+              "targetRequests": 7500,
+              "scheduled": 7501,
+              "completed": 7437,
+              "successful": 7437,
+              "dropped": 64,
+              "otherUncompleted": 0,
+              "p95Ms": 32,
+              "successPercent": 99.14678042927609,
+              "passed": true
+            }
+          ],
+          "successfulRps": 991.8666666666667,
+          "passed": true
+        }
+      ],
+      "rates": [
+        {
+          "Phase": "before",
+          "TargetRps": 100.0,
+          "P95User1WorstMs": 14.0,
+          "P95User3WorstMs": 14.5,
+          "SuccessUser1MinPct": 100.0,
+          "SuccessUser3MinPct": 100.0,
+          "Dropped": 0.0,
+          "MedianSuccessRps": 100.13,
+          "Passed": true
+        },
+        {
+          "Phase": "before",
+          "TargetRps": 200.0,
+          "P95User1WorstMs": 5.0,
+          "P95User3WorstMs": 5.0,
+          "SuccessUser1MinPct": 100.0,
+          "SuccessUser3MinPct": 100.0,
+          "Dropped": 0.0,
+          "MedianSuccessRps": 200.13,
+          "Passed": true
+        },
+        {
+          "Phase": "before",
+          "TargetRps": 300.0,
+          "P95User1WorstMs": 6.0,
+          "P95User3WorstMs": 6.0,
+          "SuccessUser1MinPct": 100.0,
+          "SuccessUser3MinPct": 100.0,
+          "Dropped": 0.0,
+          "MedianSuccessRps": 300.07,
+          "Passed": true
+        },
+        {
+          "Phase": "before",
+          "TargetRps": 400.0,
+          "P95User1WorstMs": 22.0,
+          "P95User3WorstMs": 23.0,
+          "SuccessUser1MinPct": 100.0,
+          "SuccessUser3MinPct": 100.0,
+          "Dropped": 0.0,
+          "MedianSuccessRps": 400.07,
+          "Passed": true
+        },
+        {
+          "Phase": "before",
+          "TargetRps": 500.0,
+          "P95User1WorstMs": 35.0,
+          "P95User3WorstMs": 34.649999999999636,
+          "SuccessUser1MinPct": 98.83,
+          "SuccessUser3MinPct": 98.85,
+          "Dropped": 87.0,
+          "MedianSuccessRps": 500.07,
+          "Passed": false
+        },
+        {
+          "Phase": "before",
+          "TargetRps": 750.0,
+          "P95User1WorstMs": 77.0,
+          "P95User3WorstMs": 77.0,
+          "SuccessUser1MinPct": 94.95,
+          "SuccessUser3MinPct": 94.99,
+          "Dropped": 587.0,
+          "MedianSuccessRps": 748.67,
+          "Passed": false
+        },
+        {
+          "Phase": "before",
+          "TargetRps": 1000.0,
+          "P95User1WorstMs": 82.0,
+          "P95User3WorstMs": 83.39999999999964,
+          "SuccessUser1MinPct": 95.99,
+          "SuccessUser3MinPct": 95.89,
+          "Dropped": 860.0,
+          "MedianSuccessRps": 991.6,
+          "Passed": false
+        }
+      ]
+    },
+    {
+      "phase": "after",
+      "buckets": [
+        {
+          "owner": "shardA",
+          "version": 1,
+          "bucketId": 3
+        },
+        {
+          "bucketId": 5,
+          "owner": "shardC",
+          "version": 2
+        }
+      ],
+      "rounds": [
+        {
+          "rate": 100,
+          "repetition": 1,
+          "users": [
+            {
+              "userId": 1,
+              "startedAtUtc": "2026-12-10T05:14:16.831Z",
+              "targetRequests": 750,
+              "scheduled": 751,
+              "completed": 751,
+              "successful": 751,
+              "dropped": 0,
+              "otherUncompleted": 0,
+              "p95Ms": 6,
+              "successPercent": 100,
+              "passed": true
+            },
+            {
+              "userId": 3,
+              "startedAtUtc": "2026-12-10T05:14:16.831Z",
+              "targetRequests": 750,
+              "scheduled": 751,
+              "completed": 751,
+              "successful": 751,
+              "dropped": 0,
+              "otherUncompleted": 0,
+              "p95Ms": 6,
+              "successPercent": 100,
+              "passed": true
+            }
+          ],
+          "successfulRps": 100.13333333333334,
+          "passed": true
+        },
+        {
+          "rate": 100,
+          "repetition": 2,
+          "users": [
+            {
+              "userId": 1,
+              "startedAtUtc": "2026-12-10T05:14:38.831Z",
+              "targetRequests": 750,
+              "scheduled": 751,
+              "completed": 751,
+              "successful": 751,
+              "dropped": 0,
+              "otherUncompleted": 0,
+              "p95Ms": 5,
+              "successPercent": 100,
+              "passed": true
+            },
+            {
+              "userId": 3,
+              "startedAtUtc": "2026-12-10T05:14:38.831Z",
+              "targetRequests": 750,
+              "scheduled": 751,
+              "completed": 751,
+              "successful": 751,
+              "dropped": 0,
+              "otherUncompleted": 0,
+              "p95Ms": 5,
+              "successPercent": 100,
+              "passed": true
+            }
+          ],
+          "successfulRps": 100.13333333333334,
+          "passed": true
+        },
+        {
+          "rate": 100,
+          "repetition": 3,
+          "users": [
+            {
+              "userId": 1,
+              "startedAtUtc": "2026-12-10T05:15:00.831Z",
+              "targetRequests": 750,
+              "scheduled": 751,
+              "completed": 751,
+              "successful": 751,
+              "dropped": 0,
+              "otherUncompleted": 0,
+              "p95Ms": 6.5,
+              "successPercent": 100,
+              "passed": true
+            },
+            {
+              "userId": 3,
+              "startedAtUtc": "2026-12-10T05:15:00.831Z",
+              "targetRequests": 750,
+              "scheduled": 750,
+              "completed": 750,
+              "successful": 750,
+              "dropped": 0,
+              "otherUncompleted": 0,
+              "p95Ms": 6,
+              "successPercent": 100,
+              "passed": true
+            }
+          ],
+          "successfulRps": 100.06666666666666,
+          "passed": true
+        },
+        {
+          "rate": 200,
+          "repetition": 1,
+          "users": [
+            {
+              "userId": 1,
+              "startedAtUtc": "2026-12-10T05:15:22.831Z",
+              "targetRequests": 1500,
+              "scheduled": 1500,
+              "completed": 1500,
+              "successful": 1500,
+              "dropped": 0,
+              "otherUncompleted": 0,
+              "p95Ms": 5,
+              "successPercent": 100,
+              "passed": true
+            },
+            {
+              "userId": 3,
+              "startedAtUtc": "2026-12-10T05:15:22.831Z",
+              "targetRequests": 1500,
+              "scheduled": 1501,
+              "completed": 1501,
+              "successful": 1501,
+              "dropped": 0,
+              "otherUncompleted": 0,
+              "p95Ms": 5,
+              "successPercent": 100,
+              "passed": true
+            }
+          ],
+          "successfulRps": 200.06666666666666,
+          "passed": true
+        },
+        {
+          "rate": 200,
+          "repetition": 2,
+          "users": [
+            {
+              "userId": 1,
+              "startedAtUtc": "2026-12-10T05:15:44.831Z",
+              "targetRequests": 1500,
+              "scheduled": 1501,
+              "completed": 1501,
+              "successful": 1501,
+              "dropped": 0,
+              "otherUncompleted": 0,
+              "p95Ms": 5,
+              "successPercent": 100,
+              "passed": true
+            },
+            {
+              "userId": 3,
+              "startedAtUtc": "2026-12-10T05:15:44.831Z",
+              "targetRequests": 1500,
+              "scheduled": 1501,
+              "completed": 1501,
+              "successful": 1501,
+              "dropped": 0,
+              "otherUncompleted": 0,
+              "p95Ms": 5,
+              "successPercent": 100,
+              "passed": true
+            }
+          ],
+          "successfulRps": 200.13333333333333,
+          "passed": true
+        },
+        {
+          "rate": 200,
+          "repetition": 3,
+          "users": [
+            {
+              "userId": 1,
+              "startedAtUtc": "2026-12-10T05:16:06.830Z",
+              "targetRequests": 1500,
+              "scheduled": 1500,
+              "completed": 1500,
+              "successful": 1500,
+              "dropped": 0,
+              "otherUncompleted": 0,
+              "p95Ms": 5,
+              "successPercent": 100,
+              "passed": true
+            },
+            {
+              "userId": 3,
+              "startedAtUtc": "2026-12-10T05:16:06.830Z",
+              "targetRequests": 1500,
+              "scheduled": 1501,
+              "completed": 1501,
+              "successful": 1501,
+              "dropped": 0,
+              "otherUncompleted": 0,
+              "p95Ms": 5,
+              "successPercent": 100,
+              "passed": true
+            }
+          ],
+          "successfulRps": 200.06666666666666,
+          "passed": true
+        },
+        {
+          "rate": 300,
+          "repetition": 1,
+          "users": [
+            {
+              "userId": 1,
+              "startedAtUtc": "2026-12-10T05:16:28.831Z",
+              "targetRequests": 2250,
+              "scheduled": 2251,
+              "completed": 2251,
+              "successful": 2251,
+              "dropped": 0,
+              "otherUncompleted": 0,
+              "p95Ms": 6,
+              "successPercent": 100,
+              "passed": true
+            },
+            {
+              "userId": 3,
+              "startedAtUtc": "2026-12-10T05:16:28.831Z",
+              "targetRequests": 2250,
+              "scheduled": 2250,
+              "completed": 2250,
+              "successful": 2250,
+              "dropped": 0,
+              "otherUncompleted": 0,
+              "p95Ms": 6,
+              "successPercent": 100,
+              "passed": true
+            }
+          ],
+          "successfulRps": 300.06666666666666,
+          "passed": true
+        },
+        {
+          "rate": 300,
+          "repetition": 2,
+          "users": [
+            {
+              "userId": 1,
+              "startedAtUtc": "2026-12-10T05:16:50.831Z",
+              "targetRequests": 2250,
+              "scheduled": 2250,
+              "completed": 2250,
+              "successful": 2250,
+              "dropped": 0,
+              "otherUncompleted": 0,
+              "p95Ms": 5,
+              "successPercent": 100,
+              "passed": true
+            },
+            {
+              "userId": 3,
+              "startedAtUtc": "2026-12-10T05:16:50.831Z",
+              "targetRequests": 2250,
+              "scheduled": 2251,
+              "completed": 2251,
+              "successful": 2251,
+              "dropped": 0,
+              "otherUncompleted": 0,
+              "p95Ms": 5,
+              "successPercent": 100,
+              "passed": true
+            }
+          ],
+          "successfulRps": 300.06666666666666,
+          "passed": true
+        },
+        {
+          "rate": 300,
+          "repetition": 3,
+          "users": [
+            {
+              "userId": 1,
+              "startedAtUtc": "2026-12-10T05:17:12.831Z",
+              "targetRequests": 2250,
+              "scheduled": 2251,
+              "completed": 2251,
+              "successful": 2251,
+              "dropped": 0,
+              "otherUncompleted": 0,
+              "p95Ms": 5,
+              "successPercent": 100,
+              "passed": true
+            },
+            {
+              "userId": 3,
+              "startedAtUtc": "2026-12-10T05:17:12.831Z",
+              "targetRequests": 2250,
+              "scheduled": 2250,
+              "completed": 2250,
+              "successful": 2250,
+              "dropped": 0,
+              "otherUncompleted": 0,
+              "p95Ms": 5,
+              "successPercent": 100,
+              "passed": true
+            }
+          ],
+          "successfulRps": 300.06666666666666,
+          "passed": true
+        },
+        {
+          "rate": 400,
+          "repetition": 1,
+          "users": [
+            {
+              "userId": 1,
+              "startedAtUtc": "2026-12-10T05:17:34.831Z",
+              "targetRequests": 3000,
+              "scheduled": 3001,
+              "completed": 3001,
+              "successful": 3001,
+              "dropped": 0,
+              "otherUncompleted": 0,
+              "p95Ms": 7,
+              "successPercent": 100,
+              "passed": true
+            },
+            {
+              "userId": 3,
+              "startedAtUtc": "2026-12-10T05:17:34.831Z",
+              "targetRequests": 3000,
+              "scheduled": 3001,
+              "completed": 3001,
+              "successful": 3001,
+              "dropped": 0,
+              "otherUncompleted": 0,
+              "p95Ms": 7,
+              "successPercent": 100,
+              "passed": true
+            }
+          ],
+          "successfulRps": 400.1333333333333,
+          "passed": true
+        },
+        {
+          "rate": 400,
+          "repetition": 2,
+          "users": [
+            {
+              "userId": 1,
+              "startedAtUtc": "2026-12-10T05:17:56.831Z",
+              "targetRequests": 3000,
+              "scheduled": 3001,
+              "completed": 3001,
+              "successful": 3001,
+              "dropped": 0,
+              "otherUncompleted": 0,
+              "p95Ms": 5,
+              "successPercent": 100,
+              "passed": true
+            },
+            {
+              "userId": 3,
+              "startedAtUtc": "2026-12-10T05:17:56.831Z",
+              "targetRequests": 3000,
+              "scheduled": 3001,
+              "completed": 3001,
+              "successful": 3001,
+              "dropped": 0,
+              "otherUncompleted": 0,
+              "p95Ms": 5,
+              "successPercent": 100,
+              "passed": true
+            }
+          ],
+          "successfulRps": 400.1333333333333,
+          "passed": true
+        },
+        {
+          "rate": 400,
+          "repetition": 3,
+          "users": [
+            {
+              "userId": 1,
+              "startedAtUtc": "2026-12-10T05:18:18.831Z",
+              "targetRequests": 3000,
+              "scheduled": 3001,
+              "completed": 3001,
+              "successful": 3001,
+              "dropped": 0,
+              "otherUncompleted": 0,
+              "p95Ms": 5,
+              "successPercent": 100,
+              "passed": true
+            },
+            {
+              "userId": 3,
+              "startedAtUtc": "2026-12-10T05:18:18.831Z",
+              "targetRequests": 3000,
+              "scheduled": 3001,
+              "completed": 3001,
+              "successful": 3001,
+              "dropped": 0,
+              "otherUncompleted": 0,
+              "p95Ms": 5,
+              "successPercent": 100,
+              "passed": true
+            }
+          ],
+          "successfulRps": 400.1333333333333,
+          "passed": true
+        },
+        {
+          "rate": 500,
+          "repetition": 1,
+          "users": [
+            {
+              "userId": 1,
+              "startedAtUtc": "2026-12-10T05:18:40.831Z",
+              "targetRequests": 3750,
+              "scheduled": 3751,
+              "completed": 3751,
+              "successful": 3751,
+              "dropped": 0,
+              "otherUncompleted": 0,
+              "p95Ms": 6,
+              "successPercent": 100,
+              "passed": true
+            },
+            {
+              "userId": 3,
+              "startedAtUtc": "2026-12-10T05:18:40.831Z",
+              "targetRequests": 3750,
+              "scheduled": 3751,
+              "completed": 3751,
+              "successful": 3751,
+              "dropped": 0,
+              "otherUncompleted": 0,
+              "p95Ms": 6,
+              "successPercent": 100,
+              "passed": true
+            }
+          ],
+          "successfulRps": 500.1333333333333,
+          "passed": true
+        },
+        {
+          "rate": 500,
+          "repetition": 2,
+          "users": [
+            {
+              "userId": 1,
+              "startedAtUtc": "2026-12-10T05:19:02.831Z",
+              "targetRequests": 3750,
+              "scheduled": 3751,
+              "completed": 3751,
+              "successful": 3751,
+              "dropped": 0,
+              "otherUncompleted": 0,
+              "p95Ms": 7,
+              "successPercent": 100,
+              "passed": true
+            },
+            {
+              "userId": 3,
+              "startedAtUtc": "2026-12-10T05:19:02.831Z",
+              "targetRequests": 3750,
+              "scheduled": 3750,
+              "completed": 3750,
+              "successful": 3750,
+              "dropped": 0,
+              "otherUncompleted": 0,
+              "p95Ms": 7,
+              "successPercent": 100,
+              "passed": true
+            }
+          ],
+          "successfulRps": 500.06666666666666,
+          "passed": true
+        },
+        {
+          "rate": 500,
+          "repetition": 3,
+          "users": [
+            {
+              "userId": 1,
+              "startedAtUtc": "2026-12-10T05:19:24.831Z",
+              "targetRequests": 3750,
+              "scheduled": 3751,
+              "completed": 3751,
+              "successful": 3751,
+              "dropped": 0,
+              "otherUncompleted": 0,
+              "p95Ms": 6,
+              "successPercent": 100,
+              "passed": true
+            },
+            {
+              "userId": 3,
+              "startedAtUtc": "2026-12-10T05:19:24.831Z",
+              "targetRequests": 3750,
+              "scheduled": 3751,
+              "completed": 3751,
+              "successful": 3751,
+              "dropped": 0,
+              "otherUncompleted": 0,
+              "p95Ms": 6,
+              "successPercent": 100,
+              "passed": true
+            }
+          ],
+          "successfulRps": 500.1333333333333,
+          "passed": true
+        },
+        {
+          "rate": 750,
+          "repetition": 1,
+          "users": [
+            {
+              "userId": 1,
+              "startedAtUtc": "2026-12-10T05:19:46.831Z",
+              "targetRequests": 5625,
+              "scheduled": 5625,
+              "completed": 5588,
+              "successful": 5588,
+              "dropped": 37,
+              "otherUncompleted": 0,
+              "p95Ms": 21,
+              "successPercent": 99.34222222222222,
+              "passed": true
+            },
+            {
+              "userId": 3,
+              "startedAtUtc": "2026-12-10T05:19:46.831Z",
+              "targetRequests": 5625,
+              "scheduled": 5626,
+              "completed": 5594,
+              "successful": 5594,
+              "dropped": 32,
+              "otherUncompleted": 0,
+              "p95Ms": 21,
+              "successPercent": 99.43121222893708,
+              "passed": true
+            }
+          ],
+          "successfulRps": 745.4666666666667,
+          "passed": true
+        },
+        {
+          "rate": 750,
+          "repetition": 2,
+          "users": [
+            {
+              "userId": 1,
+              "startedAtUtc": "2026-12-10T05:20:08.831Z",
+              "targetRequests": 5625,
+              "scheduled": 5626,
+              "completed": 5619,
+              "successful": 5619,
+              "dropped": 7,
+              "otherUncompleted": 0,
+              "p95Ms": 30,
+              "successPercent": 99.87557767507998,
+              "passed": true
+            },
+            {
+              "userId": 3,
+              "startedAtUtc": "2026-12-10T05:20:08.831Z",
+              "targetRequests": 5625,
+              "scheduled": 5626,
+              "completed": 5624,
+              "successful": 5624,
+              "dropped": 2,
+              "otherUncompleted": 0,
+              "p95Ms": 28.849999999999454,
+              "successPercent": 99.96445076430857,
+              "passed": true
+            }
+          ],
+          "successfulRps": 749.5333333333333,
+          "passed": true
+        },
+        {
+          "rate": 750,
+          "repetition": 3,
+          "users": [
+            {
+              "userId": 1,
+              "startedAtUtc": "2026-12-10T05:20:30.831Z",
+              "targetRequests": 5625,
+              "scheduled": 5626,
+              "completed": 5622,
+              "successful": 5622,
+              "dropped": 4,
+              "otherUncompleted": 0,
+              "p95Ms": 14,
+              "successPercent": 99.92890152861713,
+              "passed": true
+            },
+            {
+              "userId": 3,
+              "startedAtUtc": "2026-12-10T05:20:30.831Z",
+              "targetRequests": 5625,
+              "scheduled": 5626,
+              "completed": 5623,
+              "successful": 5623,
+              "dropped": 3,
+              "otherUncompleted": 0,
+              "p95Ms": 14,
+              "successPercent": 99.94667614646285,
+              "passed": true
+            }
+          ],
+          "successfulRps": 749.6666666666666,
+          "passed": true
+        },
+        {
+          "rate": 1000,
+          "repetition": 1,
+          "users": [
+            {
+              "userId": 1,
+              "startedAtUtc": "2026-12-10T05:20:52.831Z",
+              "targetRequests": 7500,
+              "scheduled": 7501,
+              "completed": 7296,
+              "successful": 7296,
+              "dropped": 205,
+              "otherUncompleted": 0,
+              "p95Ms": 62.25,
+              "successPercent": 97.267031062525,
+              "passed": false
+            },
+            {
+              "userId": 3,
+              "startedAtUtc": "2026-12-10T05:20:52.831Z",
+              "targetRequests": 7500,
+              "scheduled": 7501,
+              "completed": 7302,
+              "successful": 7302,
+              "dropped": 199,
+              "otherUncompleted": 0,
+              "p95Ms": 63,
+              "successPercent": 97.34702039728036,
+              "passed": false
+            }
+          ],
+          "successfulRps": 973.2,
+          "passed": false
+        },
+        {
+          "rate": 1000,
+          "repetition": 2,
+          "users": [
+            {
+              "userId": 1,
+              "startedAtUtc": "2026-12-10T05:21:14.831Z",
+              "targetRequests": 7500,
+              "scheduled": 7501,
+              "completed": 7210,
+              "successful": 7210,
+              "dropped": 291,
+              "otherUncompleted": 0,
+              "p95Ms": 81.54999999999927,
+              "successPercent": 96.12051726436475,
+              "passed": false
+            },
+            {
+              "userId": 3,
+              "startedAtUtc": "2026-12-10T05:21:14.831Z",
+              "targetRequests": 7500,
+              "scheduled": 7501,
+              "completed": 7204,
+              "successful": 7204,
+              "dropped": 297,
+              "otherUncompleted": 0,
+              "p95Ms": 82,
+              "successPercent": 96.04052792960938,
+              "passed": false
+            }
+          ],
+          "successfulRps": 960.9333333333333,
+          "passed": false
+        },
+        {
+          "rate": 1000,
+          "repetition": 3,
+          "users": [
+            {
+              "userId": 1,
+              "startedAtUtc": "2026-12-10T05:21:36.831Z",
+              "targetRequests": 7500,
+              "scheduled": 7501,
+              "completed": 7452,
+              "successful": 7452,
+              "dropped": 49,
+              "otherUncompleted": 0,
+              "p95Ms": 20,
+              "successPercent": 99.34675376616451,
+              "passed": true
+            },
+            {
+              "userId": 3,
+              "startedAtUtc": "2026-12-10T05:21:36.831Z",
+              "targetRequests": 7500,
+              "scheduled": 7501,
+              "completed": 7452,
+              "successful": 7452,
+              "dropped": 49,
+              "otherUncompleted": 0,
+              "p95Ms": 20,
+              "successPercent": 99.34675376616451,
+              "passed": true
+            }
+          ],
+          "successfulRps": 993.6,
+          "passed": true
+        }
+      ],
+      "rates": [
+        {
+          "Phase": "after",
+          "TargetRps": 100.0,
+          "P95User1WorstMs": 6.5,
+          "P95User3WorstMs": 6.0,
+          "SuccessUser1MinPct": 100.0,
+          "SuccessUser3MinPct": 100.0,
+          "Dropped": 0.0,
+          "MedianSuccessRps": 100.13,
+          "Passed": true
+        },
+        {
+          "Phase": "after",
+          "TargetRps": 200.0,
+          "P95User1WorstMs": 5.0,
+          "P95User3WorstMs": 5.0,
+          "SuccessUser1MinPct": 100.0,
+          "SuccessUser3MinPct": 100.0,
+          "Dropped": 0.0,
+          "MedianSuccessRps": 200.07,
+          "Passed": true
+        },
+        {
+          "Phase": "after",
+          "TargetRps": 300.0,
+          "P95User1WorstMs": 6.0,
+          "P95User3WorstMs": 6.0,
+          "SuccessUser1MinPct": 100.0,
+          "SuccessUser3MinPct": 100.0,
+          "Dropped": 0.0,
+          "MedianSuccessRps": 300.07,
+          "Passed": true
+        },
+        {
+          "Phase": "after",
+          "TargetRps": 400.0,
+          "P95User1WorstMs": 7.0,
+          "P95User3WorstMs": 7.0,
+          "SuccessUser1MinPct": 100.0,
+          "SuccessUser3MinPct": 100.0,
+          "Dropped": 0.0,
+          "MedianSuccessRps": 400.13,
+          "Passed": true
+        },
+        {
+          "Phase": "after",
+          "TargetRps": 500.0,
+          "P95User1WorstMs": 7.0,
+          "P95User3WorstMs": 7.0,
+          "SuccessUser1MinPct": 100.0,
+          "SuccessUser3MinPct": 100.0,
+          "Dropped": 0.0,
+          "MedianSuccessRps": 500.13,
+          "Passed": true
+        },
+        {
+          "Phase": "after",
+          "TargetRps": 750.0,
+          "P95User1WorstMs": 30.0,
+          "P95User3WorstMs": 28.849999999999454,
+          "SuccessUser1MinPct": 99.34,
+          "SuccessUser3MinPct": 99.43,
+          "Dropped": 85.0,
+          "MedianSuccessRps": 749.53,
+          "Passed": true
+        },
+        {
+          "Phase": "after",
+          "TargetRps": 1000.0,
+          "P95User1WorstMs": 81.54999999999927,
+          "P95User3WorstMs": 82.0,
+          "SuccessUser1MinPct": 96.12,
+          "SuccessUser3MinPct": 96.04,
+          "Dropped": 1090.0,
+          "MedianSuccessRps": 973.2,
+          "Passed": false
+        }
+      ]
+    }
+  ]
+}

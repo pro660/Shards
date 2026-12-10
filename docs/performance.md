@@ -2,7 +2,7 @@
 
 앱 PC에서 주문 목록 API를 호출하고 HTTP 응답을 끝까지 읽는 데 걸린 시간을 쟀다. 응답 시간에는 Spring의 요청 처리, 메타 DB와 주문 조회가 포함된다. 원격 C를 쓸 때는 두 PC 사이의 통신 시간도 포함된다.
 
-[측정 장비](#측정-장비) · [세 구성 실측](#2026년-12월-8일-세-구성-실측) · [양쪽 PC 자원표](#연결-회복-후-재측정) · [연결 오류 회차](#원격-c-연결-오류-기록) · [실험 재현](#ab-로컬-c-원격-c-비교) · [최종 시연 순서](final-demo.md)
+[측정 장비](#측정-장비) · [로컬 k6 실측](#2026년-12월-10일-로컬-k6-실측) · [세 구성 실측](#2026년-12월-8일-세-구성-실측) · [양쪽 PC 자원표](#연결-회복-후-재측정) · [연결 오류 회차](#원격-c-연결-오류-기록) · [실험 재현](#ab-로컬-c-원격-c-비교) · [최종 시연 순서](final-demo.md)
 
 ## 측정 장비
 
@@ -15,6 +15,38 @@
 | 저장소 표시 용량 | 477 GB | 954 GB |
 
 원격 C 연결에는 Wi-Fi를 사용했다. 당시 핫스팟 사용 여부는 기록하지 않았다.
+
+## 2026년 12월 10일 로컬 k6 실측
+
+두 사용자가 3회 모두 p95 50 ms 이하, 성공률 99% 이상을 충족한 단계 중 가장 높은 실측 성공 처리량은 **A·B 400.07건/초**, **A·B + 로컬 C 749.53건/초**였다. 이번에 시험한 요청률에서 **349.46건/초, 87.35%** 증가했다.
+
+![재배치 전후 주문 조회의 초당 성공 처리량, 사용자별 p95와 최저 성공률](images/2026-12-10-k6-local.png)
+
+### 실험 조건
+
+- 같은 Windows PC(Intel Core Ultra 7 258V)에서 k6 2.4.0, Spring Boot, 메타 DB와 샤드를 실행했다. 별도 Compose 볼륨을 사용했고 메타·A·B·C의 PostgreSQL은 모두 18.7이었다. 같은 Spring 프로세스를 유지하면서 A·B를 먼저 측정하고 로컬 C를 시작했다.
+- 사용자 1의 버킷 03은 A에 유지했다. 작업 1로 사용자 3의 버킷 05를 A에서 로컬 C로 옮겼다. 측정 대상 사용자는 각 6건을 조회했다. 재배치 후 A의 05는 0건, 로컬 C의 05는 6건이었다. k6가 재배치 전후의 주문 응답이 같은지 확인했다. B의 사용자 101 주문 1건은 전후 조회 검증에 사용했다.
+- 사용자 1과 3이 요청을 50:50으로 나눴다. 예열 5초 뒤 각 요청률을 15초씩 3회 측정했다. k6 가상 사용자는 사용자별 32개로 두 배치의 설정을 맞췄다. 본측정의 목표 요청은 배치별 146,250건이다.
+
+### 요청률별 결과
+
+각 셀은 **A·B → A·B + 로컬 C** 순서다. 처리량은 세 회차의 중앙값이다. p95는 사용자별 세 회차 중 가장 높은 값이며, 성공률은 두 사용자와 세 회차를 통틀어 가장 낮은 값이다.
+
+| 목표 (건/초) | 성공 처리량 (건/초) | 사용자 1 p95 (ms) | 사용자 3 p95 (ms) | 최저 성공률 | 기준 통과 |
+| ---: | ---: | ---: | ---: | ---: | --- |
+| 100 | 100.13 → 100.13 | 14.00 → 6.50 | 14.50 → 6.00 | 100% → 100% | 통과 → 통과 |
+| 200 | 200.13 → 200.07 | 5.00 → 5.00 | 5.00 → 5.00 | 100% → 100% | 통과 → 통과 |
+| 300 | 300.07 → 300.07 | 6.00 → 6.00 | 6.00 → 6.00 | 100% → 100% | 통과 → 통과 |
+| 400 | 400.07 → 400.13 | 22.00 → 7.00 | 23.00 → 7.00 | 100% → 100% | 통과 → 통과 |
+| 500 | 500.07 → 500.13 | 35.00 → 7.00 | 34.65 → 7.00 | 98.83% → 100% | 실패 → 통과 |
+| 750 | 748.67 → 749.53 | 77.00 → 30.00 | 77.00 → 28.85 | 94.95% → 99.34% | 실패 → 통과 |
+| 1,000 | 991.60 → 973.20 | 82.00 → 81.55 | 83.40 → 82.00 | 95.89% → 96.04% | 실패 → 실패 |
+
+750건/초의 중앙 처리량은 두 구성에서 비슷했다. 같은 목표 부하에서 로컬 C를 추가했을 때는 A에 남은 사용자 1의 p95가 **77 ms에서 30 ms**로 줄고, 최저 성공률이 **94.95%에서 99.34%**로 올라 사용자별 기준을 함께 충족했다. 1,000건/초에서는 양쪽 모두 p95와 성공률 기준을 놓쳤다.
+
+수신한 본측정 응답은 모두 HTTP 200이었다. 기준에 미달한 성공률에는 k6가 가상 사용자 상한에 걸려 시작하지 못한 요청이 반영됐다. 두 구성은 부하 생성기, 애플리케이션, DB가 같은 하드웨어를 공유하는 조건에서 순차 실행됐다. A·B의 100·200건/초 구간에는 같은 PC에서 그래프 준비 작업도 진행했으므로 저부하 구간의 작은 지연 차이는 참고값으로 읽는다. **87.35%는 선정한 일곱 단계에서 기준을 충족한 처리량의 차이**다. 두 배치의 한계 사이를 더 촘촘하게 측정하거나 원격 C의 효과를 확인하는 데에는 별도 실험이 필요하다.
+
+[전체 42회 실측 기록](measurements/2026-12-10-k6-local.json) · [k6 재현 절차](#k6-단계적-부하-테스트)
 
 ## 2026년 12월 8일 세 구성 실측
 
@@ -238,6 +270,34 @@ function Measure-PerformanceCase {
 3. 두 PC의 CSV를 한 폴더에 저장한다. 각 본측정 JSON의 `measured_from`과 `measured_at` 사이에 들어오는 CSV 표본만 골라 컨테이너 CPU, PC 전체 CPU와 디스크 사용 시간 비율의 평균을 구한다. `client-saturated`가 있으면 보내지 못한 건수도 결과에 함께 적는다.
 
 친구 PC에서 파일을 찾지 못하면 탐색기에서 파일 확장명을 표시하고 `.ps1.txt`로 저장됐는지 확인한다. PowerShell 실행 정책으로 막혔다면 `Get-ExecutionPolicy -List`로 적용 범위를 확인한다. 개인 PC에서 `MachinePolicy`와 `UserPolicy`가 모두 `Undefined`인 경우, 신뢰하는 프로젝트 스크립트를 실행하는 창에서 `Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned`로 해당 세션의 정책을 설정할 수 있다. [PowerShell 실행 정책](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_execution_policies?view=powershell-5.1)
+
+## k6 단계적 부하 테스트
+
+버킷 03의 사용자 1은 A에 유지하고, 버킷 05의 사용자 3을 A에서 C로 옮긴다. 두 사용자에게 같은 비중으로 조회를 보낸다. 각 요청률에서 15초씩 3회 측정한다. 두 사용자가 매 회차 p95 50 ms 이하, 성공률 99% 이상을 충족해야 해당 단계가 통과한다. [k6 고정 도착률](https://grafana.com/docs/k6/latest/using-k6/scenarios/executors/constant-arrival-rate/)
+
+1. **배치 준비.** 로컬 비교는 메타·A·B를 실행하고 C의 JDBC 주소를 로컬로 지정한 상태에서 시작한다. 원격 비교라면 별도 PC에서 C 컨테이너를 실행하고 앱 PC에서 그 주소로 연결한다. [로컬 C와 원격 C 설정](#세-구성의-실행-순서)
+2. **앱 PC.** Spring을 실행한다. 현황판에서 03과 05가 모두 A 소유이고 진행 중인 재배치가 없는지 확인한다. 사용자 1과 3에게 실제 주문이 있어야 한다. 부하가 진행되는 동안 주문 데이터를 수정하지 않는다.
+3. **앱 PC의 측정 창.** 프로젝트 루트에서 다음 명령을 실행한다. Windows에 k6가 없으면 `winget install k6 --source winget`으로 설치한다. [k6 설치 문서](https://grafana.com/docs/k6/latest/set-up/install-k6/#windows)
+
+   ```powershell
+   $out = ".local/measurements/k6-capacity-$(Get-Date -Format 'yyyyMMdd-HHmmss')"
+   $rates = '100,200,300,400,500,750,1000'
+   New-Item -Path $out -ItemType Directory
+   k6 run --new-machine-readable-summary=false -e PHASE=before -e "RATES=$rates" -e "REPORT_PATH=$out/before.json" ./scripts/measure-orders-k6.js
+   ```
+
+4. **재배치 후.** 로컬 비교는 C 컨테이너를 시작하고 메타 DB에서 C를 활성화한다. 05만 A → C로 옮긴다. `COMPLETED`, 03 → A, 05 → C와 주문 UUID가 같은지 확인하고 같은 측정 창에서 실행한다.
+
+   ```powershell
+   k6 run --new-machine-readable-summary=false -e PHASE=after -e "RATES=$rates" -e "REPORT_PATH=$out/after.json" ./scripts/measure-orders-k6.js
+   ./scripts/Compare-OrderCapacity.ps1 -Before "$out/before.json" -After "$out/after.json" -CsvPath "$out/comparison.csv"
+   ```
+
+읽기 토큰을 `SHARDS_BENCH_READ_TOKEN` 환경 변수로 두면 k6가 본측정 전후에 버킷 소유자와 미완료 작업도 확인한다. 두 실행에서 같은 검증 방식을 사용한다. `RATES`, `STAGE_SECONDS`, `REPETITIONS`, `VUS_PER_USER`를 지정할 때도 전후의 값을 맞춘다.
+
+자원 사용량을 함께 측정할 때는 [수집 스크립트](../scripts/Measure-ShardResources.ps1)에 `-Service shard-a -DurationSeconds 1800` 또는 `-Service shard-c -DurationSeconds 1800`을 전달한다. 각 컨테이너가 실행 중인 PC에서 실행한다.
+
+`Dropped`는 예약했으나 k6에서 시작하지 못한 요청이다. 성공률의 분모에는 모든 예약 요청을 넣고, p95는 HTTP 200 응답의 소요 시간으로 계산한다. 성공 처리량은 각 회차의 HTTP 200 건수를 단계 시간으로 나눈 뒤 중앙값을 사용한다. 가장 높은 시험 요청률도 통과하면 그 요청률까지 검증된 것으로 기록한다. k6 결과 JSON에는 각 사용자 측정의 UTC 시작 시각이 있으므로 양쪽 자원 CSV와 대조할 수 있다. [k6 지표 설명](https://grafana.com/docs/k6/latest/using-k6/metrics/reference/)
 
 ## 한 PC 이동 전후 실험 재현
 
