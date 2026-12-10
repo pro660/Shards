@@ -9,7 +9,7 @@
 | 점검 | 확인할 상태 |
 | --- | --- |
 | 두 PC의 연결 | 같은 LAN 또는 핫스팟에 연결하고 `ipconfig`로 양쪽 IPv4를 확인한다. |
-| 친구 PC | Docker Desktop에서 `shard-c`가 실행 중이다. 네트워크가 바뀌었으면 `SHARD_C_BIND_IP`와 방화벽의 양쪽 허용 주소를 확인한다. |
+| 타 PC | Docker Desktop에서 `shard-c`가 실행 중이다. 네트워크가 바뀌었으면 `SHARD_C_BIND_IP`와 방화벽의 양쪽 허용 주소를 확인한다. |
 | 앱 PC | `.env`의 `SHARD_C_DB_HOST`와 pgAdmin의 C 접속 주소가 현재 C PC의 IPv4다. 메타·A·B, Spring Boot, React가 실행 중이다. |
 | C 접속 | 앱 PC에서 `Test-NetConnection`의 `TcpTestSucceeded`가 `True`이고, pgAdmin의 원격 C에서 SQL 쿼리가 실행된다. |
 | 시작 배치 | 미완료 작업이 없고 **05는 A, 10은 B**가 소유한다. 마지막 측정처럼 05가 C에 있으면 `C → A` 재배치를 완료해 시작 위치를 맞춘다. |
@@ -19,7 +19,7 @@ C PC는 기존 Compose 폴더와 볼륨에서 시작한다. 앱 PC의 프로젝�
 **앱 PC에서 접속 확인**
 
 ```powershell
-$shardCAddress = Read-Host '친구 PC의 현재 IPv4'
+$shardCAddress = Read-Host '타 PC의 현재 IPv4'
 Test-NetConnection -ComputerName $shardCAddress -Port 15435
 ```
 
@@ -30,9 +30,9 @@ SELECT current_database(), current_setting('server_version'), to_regclass('publi
 
 ## 1. 두 PC와 버킷 배치 소개
 
-브라우저에서 읽기 토큰을 입력하고 **Load topology**를 누른다. A·B·C와 버킷 16개를 보여준 뒤 친구 PC에서 C 컨테이너를 확인한다.
+브라우저에서 읽기 토큰을 입력하고 **Load topology**를 누른다. A·B·C와 버킷 16개를 보여준 뒤 타 PC에서 C 컨테이너를 확인한다.
 
-> “내 PC에서 Spring Boot와 메타 DB, A·B를 실행하고, 친구 PC에서 C만 실행합니다. 사용자 ID로 버킷이 정해지면 메타 DB에서 담당 샤드를 찾습니다.”
+> “내 PC에서 Spring Boot와 메타 DB, A·B를 실행하고, 타 PC에서 C만 실행합니다. 사용자 ID로 버킷이 정해지면 메타 DB에서 담당 샤드를 찾습니다.”
 
 ## 2. 주문이 자동으로 저장되는 위치 확인
 
@@ -81,7 +81,7 @@ WHERE bucket_id = 5;
 ## 6. 정상 백업과 장애 복구
 
 1. 모든 DB가 켜져 있을 때 메타·A·B·C의 백업 세트와 `verified-restore_*.json`을 보여준다. 외장하드 대용 폴더에 덤프를 보관하고, 새 DB에 복원해 매핑과 주문 내용을 대조한 결과다.
-2. 친구 PC에서 C만 중지한다. **C의 사용자 3 주문·전체 집계는 `503`**, **B의 사용자 101 목록은 `200`**인지 확인한다. 장애 폴더의 로그·메타 상태·접근 가능한 DB 덤프를 보여준다.
+2. 타 PC에서 C만 중지한다. **C의 사용자 3 주문·전체 집계는 `503`**, **B의 사용자 101 목록은 `200`**인지 확인한다. 장애 폴더의 로그·메타 상태·접근 가능한 DB 덤프를 보여준다.
 3. C를 다시 시작한 뒤 같은 UUID가 조회되는지 확인한다.
 
 시간이 짧으면 1~5단계는 라이브로 진행하고, 마지막 단계는 리허설에서 만든 백업·복원 파일과 장애 자료를 연다. [백업과 장애 대응 명령](demo.md#백업과-장애-대응)
