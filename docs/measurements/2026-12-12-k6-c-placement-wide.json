@@ -1,0 +1,1016 @@
+{
+  "dateKst": "2026-12-12",
+  "conditions": {
+    "metaPoolSize": 16,
+    "shardCPoolSize": 3,
+    "shardCContainerMemoryLimitMiB": 512,
+    "shardCPostgres": {
+      "version": "18.7 (Debian 18.7-1.pgdg13+5)",
+      "shared_buffers": "128MB",
+      "track_io_timing": "on",
+      "orders_bytes": 818618368,
+      "orders_rows": 5000000
+    },
+    "requestPath": "GET /orders/{orderId}",
+    "orderUsers": {
+      "a": 1,
+      "c": 3
+    },
+    "vusPerUser": 64,
+    "excludedWarmupSecondsPerRound": 20
+  },
+  "coverage": {
+    "friendCsvFile": "remote-c-resource-bench-20261212-012452.csv",
+    "friendCsvSha256": "d87b032add2da39f8fd044737ddbc4924bcfe698e22e2745e3c832121ecb2aaf",
+    "friendCsvSamples": 591,
+    "friendFirstHostSampleUtc": "2026-12-11T16:25:00.370592+00:00",
+    "friendLastHostSampleUtc": "2026-12-11T16:54:54.220667+00:00",
+    "matchedRounds": 8,
+    "maxAppHostSampleGapSeconds": 5.024995,
+    "maxFriendHostSampleGapSeconds": 5.691468
+  },
+  "incident": {
+    "rate": 100,
+    "round": "03-remote",
+    "friendSamples": [
+      {
+        "atUtc": "2026-12-11T16:35:26.860930+00:00",
+        "hostCpuPercent": 21,
+        "hostDiskBusyPercent": 2,
+        "shardBlockReadTotalBytes": 1408315392,
+        "shardDatabaseCommits": 18450
+      },
+      {
+        "atUtc": "2026-12-11T16:35:29.902608+00:00",
+        "hostCpuPercent": 21,
+        "hostDiskBusyPercent": 2,
+        "shardBlockReadTotalBytes": 1408315392,
+        "shardDatabaseCommits": 18517
+      },
+      {
+        "atUtc": "2026-12-11T16:35:33.874073+00:00",
+        "hostCpuPercent": 1,
+        "hostDiskBusyPercent": 3,
+        "shardBlockReadTotalBytes": 1408323584,
+        "shardDatabaseCommits": 18537
+      },
+      {
+        "atUtc": "2026-12-11T16:35:36.031199+00:00",
+        "hostCpuPercent": 4,
+        "hostDiskBusyPercent": 0,
+        "shardBlockReadTotalBytes": 1408339968,
+        "shardDatabaseCommits": 18687
+      },
+      {
+        "atUtc": "2026-12-11T16:35:39.026038+00:00",
+        "hostCpuPercent": 3,
+        "hostDiskBusyPercent": 1,
+        "shardBlockReadTotalBytes": 1408339968,
+        "shardDatabaseCommits": 18765
+      },
+      {
+        "atUtc": "2026-12-11T16:35:42.047806+00:00",
+        "hostCpuPercent": 12,
+        "hostDiskBusyPercent": 1,
+        "shardBlockReadTotalBytes": 1408364544,
+        "shardDatabaseCommits": 18922
+      }
+    ]
+  },
+  "comparisons": [
+    {
+      "targetRequestsPerSecond": 100,
+      "summary": {
+        "local": {
+          "rounds": 2,
+          "roundsPassed": 2,
+          "medianSuccessRps": 100.00277777777778,
+          "medianP95Ms": 8.5,
+          "dropped": 0,
+          "byShard": {
+            "a": {
+              "medianP95Ms": 8.0,
+              "medianSuccessRps": 50.00277777777778
+            },
+            "c": {
+              "medianP95Ms": 8.5,
+              "medianSuccessRps": 50.0
+            }
+          },
+          "app": {
+            "hostSamples": 54.5,
+            "cgroupSamples": 54.5,
+            "maxHostGapSeconds": 4.060579499999999,
+            "cgroupCoveredSeconds": 178.0050835,
+            "meanHostCpuPercent": 47.6537037037037,
+            "meanHostMemoryGiB": 23.214418489603887,
+            "meanHostDiskBusyPercent": 6.427946127946128,
+            "meanHostReadMiBPerSecond": 1.6606534315680817,
+            "meanHostWriteMiBPerSecond": 0.5200659562441636,
+            "meanContainerWorkingSetMiB": 338.40054319234,
+            "containerCpuSeconds": 9.404780500000001,
+            "containerReadMiB": 85.509765625,
+            "containerWriteMiB": 4.84375
+          },
+          "friend": {
+            "hostSamples": 60.0,
+            "cgroupSamples": 59.5,
+            "maxHostGapSeconds": 4.0308435,
+            "cgroupCoveredSeconds": 177.2338355,
+            "meanHostCpuPercent": 8.691666666666666,
+            "meanHostMemoryGiB": 10.054689089457195,
+            "meanHostDiskBusyPercent": 0.9749999999999999,
+            "meanHostReadMiBPerSecond": 0.07664532661437988,
+            "meanHostWriteMiBPerSecond": 0.22542602221171062,
+            "meanContainerWorkingSetMiB": 326.4087465792726,
+            "containerCpuSeconds": 9.110132,
+            "containerReadMiB": 0.0,
+            "containerWriteMiB": 9.5625
+          }
+        },
+        "remote": {
+          "rounds": 2,
+          "roundsPassed": 0,
+          "medianSuccessRps": 98.38333333333333,
+          "medianP95Ms": 57.625,
+          "dropped": 551,
+          "byShard": {
+            "a": {
+              "medianP95Ms": 12.5,
+              "medianSuccessRps": 49.25277777777778
+            },
+            "c": {
+              "medianP95Ms": 76.875,
+              "medianSuccessRps": 49.13055555555555
+            }
+          },
+          "app": {
+            "hostSamples": 54.0,
+            "cgroupSamples": 54.0,
+            "maxHostGapSeconds": 3.972212,
+            "cgroupCoveredSeconds": 175.720808,
+            "meanHostCpuPercent": 49.51851851851852,
+            "meanHostMemoryGiB": 23.2925509346856,
+            "meanHostDiskBusyPercent": 7.314814814814815,
+            "meanHostReadMiBPerSecond": 1.735737094172725,
+            "meanHostWriteMiBPerSecond": 0.4954749743143717,
+            "meanContainerWorkingSetMiB": 310.82975260416663,
+            "containerCpuSeconds": 7.0043355,
+            "containerReadMiB": 0.0,
+            "containerWriteMiB": 0.01953125
+          },
+          "friend": {
+            "hostSamples": 59.0,
+            "cgroupSamples": 59.5,
+            "maxHostGapSeconds": 4.017642,
+            "cgroupCoveredSeconds": 176.4449815,
+            "meanHostCpuPercent": 9.906779661016948,
+            "meanHostMemoryGiB": 10.00425691119695,
+            "meanHostDiskBusyPercent": 1.1101694915254239,
+            "meanHostReadMiBPerSecond": 0.3982767573857712,
+            "meanHostWriteMiBPerSecond": 0.22709115076873262,
+            "meanContainerWorkingSetMiB": 337.7222303142655,
+            "containerCpuSeconds": 11.6826835,
+            "containerReadMiB": 82.30859375,
+            "containerWriteMiB": 2.984375
+          }
+        }
+      },
+      "rounds": [
+        {
+          "totalRate": 100,
+          "seconds": 180,
+          "vus": 64,
+          "round": 0,
+          "workingSet": "wide",
+          "groups": {
+            "a": {
+              "startTime": 1797006376126,
+              "started": 9001,
+              "succeeded": 9001,
+              "dropped": 0,
+              "p95Ms": 8,
+              "successPercent": 100
+            },
+            "c": {
+              "startTime": 1797006376126,
+              "started": 9000,
+              "succeeded": 9000,
+              "dropped": 0,
+              "p95Ms": 8,
+              "successPercent": 100
+            }
+          },
+          "successRps": 100.00555555555556,
+          "p95Ms": 8,
+          "passed": true,
+          "leg": "01-local",
+          "begin": "2026-12-11T16:26:16.126000+00:00",
+          "end": "2026-12-11T16:29:16.126000+00:00",
+          "app": {
+            "hostSamples": 54,
+            "cgroupSamples": 54,
+            "maxHostGapSeconds": 4.023585,
+            "cgroupCoveredSeconds": 177.135409,
+            "meanHostCpuPercent": 46.907407407407405,
+            "meanHostMemoryGiB": 23.42583183006004,
+            "meanHostDiskBusyPercent": 10.074074074074074,
+            "meanHostReadMiBPerSecond": 2.5016752172399452,
+            "meanHostWriteMiBPerSecond": 0.6417568348072193,
+            "meanContainerWorkingSetMiB": 341.4855324074074,
+            "containerCpuSeconds": 9.17334,
+            "containerReadMiB": 57.28125,
+            "containerWriteMiB": 9.40234375
+          },
+          "friend": {
+            "hostSamples": 60,
+            "cgroupSamples": 59,
+            "maxHostGapSeconds": 4.02194,
+            "cgroupCoveredSeconds": 174.994805,
+            "meanHostCpuPercent": 7.366666666666666,
+            "meanHostMemoryGiB": 10.250049018859864,
+            "meanHostDiskBusyPercent": 1.2166666666666666,
+            "meanHostReadMiBPerSecond": 0.14142910639444986,
+            "meanHostWriteMiBPerSecond": 0.3800789515177409,
+            "meanContainerWorkingSetMiB": 326.45583951271186,
+            "containerCpuSeconds": 9.117265,
+            "containerReadMiB": 0.0,
+            "containerWriteMiB": 19.125
+          },
+          "pools": {
+            "shard-a-pool": {
+              "samples": 698,
+              "samplesWithWaiting": 0,
+              "maxWaiting": 0,
+              "maxActive": 1
+            },
+            "HikariPool-1": {
+              "samples": 698,
+              "samplesWithWaiting": 1,
+              "maxWaiting": 2,
+              "maxActive": 8
+            },
+            "shard-c-pool": {
+              "samples": 698,
+              "samplesWithWaiting": 0,
+              "maxWaiting": 0,
+              "maxActive": 1
+            }
+          },
+          "postgresWarmupAndStageDelta": {
+            "reads": 10392,
+            "hits": 75801,
+            "read_ms": 3248.898,
+            "write_ms": 0.0,
+            "transactions": 10379
+          }
+        },
+        {
+          "totalRate": 100,
+          "seconds": 180,
+          "vus": 64,
+          "round": 0,
+          "workingSet": "wide",
+          "groups": {
+            "a": {
+              "startTime": 1797006589286,
+              "started": 9001,
+              "succeeded": 9001,
+              "dropped": 0,
+              "p95Ms": 8,
+              "successPercent": 100
+            },
+            "c": {
+              "startTime": 1797006589286,
+              "started": 9001,
+              "succeeded": 9001,
+              "dropped": 0,
+              "p95Ms": 52,
+              "successPercent": 100
+            }
+          },
+          "successRps": 100.0111111111111,
+          "p95Ms": 37,
+          "passed": false,
+          "leg": "02-remote",
+          "begin": "2026-12-11T16:29:49.286000+00:00",
+          "end": "2026-12-11T16:32:49.286000+00:00",
+          "app": {
+            "hostSamples": 54,
+            "cgroupSamples": 54,
+            "maxHostGapSeconds": 3.903409,
+            "cgroupCoveredSeconds": 175.05759,
+            "meanHostCpuPercent": 48.22222222222222,
+            "meanHostMemoryGiB": 23.324089403505678,
+            "meanHostDiskBusyPercent": 9.25925925925926,
+            "meanHostReadMiBPerSecond": 2.1352064697830766,
+            "meanHostWriteMiBPerSecond": 0.256509922168873,
+            "meanContainerWorkingSetMiB": 310.89207175925924,
+            "containerCpuSeconds": 6.972181,
+            "containerReadMiB": 0.0,
+            "containerWriteMiB": 0.0390625
+          },
+          "friend": {
+            "hostSamples": 59,
+            "cgroupSamples": 60,
+            "maxHostGapSeconds": 4.032772,
+            "cgroupCoveredSeconds": 178.030649,
+            "meanHostCpuPercent": 10.864406779661017,
+            "meanHostMemoryGiB": 10.098779322737354,
+            "meanHostDiskBusyPercent": 1.1355932203389831,
+            "meanHostReadMiBPerSecond": 0.3475746057801328,
+            "meanHostWriteMiBPerSecond": 0.3308170286275573,
+            "meanContainerWorkingSetMiB": 338.6283854166667,
+            "containerCpuSeconds": 11.818035,
+            "containerReadMiB": 58.71875,
+            "containerWriteMiB": 5.76171875
+          },
+          "pools": {
+            "shard-a-pool": {
+              "samples": 691,
+              "samplesWithWaiting": 0,
+              "maxWaiting": 0,
+              "maxActive": 1
+            },
+            "HikariPool-1": {
+              "samples": 691,
+              "samplesWithWaiting": 0,
+              "maxWaiting": 0,
+              "maxActive": 12
+            },
+            "shard-c-pool": {
+              "samples": 691,
+              "samplesWithWaiting": 17,
+              "maxWaiting": 9,
+              "maxActive": 3
+            }
+          },
+          "postgresWarmupAndStageDelta": {
+            "reads": 10380,
+            "hits": 78413,
+            "read_ms": 2996.768,
+            "write_ms": 0.0,
+            "transactions": 10376
+          }
+        },
+        {
+          "totalRate": 100,
+          "seconds": 180,
+          "vus": 64,
+          "round": 1,
+          "workingSet": "wide",
+          "groups": {
+            "a": {
+              "startTime": 1797006801299,
+              "started": 8733,
+              "succeeded": 8730,
+              "dropped": 268,
+              "p95Ms": 17,
+              "successPercent": 96.98922341962005
+            },
+            "c": {
+              "startTime": 1797006801299,
+              "started": 8718,
+              "succeeded": 8686,
+              "dropped": 283,
+              "p95Ms": 101.75,
+              "successPercent": 96.50038884568382
+            }
+          },
+          "successRps": 96.75555555555556,
+          "p95Ms": 78.25,
+          "passed": false,
+          "leg": "03-remote",
+          "begin": "2026-12-11T16:33:21.299000+00:00",
+          "end": "2026-12-11T16:36:21.299000+00:00",
+          "app": {
+            "hostSamples": 54,
+            "cgroupSamples": 54,
+            "maxHostGapSeconds": 4.041015,
+            "cgroupCoveredSeconds": 176.384026,
+            "meanHostCpuPercent": 50.81481481481482,
+            "meanHostMemoryGiB": 23.261012465865523,
+            "meanHostDiskBusyPercent": 5.37037037037037,
+            "meanHostReadMiBPerSecond": 1.3362677185623735,
+            "meanHostWriteMiBPerSecond": 0.7344400264598705,
+            "meanContainerWorkingSetMiB": 310.7674334490741,
+            "containerCpuSeconds": 7.03649,
+            "containerReadMiB": 0.0,
+            "containerWriteMiB": 0.0
+          },
+          "friend": {
+            "hostSamples": 59,
+            "cgroupSamples": 59,
+            "maxHostGapSeconds": 4.002512,
+            "cgroupCoveredSeconds": 174.859314,
+            "meanHostCpuPercent": 8.94915254237288,
+            "meanHostMemoryGiB": 9.909734499656548,
+            "meanHostDiskBusyPercent": 1.0847457627118644,
+            "meanHostReadMiBPerSecond": 0.4489789089914096,
+            "meanHostWriteMiBPerSecond": 0.12336527290990797,
+            "meanContainerWorkingSetMiB": 336.8160752118644,
+            "containerCpuSeconds": 11.547332,
+            "containerReadMiB": 105.8984375,
+            "containerWriteMiB": 0.20703125
+          },
+          "pools": {
+            "shard-a-pool": {
+              "samples": 691,
+              "samplesWithWaiting": 0,
+              "maxWaiting": 0,
+              "maxActive": 1
+            },
+            "HikariPool-1": {
+              "samples": 691,
+              "samplesWithWaiting": 49,
+              "maxWaiting": 125,
+              "maxActive": 16
+            },
+            "shard-c-pool": {
+              "samples": 691,
+              "samplesWithWaiting": 66,
+              "maxWaiting": 13,
+              "maxActive": 3
+            }
+          },
+          "postgresWarmupAndStageDelta": {
+            "reads": 11059,
+            "hits": 76235,
+            "read_ms": 3016.286,
+            "write_ms": 0.0,
+            "transactions": 10079
+          }
+        },
+        {
+          "totalRate": 100,
+          "seconds": 180,
+          "vus": 64,
+          "round": 1,
+          "workingSet": "wide",
+          "groups": {
+            "a": {
+              "startTime": 1797007014055,
+              "started": 9000,
+              "succeeded": 9000,
+              "dropped": 0,
+              "p95Ms": 8,
+              "successPercent": 100
+            },
+            "c": {
+              "startTime": 1797007014055,
+              "started": 9000,
+              "succeeded": 9000,
+              "dropped": 0,
+              "p95Ms": 9,
+              "successPercent": 100
+            }
+          },
+          "successRps": 100,
+          "p95Ms": 9,
+          "passed": true,
+          "leg": "04-local",
+          "begin": "2026-12-11T16:36:54.055000+00:00",
+          "end": "2026-12-11T16:39:54.055000+00:00",
+          "app": {
+            "hostSamples": 55,
+            "cgroupSamples": 55,
+            "maxHostGapSeconds": 4.097574,
+            "cgroupCoveredSeconds": 178.874758,
+            "meanHostCpuPercent": 48.4,
+            "meanHostMemoryGiB": 23.00300514914773,
+            "meanHostDiskBusyPercent": 2.7818181818181817,
+            "meanHostReadMiBPerSecond": 0.8196316458962181,
+            "meanHostWriteMiBPerSecond": 0.39837507768110797,
+            "meanContainerWorkingSetMiB": 335.3155539772727,
+            "containerCpuSeconds": 9.636221,
+            "containerReadMiB": 113.73828125,
+            "containerWriteMiB": 0.28515625
+          },
+          "friend": {
+            "hostSamples": 60,
+            "cgroupSamples": 60,
+            "maxHostGapSeconds": 4.039747,
+            "cgroupCoveredSeconds": 179.472866,
+            "meanHostCpuPercent": 10.016666666666667,
+            "meanHostMemoryGiB": 9.859329160054525,
+            "meanHostDiskBusyPercent": 0.7333333333333333,
+            "meanHostReadMiBPerSecond": 0.011861546834309896,
+            "meanHostWriteMiBPerSecond": 0.07077309290568033,
+            "meanContainerWorkingSetMiB": 326.3616536458333,
+            "containerCpuSeconds": 9.102999,
+            "containerReadMiB": 0.0,
+            "containerWriteMiB": 0.0
+          },
+          "pools": {
+            "shard-a-pool": {
+              "samples": 690,
+              "samplesWithWaiting": 0,
+              "maxWaiting": 0,
+              "maxActive": 1
+            },
+            "HikariPool-1": {
+              "samples": 690,
+              "samplesWithWaiting": 0,
+              "maxWaiting": 0,
+              "maxActive": 5
+            },
+            "shard-c-pool": {
+              "samples": 690,
+              "samplesWithWaiting": 0,
+              "maxWaiting": 0,
+              "maxActive": 2
+            }
+          },
+          "postgresWarmupAndStageDelta": {
+            "reads": 11087,
+            "hits": 75354,
+            "read_ms": 3450.375,
+            "write_ms": 0.0,
+            "transactions": 10359
+          }
+        }
+      ]
+    },
+    {
+      "targetRequestsPerSecond": 60,
+      "summary": {
+        "local": {
+          "rounds": 2,
+          "roundsPassed": 2,
+          "medianSuccessRps": 60.0125,
+          "medianP95Ms": 8.0,
+          "dropped": 0,
+          "byShard": {
+            "a": {
+              "medianP95Ms": 7.5,
+              "medianSuccessRps": 30.004166666666666
+            },
+            "c": {
+              "medianP95Ms": 9.5,
+              "medianSuccessRps": 30.008333333333333
+            }
+          },
+          "app": {
+            "hostSamples": 36.0,
+            "cgroupSamples": 35.5,
+            "maxHostGapSeconds": 4.371968,
+            "cgroupCoveredSeconds": 115.7072855,
+            "meanHostCpuPercent": 41.0,
+            "meanHostMemoryGiB": 22.858264711168076,
+            "meanHostDiskBusyPercent": 6.111111111111111,
+            "meanHostReadMiBPerSecond": 1.3943311903211806,
+            "meanHostWriteMiBPerSecond": 1.4344789187113445,
+            "meanContainerWorkingSetMiB": 129.13483382936508,
+            "containerCpuSeconds": 5.1724985,
+            "containerReadMiB": 28.0234375,
+            "containerWriteMiB": 0.248046875
+          },
+          "friend": {
+            "hostSamples": 39.0,
+            "cgroupSamples": 39.0,
+            "maxHostGapSeconds": 4.872224,
+            "cgroupCoveredSeconds": 117.300808,
+            "meanHostCpuPercent": 14.153846153846153,
+            "meanHostMemoryGiB": 9.856769415048452,
+            "meanHostDiskBusyPercent": 1.0769230769230769,
+            "meanHostReadMiBPerSecond": 0.006297649481357672,
+            "meanHostWriteMiBPerSecond": 0.1365371239490998,
+            "meanContainerWorkingSetMiB": 338.648687900641,
+            "containerCpuSeconds": 7.4828195,
+            "containerReadMiB": 0.0,
+            "containerWriteMiB": 0.017578125
+          }
+        },
+        "remote": {
+          "rounds": 2,
+          "roundsPassed": 1,
+          "medianSuccessRps": 60.0125,
+          "medianP95Ms": 23.5,
+          "dropped": 0,
+          "byShard": {
+            "a": {
+              "medianP95Ms": 6.5,
+              "medianSuccessRps": 30.008333333333333
+            },
+            "c": {
+              "medianP95Ms": 46.0,
+              "medianSuccessRps": 30.004166666666666
+            }
+          },
+          "app": {
+            "hostSamples": 36.0,
+            "cgroupSamples": 36.0,
+            "maxHostGapSeconds": 3.7648545,
+            "cgroupCoveredSeconds": 116.284213,
+            "meanHostCpuPercent": 35.33333333333333,
+            "meanHostMemoryGiB": 23.12497986687554,
+            "meanHostDiskBusyPercent": 3.25,
+            "meanHostReadMiBPerSecond": 0.9519549210866293,
+            "meanHostWriteMiBPerSecond": 1.5108638339572484,
+            "meanContainerWorkingSetMiB": 120.46207682291667,
+            "containerCpuSeconds": 4.1747885,
+            "containerReadMiB": 0.0,
+            "containerWriteMiB": 0.001953125
+          },
+          "friend": {
+            "hostSamples": 39.0,
+            "cgroupSamples": 39.0,
+            "maxHostGapSeconds": 4.0137425,
+            "cgroupCoveredSeconds": 116.9576415,
+            "meanHostCpuPercent": 21.243589743589745,
+            "meanHostMemoryGiB": 9.891511330237755,
+            "meanHostDiskBusyPercent": 1.1666666666666665,
+            "meanHostReadMiBPerSecond": 0.2826221783955892,
+            "meanHostWriteMiBPerSecond": 0.1258069429642115,
+            "meanContainerWorkingSetMiB": 351.6888020833333,
+            "containerCpuSeconds": 10.694652999999999,
+            "containerReadMiB": 33.408203125,
+            "containerWriteMiB": 0.017578125
+          }
+        }
+      },
+      "rounds": [
+        {
+          "totalRate": 60,
+          "seconds": 120,
+          "vus": 64,
+          "round": 2,
+          "workingSet": "wide",
+          "groups": {
+            "a": {
+              "startTime": 1797007244893,
+              "started": 3601,
+              "succeeded": 3601,
+              "dropped": 0,
+              "p95Ms": 9,
+              "successPercent": 100
+            },
+            "c": {
+              "startTime": 1797007244893,
+              "started": 3601,
+              "succeeded": 3601,
+              "dropped": 0,
+              "p95Ms": 12,
+              "successPercent": 100
+            }
+          },
+          "successRps": 60.016666666666666,
+          "p95Ms": 10,
+          "passed": true,
+          "leg": "01-local",
+          "begin": "2026-12-11T16:40:44.893000+00:00",
+          "end": "2026-12-11T16:42:44.893000+00:00",
+          "app": {
+            "hostSamples": 36,
+            "cgroupSamples": 35,
+            "maxHostGapSeconds": 5.024995,
+            "cgroupCoveredSeconds": 114.988895,
+            "meanHostCpuPercent": 45.861111111111114,
+            "meanHostMemoryGiB": 23.18883408440484,
+            "meanHostDiskBusyPercent": 10.0,
+            "meanHostReadMiBPerSecond": 2.649605777528551,
+            "meanHostWriteMiBPerSecond": 2.4238486289978027,
+            "meanContainerWorkingSetMiB": 87.59475446428571,
+            "containerCpuSeconds": 5.514206,
+            "containerReadMiB": 31.95703125,
+            "containerWriteMiB": 0.49609375
+          },
+          "friend": {
+            "hostSamples": 39,
+            "cgroupSamples": 39,
+            "maxHostGapSeconds": 5.691468,
+            "cgroupCoveredSeconds": 117.205278,
+            "meanHostCpuPercent": 10.717948717948717,
+            "meanHostMemoryGiB": 9.863524412497496,
+            "meanHostDiskBusyPercent": 1.0,
+            "meanHostReadMiBPerSecond": 0.0015097887088090945,
+            "meanHostWriteMiBPerSecond": 0.13189381819504958,
+            "meanContainerWorkingSetMiB": 342.1380208333333,
+            "containerCpuSeconds": 6.222786,
+            "containerReadMiB": 0.0,
+            "containerWriteMiB": 0.03515625
+          },
+          "pools": {
+            "shard-a-pool": {
+              "samples": 468,
+              "samplesWithWaiting": 0,
+              "maxWaiting": 0,
+              "maxActive": 1
+            },
+            "HikariPool-1": {
+              "samples": 468,
+              "samplesWithWaiting": 0,
+              "maxWaiting": 0,
+              "maxActive": 2
+            },
+            "shard-c-pool": {
+              "samples": 468,
+              "samplesWithWaiting": 0,
+              "maxWaiting": 0,
+              "maxActive": 1
+            }
+          },
+          "remoteSelect1": {
+            "samples": 59,
+            "errors": 0,
+            "medianMs": 29.0,
+            "p95Ms": 61.0,
+            "maxMs": 351.0
+          },
+          "postgresWarmupAndStageDelta": {
+            "reads": 8546,
+            "hits": 40795,
+            "read_ms": 2271.3019999999988,
+            "write_ms": 0.0,
+            "transactions": 4463
+          }
+        },
+        {
+          "totalRate": 60,
+          "seconds": 120,
+          "vus": 64,
+          "round": 2,
+          "workingSet": "wide",
+          "groups": {
+            "a": {
+              "startTime": 1797007397192,
+              "started": 3601,
+              "succeeded": 3601,
+              "dropped": 0,
+              "p95Ms": 7,
+              "successPercent": 100
+            },
+            "c": {
+              "startTime": 1797007397192,
+              "started": 3600,
+              "succeeded": 3600,
+              "dropped": 0,
+              "p95Ms": 36,
+              "successPercent": 100
+            }
+          },
+          "successRps": 60.00833333333333,
+          "p95Ms": 23,
+          "passed": true,
+          "leg": "02-remote",
+          "begin": "2026-12-11T16:43:17.192000+00:00",
+          "end": "2026-12-11T16:45:17.192000+00:00",
+          "app": {
+            "hostSamples": 36,
+            "cgroupSamples": 36,
+            "maxHostGapSeconds": 3.777722,
+            "cgroupCoveredSeconds": 116.21493,
+            "meanHostCpuPercent": 37.138888888888886,
+            "meanHostMemoryGiB": 23.33381610446506,
+            "meanHostDiskBusyPercent": 5.027777777777778,
+            "meanHostReadMiBPerSecond": 1.768156925837199,
+            "meanHostWriteMiBPerSecond": 2.969711330201891,
+            "meanContainerWorkingSetMiB": 120.71451822916667,
+            "containerCpuSeconds": 4.300828,
+            "containerReadMiB": 0.0,
+            "containerWriteMiB": 0.00390625
+          },
+          "friend": {
+            "hostSamples": 39,
+            "cgroupSamples": 39,
+            "maxHostGapSeconds": 4.02101,
+            "cgroupCoveredSeconds": 117.027663,
+            "meanHostCpuPercent": 21.46153846153846,
+            "meanHostMemoryGiB": 9.9296385936248,
+            "meanHostDiskBusyPercent": 1.1538461538461537,
+            "meanHostReadMiBPerSecond": 0.2890183864495693,
+            "meanHostWriteMiBPerSecond": 0.0941910865979317,
+            "meanContainerWorkingSetMiB": 363.29377003205127,
+            "containerCpuSeconds": 10.745,
+            "containerReadMiB": 36.52734375,
+            "containerWriteMiB": 0.03515625
+          },
+          "pools": {
+            "shard-a-pool": {
+              "samples": 474,
+              "samplesWithWaiting": 0,
+              "maxWaiting": 0,
+              "maxActive": 1
+            },
+            "HikariPool-1": {
+              "samples": 474,
+              "samplesWithWaiting": 2,
+              "maxWaiting": 3,
+              "maxActive": 13
+            },
+            "shard-c-pool": {
+              "samples": 474,
+              "samplesWithWaiting": 13,
+              "maxWaiting": 10,
+              "maxActive": 3
+            }
+          },
+          "remoteSelect1": {
+            "samples": 59,
+            "errors": 0,
+            "medianMs": 8.0,
+            "p95Ms": 17.5,
+            "maxMs": 128.0
+          },
+          "postgresWarmupAndStageDelta": {
+            "reads": 8092,
+            "hits": 43617,
+            "read_ms": 3429.179,
+            "write_ms": 0.0,
+            "transactions": 4542
+          }
+        },
+        {
+          "totalRate": 60,
+          "seconds": 120,
+          "vus": 64,
+          "round": 3,
+          "workingSet": "wide",
+          "groups": {
+            "a": {
+              "startTime": 1797007549935,
+              "started": 3601,
+              "succeeded": 3601,
+              "dropped": 0,
+              "p95Ms": 6,
+              "successPercent": 100
+            },
+            "c": {
+              "startTime": 1797007549935,
+              "started": 3601,
+              "succeeded": 3601,
+              "dropped": 0,
+              "p95Ms": 56,
+              "successPercent": 100
+            }
+          },
+          "successRps": 60.016666666666666,
+          "p95Ms": 24,
+          "passed": false,
+          "leg": "03-remote",
+          "begin": "2026-12-11T16:45:49.935000+00:00",
+          "end": "2026-12-11T16:47:49.935000+00:00",
+          "app": {
+            "hostSamples": 36,
+            "cgroupSamples": 36,
+            "maxHostGapSeconds": 3.751987,
+            "cgroupCoveredSeconds": 116.353496,
+            "meanHostCpuPercent": 33.52777777777778,
+            "meanHostMemoryGiB": 22.916143629286026,
+            "meanHostDiskBusyPercent": 1.4722222222222223,
+            "meanHostReadMiBPerSecond": 0.13575291633605957,
+            "meanHostWriteMiBPerSecond": 0.0520163377126058,
+            "meanContainerWorkingSetMiB": 120.20963541666667,
+            "containerCpuSeconds": 4.048749,
+            "containerReadMiB": 0.0,
+            "containerWriteMiB": 0.0
+          },
+          "friend": {
+            "hostSamples": 39,
+            "cgroupSamples": 39,
+            "maxHostGapSeconds": 4.006475,
+            "cgroupCoveredSeconds": 116.88762,
+            "meanHostCpuPercent": 21.025641025641026,
+            "meanHostMemoryGiB": 9.853384066850712,
+            "meanHostDiskBusyPercent": 1.1794871794871795,
+            "meanHostReadMiBPerSecond": 0.27622597034160906,
+            "meanHostWriteMiBPerSecond": 0.15742279933049128,
+            "meanContainerWorkingSetMiB": 340.08383413461536,
+            "containerCpuSeconds": 10.644306,
+            "containerReadMiB": 30.2890625,
+            "containerWriteMiB": 0.0
+          },
+          "pools": {
+            "shard-a-pool": {
+              "samples": 474,
+              "samplesWithWaiting": 0,
+              "maxWaiting": 0,
+              "maxActive": 1
+            },
+            "HikariPool-1": {
+              "samples": 474,
+              "samplesWithWaiting": 0,
+              "maxWaiting": 0,
+              "maxActive": 9
+            },
+            "shard-c-pool": {
+              "samples": 474,
+              "samplesWithWaiting": 14,
+              "maxWaiting": 5,
+              "maxActive": 3
+            }
+          },
+          "remoteSelect1": {
+            "samples": 59,
+            "errors": 0,
+            "medianMs": 8.0,
+            "p95Ms": 39.8,
+            "maxMs": 207.0
+          },
+          "postgresWarmupAndStageDelta": {
+            "reads": 7535,
+            "hits": 43493,
+            "read_ms": 3704.9339999999993,
+            "write_ms": 0.0,
+            "transactions": 4472
+          }
+        },
+        {
+          "totalRate": 60,
+          "seconds": 120,
+          "vus": 64,
+          "round": 3,
+          "workingSet": "wide",
+          "groups": {
+            "a": {
+              "startTime": 1797007701490,
+              "started": 3600,
+              "succeeded": 3600,
+              "dropped": 0,
+              "p95Ms": 6,
+              "successPercent": 100
+            },
+            "c": {
+              "startTime": 1797007701490,
+              "started": 3601,
+              "succeeded": 3601,
+              "dropped": 0,
+              "p95Ms": 7,
+              "successPercent": 100
+            }
+          },
+          "successRps": 60.00833333333333,
+          "p95Ms": 6,
+          "passed": true,
+          "leg": "04-local",
+          "begin": "2026-12-11T16:48:21.490000+00:00",
+          "end": "2026-12-11T16:50:21.490000+00:00",
+          "app": {
+            "hostSamples": 36,
+            "cgroupSamples": 36,
+            "maxHostGapSeconds": 3.718941,
+            "cgroupCoveredSeconds": 116.425676,
+            "meanHostCpuPercent": 36.138888888888886,
+            "meanHostMemoryGiB": 22.527695337931316,
+            "meanHostDiskBusyPercent": 2.2222222222222223,
+            "meanHostReadMiBPerSecond": 0.1390566031138102,
+            "meanHostWriteMiBPerSecond": 0.44510920842488605,
+            "meanContainerWorkingSetMiB": 170.67491319444446,
+            "containerCpuSeconds": 4.830791,
+            "containerReadMiB": 24.08984375,
+            "containerWriteMiB": 0.0
+          },
+          "friend": {
+            "hostSamples": 39,
+            "cgroupSamples": 39,
+            "maxHostGapSeconds": 4.05298,
+            "cgroupCoveredSeconds": 117.396338,
+            "meanHostCpuPercent": 17.58974358974359,
+            "meanHostMemoryGiB": 9.850014417599409,
+            "meanHostDiskBusyPercent": 1.1538461538461537,
+            "meanHostReadMiBPerSecond": 0.01108551025390625,
+            "meanHostWriteMiBPerSecond": 0.14118042970315003,
+            "meanContainerWorkingSetMiB": 335.15935496794873,
+            "containerCpuSeconds": 8.742853,
+            "containerReadMiB": 0.0,
+            "containerWriteMiB": 0.0
+          },
+          "pools": {
+            "shard-a-pool": {
+              "samples": 475,
+              "samplesWithWaiting": 0,
+              "maxWaiting": 0,
+              "maxActive": 1
+            },
+            "HikariPool-1": {
+              "samples": 475,
+              "samplesWithWaiting": 0,
+              "maxWaiting": 0,
+              "maxActive": 2
+            },
+            "shard-c-pool": {
+              "samples": 475,
+              "samplesWithWaiting": 0,
+              "maxWaiting": 0,
+              "maxActive": 1
+            }
+          },
+          "remoteSelect1": {
+            "samples": 59,
+            "errors": 0,
+            "medianMs": 38.0,
+            "p95Ms": 65.4,
+            "maxMs": 84.0
+          },
+          "postgresWarmupAndStageDelta": {
+            "reads": 8381,
+            "hits": 41505,
+            "read_ms": 1178.8590000000004,
+            "write_ms": 0.0,
+            "transactions": 4449
+          }
+        }
+      ]
+    }
+  ]
+}

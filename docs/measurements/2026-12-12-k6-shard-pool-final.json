@@ -1,0 +1,2869 @@
+{
+  "environment": {
+    "poolLimits": {
+      "meta-pool": 16,
+      "shard-a-pool": 4,
+      "shard-b-pool": 4,
+      "shard-c-pool": 8
+    },
+    "localC": {
+      "serverVersion": "18.7 (Debian 18.7-1.pgdg13+5)",
+      "sharedBuffers": "128MB",
+      "trackIoTiming": "on",
+      "orders": 5000000,
+      "ordersBytes": 818618368
+    },
+    "remoteC": {
+      "serverVersion": "18.7 (Debian 18.7-1.pgdg13+5)",
+      "sharedBuffers": "128MB",
+      "trackIoTiming": "on",
+      "orders": 5000000,
+      "ordersBytes": 818618368
+    },
+    "bucketMapping": "3:1,5:3,13:2",
+    "stageSeconds": 30,
+    "rates": [
+      100,
+      200,
+      300,
+      400,
+      500
+    ],
+    "k6Version": "k6.exe v2.4.0 (commit/dd9395906d, go1.26.11, windows/amd64)",
+    "jarSha256": "a287c8c0e1a50924c4eebfb75a986e56c820f0e841cafe68eaf6c167d5b2c5b5"
+  },
+  "coverage": {
+    "rounds": 4,
+    "rateWindows": 20,
+    "maxPoolSampleGapSeconds": 0.269718
+  },
+  "summary": [
+    {
+      "targetRps": 100,
+      "local": {
+        "runs": 2,
+        "passed": 2,
+        "counts": {
+          "started": 6006,
+          "succeeded": 6006,
+          "dropped": 0,
+          "transportErrors": 0,
+          "status503": 0,
+          "otherStatus": 0,
+          "uncompleted": 0
+        },
+        "medianSuccessRps": 100.1,
+        "medianP95Ms": 6.0,
+        "successPercent": 100.0,
+        "byShard": {
+          "a": {
+            "medianP95Ms": 6.0,
+            "maxP95Ms": 6,
+            "minSuccessPercent": 100
+          },
+          "b": {
+            "medianP95Ms": 6.0,
+            "maxP95Ms": 6,
+            "minSuccessPercent": 100
+          },
+          "c": {
+            "medianP95Ms": 6.0,
+            "maxP95Ms": 6,
+            "minSuccessPercent": 100
+          }
+        },
+        "pools": {
+          "meta-pool": {
+            "maximum": 16,
+            "maxActive": 3,
+            "peakWaiting": 0,
+            "waitingSamplesPercent": 0.0,
+            "atCapacitySamplesPercent": 0.0
+          },
+          "shard-a-pool": {
+            "maximum": 4,
+            "maxActive": 1,
+            "peakWaiting": 0,
+            "waitingSamplesPercent": 0.0,
+            "atCapacitySamplesPercent": 0.0
+          },
+          "shard-b-pool": {
+            "maximum": 4,
+            "maxActive": 1,
+            "peakWaiting": 0,
+            "waitingSamplesPercent": 0.0,
+            "atCapacitySamplesPercent": 0.0
+          },
+          "shard-c-pool": {
+            "maximum": 8,
+            "maxActive": 1,
+            "peakWaiting": 0,
+            "waitingSamplesPercent": 0.0,
+            "atCapacitySamplesPercent": 0.0
+          }
+        }
+      },
+      "remote": {
+        "runs": 2,
+        "passed": 2,
+        "counts": {
+          "started": 6005,
+          "succeeded": 6005,
+          "dropped": 0,
+          "transportErrors": 0,
+          "status503": 0,
+          "otherStatus": 0,
+          "uncompleted": 0
+        },
+        "medianSuccessRps": 100.08333333333333,
+        "medianP95Ms": 16.5,
+        "successPercent": 100.0,
+        "byShard": {
+          "a": {
+            "medianP95Ms": 5.5,
+            "maxP95Ms": 6,
+            "minSuccessPercent": 100
+          },
+          "b": {
+            "medianP95Ms": 5.5,
+            "maxP95Ms": 6,
+            "minSuccessPercent": 100
+          },
+          "c": {
+            "medianP95Ms": 18.0,
+            "maxP95Ms": 18,
+            "minSuccessPercent": 100
+          }
+        },
+        "pools": {
+          "meta-pool": {
+            "maximum": 16,
+            "maxActive": 4,
+            "peakWaiting": 0,
+            "waitingSamplesPercent": 0.0,
+            "atCapacitySamplesPercent": 0.0
+          },
+          "shard-a-pool": {
+            "maximum": 4,
+            "maxActive": 1,
+            "peakWaiting": 0,
+            "waitingSamplesPercent": 0.0,
+            "atCapacitySamplesPercent": 0.0
+          },
+          "shard-b-pool": {
+            "maximum": 4,
+            "maxActive": 1,
+            "peakWaiting": 0,
+            "waitingSamplesPercent": 0.0,
+            "atCapacitySamplesPercent": 0.0
+          },
+          "shard-c-pool": {
+            "maximum": 8,
+            "maxActive": 4,
+            "peakWaiting": 0,
+            "waitingSamplesPercent": 0.0,
+            "atCapacitySamplesPercent": 0.0
+          }
+        }
+      }
+    },
+    {
+      "targetRps": 200,
+      "local": {
+        "runs": 2,
+        "passed": 2,
+        "counts": {
+          "started": 12003,
+          "succeeded": 12003,
+          "dropped": 0,
+          "transportErrors": 0,
+          "status503": 0,
+          "otherStatus": 0,
+          "uncompleted": 0
+        },
+        "medianSuccessRps": 200.05,
+        "medianP95Ms": 5.5,
+        "successPercent": 100.0,
+        "byShard": {
+          "a": {
+            "medianP95Ms": 5.5,
+            "maxP95Ms": 6,
+            "minSuccessPercent": 100
+          },
+          "b": {
+            "medianP95Ms": 5.5,
+            "maxP95Ms": 6,
+            "minSuccessPercent": 100
+          },
+          "c": {
+            "medianP95Ms": 5.0,
+            "maxP95Ms": 5,
+            "minSuccessPercent": 100
+          }
+        },
+        "pools": {
+          "meta-pool": {
+            "maximum": 16,
+            "maxActive": 3,
+            "peakWaiting": 0,
+            "waitingSamplesPercent": 0.0,
+            "atCapacitySamplesPercent": 0.0
+          },
+          "shard-a-pool": {
+            "maximum": 4,
+            "maxActive": 1,
+            "peakWaiting": 0,
+            "waitingSamplesPercent": 0.0,
+            "atCapacitySamplesPercent": 0.0
+          },
+          "shard-b-pool": {
+            "maximum": 4,
+            "maxActive": 1,
+            "peakWaiting": 0,
+            "waitingSamplesPercent": 0.0,
+            "atCapacitySamplesPercent": 0.0
+          },
+          "shard-c-pool": {
+            "maximum": 8,
+            "maxActive": 1,
+            "peakWaiting": 0,
+            "waitingSamplesPercent": 0.0,
+            "atCapacitySamplesPercent": 0.0
+          }
+        }
+      },
+      "remote": {
+        "runs": 2,
+        "passed": 2,
+        "counts": {
+          "started": 12005,
+          "succeeded": 12005,
+          "dropped": 0,
+          "transportErrors": 0,
+          "status503": 0,
+          "otherStatus": 0,
+          "uncompleted": 0
+        },
+        "medianSuccessRps": 200.08333333333331,
+        "medianP95Ms": 20.5,
+        "successPercent": 100.0,
+        "byShard": {
+          "a": {
+            "medianP95Ms": 5.5,
+            "maxP95Ms": 6,
+            "minSuccessPercent": 100
+          },
+          "b": {
+            "medianP95Ms": 5.5,
+            "maxP95Ms": 6,
+            "minSuccessPercent": 100
+          },
+          "c": {
+            "medianP95Ms": 31.0,
+            "maxP95Ms": 31,
+            "minSuccessPercent": 100
+          }
+        },
+        "pools": {
+          "meta-pool": {
+            "maximum": 16,
+            "maxActive": 12,
+            "peakWaiting": 12,
+            "waitingSamplesPercent": 0.4366812227074236,
+            "atCapacitySamplesPercent": 0.0
+          },
+          "shard-a-pool": {
+            "maximum": 4,
+            "maxActive": 1,
+            "peakWaiting": 0,
+            "waitingSamplesPercent": 0.0,
+            "atCapacitySamplesPercent": 0.0
+          },
+          "shard-b-pool": {
+            "maximum": 4,
+            "maxActive": 1,
+            "peakWaiting": 0,
+            "waitingSamplesPercent": 0.0,
+            "atCapacitySamplesPercent": 0.0
+          },
+          "shard-c-pool": {
+            "maximum": 8,
+            "maxActive": 8,
+            "peakWaiting": 5,
+            "waitingSamplesPercent": 0.8733624454148472,
+            "atCapacitySamplesPercent": 0.4366812227074236
+          }
+        }
+      }
+    },
+    {
+      "targetRps": 300,
+      "local": {
+        "runs": 2,
+        "passed": 2,
+        "counts": {
+          "started": 18005,
+          "succeeded": 18005,
+          "dropped": 0,
+          "transportErrors": 0,
+          "status503": 0,
+          "otherStatus": 0,
+          "uncompleted": 0
+        },
+        "medianSuccessRps": 300.08333333333337,
+        "medianP95Ms": 4.5,
+        "successPercent": 100.0,
+        "byShard": {
+          "a": {
+            "medianP95Ms": 5.0,
+            "maxP95Ms": 5,
+            "minSuccessPercent": 100
+          },
+          "b": {
+            "medianP95Ms": 5.0,
+            "maxP95Ms": 5,
+            "minSuccessPercent": 100
+          },
+          "c": {
+            "medianP95Ms": 4.5,
+            "maxP95Ms": 5,
+            "minSuccessPercent": 100
+          }
+        },
+        "pools": {
+          "meta-pool": {
+            "maximum": 16,
+            "maxActive": 6,
+            "peakWaiting": 3,
+            "waitingSamplesPercent": 0.8403361344537815,
+            "atCapacitySamplesPercent": 0.0
+          },
+          "shard-a-pool": {
+            "maximum": 4,
+            "maxActive": 1,
+            "peakWaiting": 0,
+            "waitingSamplesPercent": 0.0,
+            "atCapacitySamplesPercent": 0.0
+          },
+          "shard-b-pool": {
+            "maximum": 4,
+            "maxActive": 1,
+            "peakWaiting": 0,
+            "waitingSamplesPercent": 0.0,
+            "atCapacitySamplesPercent": 0.0
+          },
+          "shard-c-pool": {
+            "maximum": 8,
+            "maxActive": 1,
+            "peakWaiting": 0,
+            "waitingSamplesPercent": 0.0,
+            "atCapacitySamplesPercent": 0.0
+          }
+        }
+      },
+      "remote": {
+        "runs": 2,
+        "passed": 2,
+        "counts": {
+          "started": 18005,
+          "succeeded": 18005,
+          "dropped": 0,
+          "transportErrors": 0,
+          "status503": 0,
+          "otherStatus": 0,
+          "uncompleted": 0
+        },
+        "medianSuccessRps": 300.08333333333337,
+        "medianP95Ms": 24.949999999999818,
+        "successPercent": 100.0,
+        "byShard": {
+          "a": {
+            "medianP95Ms": 5.5,
+            "maxP95Ms": 6,
+            "minSuccessPercent": 100
+          },
+          "b": {
+            "medianP95Ms": 5.5,
+            "maxP95Ms": 6,
+            "minSuccessPercent": 100
+          },
+          "c": {
+            "medianP95Ms": 31.5,
+            "maxP95Ms": 46,
+            "minSuccessPercent": 100
+          }
+        },
+        "pools": {
+          "meta-pool": {
+            "maximum": 16,
+            "maxActive": 16,
+            "peakWaiting": 36,
+            "waitingSamplesPercent": 0.8733624454148472,
+            "atCapacitySamplesPercent": 0.8733624454148472
+          },
+          "shard-a-pool": {
+            "maximum": 4,
+            "maxActive": 1,
+            "peakWaiting": 0,
+            "waitingSamplesPercent": 0.0,
+            "atCapacitySamplesPercent": 0.0
+          },
+          "shard-b-pool": {
+            "maximum": 4,
+            "maxActive": 1,
+            "peakWaiting": 0,
+            "waitingSamplesPercent": 0.0,
+            "atCapacitySamplesPercent": 0.0
+          },
+          "shard-c-pool": {
+            "maximum": 8,
+            "maxActive": 8,
+            "peakWaiting": 8,
+            "waitingSamplesPercent": 1.3100436681222707,
+            "atCapacitySamplesPercent": 1.7467248908296944
+          }
+        }
+      }
+    },
+    {
+      "targetRps": 400,
+      "local": {
+        "runs": 2,
+        "passed": 2,
+        "counts": {
+          "started": 24005,
+          "succeeded": 24005,
+          "dropped": 0,
+          "transportErrors": 0,
+          "status503": 0,
+          "otherStatus": 0,
+          "uncompleted": 0
+        },
+        "medianSuccessRps": 400.08333333333337,
+        "medianP95Ms": 5.0,
+        "successPercent": 100.0,
+        "byShard": {
+          "a": {
+            "medianP95Ms": 5.0,
+            "maxP95Ms": 5,
+            "minSuccessPercent": 100
+          },
+          "b": {
+            "medianP95Ms": 5.0,
+            "maxP95Ms": 5,
+            "minSuccessPercent": 100
+          },
+          "c": {
+            "medianP95Ms": 5.0,
+            "maxP95Ms": 5,
+            "minSuccessPercent": 100
+          }
+        },
+        "pools": {
+          "meta-pool": {
+            "maximum": 16,
+            "maxActive": 10,
+            "peakWaiting": 7,
+            "waitingSamplesPercent": 0.423728813559322,
+            "atCapacitySamplesPercent": 0.0
+          },
+          "shard-a-pool": {
+            "maximum": 4,
+            "maxActive": 1,
+            "peakWaiting": 0,
+            "waitingSamplesPercent": 0.0,
+            "atCapacitySamplesPercent": 0.0
+          },
+          "shard-b-pool": {
+            "maximum": 4,
+            "maxActive": 1,
+            "peakWaiting": 0,
+            "waitingSamplesPercent": 0.0,
+            "atCapacitySamplesPercent": 0.0
+          },
+          "shard-c-pool": {
+            "maximum": 8,
+            "maxActive": 3,
+            "peakWaiting": 1,
+            "waitingSamplesPercent": 0.423728813559322,
+            "atCapacitySamplesPercent": 0.0
+          }
+        }
+      },
+      "remote": {
+        "runs": 2,
+        "passed": 2,
+        "counts": {
+          "started": 24005,
+          "succeeded": 24005,
+          "dropped": 0,
+          "transportErrors": 0,
+          "status503": 0,
+          "otherStatus": 0,
+          "uncompleted": 0
+        },
+        "medianSuccessRps": 400.08333333333337,
+        "medianP95Ms": 14.0,
+        "successPercent": 100.0,
+        "byShard": {
+          "a": {
+            "medianP95Ms": 5.0,
+            "maxP95Ms": 5,
+            "minSuccessPercent": 100
+          },
+          "b": {
+            "medianP95Ms": 5.5,
+            "maxP95Ms": 6,
+            "minSuccessPercent": 100
+          },
+          "c": {
+            "medianP95Ms": 16.0,
+            "maxP95Ms": 16,
+            "minSuccessPercent": 100
+          }
+        },
+        "pools": {
+          "meta-pool": {
+            "maximum": 16,
+            "maxActive": 6,
+            "peakWaiting": 0,
+            "waitingSamplesPercent": 0.0,
+            "atCapacitySamplesPercent": 0.0
+          },
+          "shard-a-pool": {
+            "maximum": 4,
+            "maxActive": 1,
+            "peakWaiting": 0,
+            "waitingSamplesPercent": 0.0,
+            "atCapacitySamplesPercent": 0.0
+          },
+          "shard-b-pool": {
+            "maximum": 4,
+            "maxActive": 1,
+            "peakWaiting": 0,
+            "waitingSamplesPercent": 0.0,
+            "atCapacitySamplesPercent": 0.0
+          },
+          "shard-c-pool": {
+            "maximum": 8,
+            "maxActive": 6,
+            "peakWaiting": 0,
+            "waitingSamplesPercent": 0.0,
+            "atCapacitySamplesPercent": 0.0
+          }
+        }
+      }
+    },
+    {
+      "targetRps": 500,
+      "local": {
+        "runs": 2,
+        "passed": 2,
+        "counts": {
+          "started": 30005,
+          "succeeded": 30005,
+          "dropped": 0,
+          "transportErrors": 0,
+          "status503": 0,
+          "otherStatus": 0,
+          "uncompleted": 0
+        },
+        "medianSuccessRps": 500.08333333333337,
+        "medianP95Ms": 5.0,
+        "successPercent": 100.0,
+        "byShard": {
+          "a": {
+            "medianP95Ms": 5.0,
+            "maxP95Ms": 5,
+            "minSuccessPercent": 100
+          },
+          "b": {
+            "medianP95Ms": 5.0,
+            "maxP95Ms": 5,
+            "minSuccessPercent": 100
+          },
+          "c": {
+            "medianP95Ms": 5.0,
+            "maxP95Ms": 5,
+            "minSuccessPercent": 100
+          }
+        },
+        "pools": {
+          "meta-pool": {
+            "maximum": 16,
+            "maxActive": 12,
+            "peakWaiting": 20,
+            "waitingSamplesPercent": 0.8403361344537815,
+            "atCapacitySamplesPercent": 0.0
+          },
+          "shard-a-pool": {
+            "maximum": 4,
+            "maxActive": 1,
+            "peakWaiting": 0,
+            "waitingSamplesPercent": 0.0,
+            "atCapacitySamplesPercent": 0.0
+          },
+          "shard-b-pool": {
+            "maximum": 4,
+            "maxActive": 2,
+            "peakWaiting": 3,
+            "waitingSamplesPercent": 0.42016806722689076,
+            "atCapacitySamplesPercent": 0.0
+          },
+          "shard-c-pool": {
+            "maximum": 8,
+            "maxActive": 1,
+            "peakWaiting": 0,
+            "waitingSamplesPercent": 0.0,
+            "atCapacitySamplesPercent": 0.0
+          }
+        }
+      },
+      "remote": {
+        "runs": 2,
+        "passed": 2,
+        "counts": {
+          "started": 30005,
+          "succeeded": 30005,
+          "dropped": 0,
+          "transportErrors": 0,
+          "status503": 0,
+          "otherStatus": 0,
+          "uncompleted": 0
+        },
+        "medianSuccessRps": 500.08333333333337,
+        "medianP95Ms": 14.5,
+        "successPercent": 100.0,
+        "byShard": {
+          "a": {
+            "medianP95Ms": 5.5,
+            "maxP95Ms": 6,
+            "minSuccessPercent": 100
+          },
+          "b": {
+            "medianP95Ms": 5.5,
+            "maxP95Ms": 6,
+            "minSuccessPercent": 100
+          },
+          "c": {
+            "medianP95Ms": 16.5,
+            "maxP95Ms": 17,
+            "minSuccessPercent": 100
+          }
+        },
+        "pools": {
+          "meta-pool": {
+            "maximum": 16,
+            "maxActive": 16,
+            "peakWaiting": 155,
+            "waitingSamplesPercent": 0.8695652173913043,
+            "atCapacitySamplesPercent": 0.8695652173913043
+          },
+          "shard-a-pool": {
+            "maximum": 4,
+            "maxActive": 1,
+            "peakWaiting": 0,
+            "waitingSamplesPercent": 0.0,
+            "atCapacitySamplesPercent": 0.0
+          },
+          "shard-b-pool": {
+            "maximum": 4,
+            "maxActive": 1,
+            "peakWaiting": 0,
+            "waitingSamplesPercent": 0.0,
+            "atCapacitySamplesPercent": 0.0
+          },
+          "shard-c-pool": {
+            "maximum": 8,
+            "maxActive": 8,
+            "peakWaiting": 8,
+            "waitingSamplesPercent": 0.8695652173913043,
+            "atCapacitySamplesPercent": 0.8695652173913043
+          }
+        }
+      }
+    }
+  ],
+  "rounds": [
+    {
+      "leg": "01-local",
+      "orderSequence": 0,
+      "targets": {
+        "a": {
+          "user": 1,
+          "bucket": 3,
+          "rows": 40000,
+          "share": 0.25,
+          "vus": 64
+        },
+        "b": {
+          "user": 5,
+          "bucket": 13,
+          "rows": 40000,
+          "share": 0.25,
+          "vus": 64
+        },
+        "c": {
+          "user": 3,
+          "bucket": 5,
+          "rows": 5000000,
+          "share": 0.5,
+          "vus": 128
+        }
+      },
+      "warmupSeconds": 20,
+      "stages": [
+        {
+          "rate": 100,
+          "groups": {
+            "a": {
+              "targetRps": 25,
+              "windowStartUtcMs": 1797009256604,
+              "started": 751,
+              "succeeded": 751,
+              "dropped": 0,
+              "transportErrors": 0,
+              "status503": 0,
+              "otherStatus": 0,
+              "uncompleted": 0,
+              "p95Ms": 6,
+              "successPercent": 100
+            },
+            "b": {
+              "targetRps": 25,
+              "windowStartUtcMs": 1797009256604,
+              "started": 751,
+              "succeeded": 751,
+              "dropped": 0,
+              "transportErrors": 0,
+              "status503": 0,
+              "otherStatus": 0,
+              "uncompleted": 0,
+              "p95Ms": 6,
+              "successPercent": 100
+            },
+            "c": {
+              "targetRps": 50,
+              "windowStartUtcMs": 1797009256604,
+              "started": 1501,
+              "succeeded": 1501,
+              "dropped": 0,
+              "transportErrors": 0,
+              "status503": 0,
+              "otherStatus": 0,
+              "uncompleted": 0,
+              "p95Ms": 6,
+              "successPercent": 100
+            }
+          },
+          "p95Ms": 6,
+          "successRps": 100.1,
+          "dropped": 0,
+          "passed": true,
+          "counts": {
+            "started": 3003,
+            "succeeded": 3003,
+            "dropped": 0,
+            "transportErrors": 0,
+            "status503": 0,
+            "otherStatus": 0,
+            "uncompleted": 0
+          },
+          "windowUtc": {
+            "begin": "2026-12-11T17:14:16.604000+00:00",
+            "end": "2026-12-11T17:14:46.604000+00:00"
+          },
+          "pools": {
+            "meta-pool": {
+              "maximum": 16,
+              "samples": 118,
+              "maxGapSeconds": 0.255316,
+              "meanActive": 0.3644067796610169,
+              "maxActive": 3,
+              "atCapacitySamples": 0,
+              "waitingSamples": 0,
+              "peakWaiting": 0
+            },
+            "shard-a-pool": {
+              "maximum": 4,
+              "samples": 118,
+              "maxGapSeconds": 0.255316,
+              "meanActive": 0.00847457627118644,
+              "maxActive": 1,
+              "atCapacitySamples": 0,
+              "waitingSamples": 0,
+              "peakWaiting": 0
+            },
+            "shard-b-pool": {
+              "maximum": 4,
+              "samples": 118,
+              "maxGapSeconds": 0.255316,
+              "meanActive": 0.03389830508474576,
+              "maxActive": 1,
+              "atCapacitySamples": 0,
+              "waitingSamples": 0,
+              "peakWaiting": 0
+            },
+            "shard-c-pool": {
+              "maximum": 8,
+              "samples": 118,
+              "maxGapSeconds": 0.255316,
+              "meanActive": 0.05084745762711865,
+              "maxActive": 1,
+              "atCapacitySamples": 0,
+              "waitingSamples": 0,
+              "peakWaiting": 0
+            }
+          }
+        },
+        {
+          "rate": 200,
+          "groups": {
+            "a": {
+              "targetRps": 50,
+              "windowStartUtcMs": 1797009293604,
+              "started": 1501,
+              "succeeded": 1501,
+              "dropped": 0,
+              "transportErrors": 0,
+              "status503": 0,
+              "otherStatus": 0,
+              "uncompleted": 0,
+              "p95Ms": 6,
+              "successPercent": 100
+            },
+            "b": {
+              "targetRps": 50,
+              "windowStartUtcMs": 1797009293604,
+              "started": 1501,
+              "succeeded": 1501,
+              "dropped": 0,
+              "transportErrors": 0,
+              "status503": 0,
+              "otherStatus": 0,
+              "uncompleted": 0,
+              "p95Ms": 6,
+              "successPercent": 100
+            },
+            "c": {
+              "targetRps": 100,
+              "windowStartUtcMs": 1797009293604,
+              "started": 3000,
+              "succeeded": 3000,
+              "dropped": 0,
+              "transportErrors": 0,
+              "status503": 0,
+              "otherStatus": 0,
+              "uncompleted": 0,
+              "p95Ms": 5,
+              "successPercent": 100
+            }
+          },
+          "p95Ms": 6,
+          "successRps": 200.06666666666666,
+          "dropped": 0,
+          "passed": true,
+          "counts": {
+            "started": 6002,
+            "succeeded": 6002,
+            "dropped": 0,
+            "transportErrors": 0,
+            "status503": 0,
+            "otherStatus": 0,
+            "uncompleted": 0
+          },
+          "windowUtc": {
+            "begin": "2026-12-11T17:14:53.604000+00:00",
+            "end": "2026-12-11T17:15:23.604000+00:00"
+          },
+          "pools": {
+            "meta-pool": {
+              "maximum": 16,
+              "samples": 119,
+              "maxGapSeconds": 0.256611,
+              "meanActive": 0.6470588235294118,
+              "maxActive": 3,
+              "atCapacitySamples": 0,
+              "waitingSamples": 0,
+              "peakWaiting": 0
+            },
+            "shard-a-pool": {
+              "maximum": 4,
+              "samples": 119,
+              "maxGapSeconds": 0.256611,
+              "meanActive": 0.01680672268907563,
+              "maxActive": 1,
+              "atCapacitySamples": 0,
+              "waitingSamples": 0,
+              "peakWaiting": 0
+            },
+            "shard-b-pool": {
+              "maximum": 4,
+              "samples": 119,
+              "maxGapSeconds": 0.256611,
+              "meanActive": 0.05042016806722689,
+              "maxActive": 1,
+              "atCapacitySamples": 0,
+              "waitingSamples": 0,
+              "peakWaiting": 0
+            },
+            "shard-c-pool": {
+              "maximum": 8,
+              "samples": 119,
+              "maxGapSeconds": 0.256611,
+              "meanActive": 0.06722689075630252,
+              "maxActive": 1,
+              "atCapacitySamples": 0,
+              "waitingSamples": 0,
+              "peakWaiting": 0
+            }
+          }
+        },
+        {
+          "rate": 300,
+          "groups": {
+            "a": {
+              "targetRps": 75,
+              "windowStartUtcMs": 1797009330604,
+              "started": 2250,
+              "succeeded": 2250,
+              "dropped": 0,
+              "transportErrors": 0,
+              "status503": 0,
+              "otherStatus": 0,
+              "uncompleted": 0,
+              "p95Ms": 5,
+              "successPercent": 100
+            },
+            "b": {
+              "targetRps": 75,
+              "windowStartUtcMs": 1797009330604,
+              "started": 2251,
+              "succeeded": 2251,
+              "dropped": 0,
+              "transportErrors": 0,
+              "status503": 0,
+              "otherStatus": 0,
+              "uncompleted": 0,
+              "p95Ms": 5,
+              "successPercent": 100
+            },
+            "c": {
+              "targetRps": 150,
+              "windowStartUtcMs": 1797009330604,
+              "started": 4501,
+              "succeeded": 4501,
+              "dropped": 0,
+              "transportErrors": 0,
+              "status503": 0,
+              "otherStatus": 0,
+              "uncompleted": 0,
+              "p95Ms": 5,
+              "successPercent": 100
+            }
+          },
+          "p95Ms": 5,
+          "successRps": 300.06666666666666,
+          "dropped": 0,
+          "passed": true,
+          "counts": {
+            "started": 9002,
+            "succeeded": 9002,
+            "dropped": 0,
+            "transportErrors": 0,
+            "status503": 0,
+            "otherStatus": 0,
+            "uncompleted": 0
+          },
+          "windowUtc": {
+            "begin": "2026-12-11T17:15:30.604000+00:00",
+            "end": "2026-12-11T17:16:00.604000+00:00"
+          },
+          "pools": {
+            "meta-pool": {
+              "maximum": 16,
+              "samples": 119,
+              "maxGapSeconds": 0.256035,
+              "meanActive": 1.6974789915966386,
+              "maxActive": 6,
+              "atCapacitySamples": 0,
+              "waitingSamples": 2,
+              "peakWaiting": 3
+            },
+            "shard-a-pool": {
+              "maximum": 4,
+              "samples": 119,
+              "maxGapSeconds": 0.256035,
+              "meanActive": 0.1092436974789916,
+              "maxActive": 1,
+              "atCapacitySamples": 0,
+              "waitingSamples": 0,
+              "peakWaiting": 0
+            },
+            "shard-b-pool": {
+              "maximum": 4,
+              "samples": 119,
+              "maxGapSeconds": 0.256035,
+              "meanActive": 0.07563025210084033,
+              "maxActive": 1,
+              "atCapacitySamples": 0,
+              "waitingSamples": 0,
+              "peakWaiting": 0
+            },
+            "shard-c-pool": {
+              "maximum": 8,
+              "samples": 119,
+              "maxGapSeconds": 0.256035,
+              "meanActive": 0.17647058823529413,
+              "maxActive": 1,
+              "atCapacitySamples": 0,
+              "waitingSamples": 0,
+              "peakWaiting": 0
+            }
+          }
+        },
+        {
+          "rate": 400,
+          "groups": {
+            "a": {
+              "targetRps": 100,
+              "windowStartUtcMs": 1797009367604,
+              "started": 3001,
+              "succeeded": 3001,
+              "dropped": 0,
+              "transportErrors": 0,
+              "status503": 0,
+              "otherStatus": 0,
+              "uncompleted": 0,
+              "p95Ms": 5,
+              "successPercent": 100
+            },
+            "b": {
+              "targetRps": 100,
+              "windowStartUtcMs": 1797009367604,
+              "started": 3000,
+              "succeeded": 3000,
+              "dropped": 0,
+              "transportErrors": 0,
+              "status503": 0,
+              "otherStatus": 0,
+              "uncompleted": 0,
+              "p95Ms": 5,
+              "successPercent": 100
+            },
+            "c": {
+              "targetRps": 200,
+              "windowStartUtcMs": 1797009367604,
+              "started": 6001,
+              "succeeded": 6001,
+              "dropped": 0,
+              "transportErrors": 0,
+              "status503": 0,
+              "otherStatus": 0,
+              "uncompleted": 0,
+              "p95Ms": 5,
+              "successPercent": 100
+            }
+          },
+          "p95Ms": 5,
+          "successRps": 400.06666666666666,
+          "dropped": 0,
+          "passed": true,
+          "counts": {
+            "started": 12002,
+            "succeeded": 12002,
+            "dropped": 0,
+            "transportErrors": 0,
+            "status503": 0,
+            "otherStatus": 0,
+            "uncompleted": 0
+          },
+          "windowUtc": {
+            "begin": "2026-12-11T17:16:07.604000+00:00",
+            "end": "2026-12-11T17:16:37.604000+00:00"
+          },
+          "pools": {
+            "meta-pool": {
+              "maximum": 16,
+              "samples": 118,
+              "maxGapSeconds": 0.256501,
+              "meanActive": 1.0593220338983051,
+              "maxActive": 5,
+              "atCapacitySamples": 0,
+              "waitingSamples": 0,
+              "peakWaiting": 0
+            },
+            "shard-a-pool": {
+              "maximum": 4,
+              "samples": 118,
+              "maxGapSeconds": 0.256501,
+              "meanActive": 0.059322033898305086,
+              "maxActive": 1,
+              "atCapacitySamples": 0,
+              "waitingSamples": 0,
+              "peakWaiting": 0
+            },
+            "shard-b-pool": {
+              "maximum": 4,
+              "samples": 118,
+              "maxGapSeconds": 0.256501,
+              "meanActive": 0.025423728813559324,
+              "maxActive": 1,
+              "atCapacitySamples": 0,
+              "waitingSamples": 0,
+              "peakWaiting": 0
+            },
+            "shard-c-pool": {
+              "maximum": 8,
+              "samples": 118,
+              "maxGapSeconds": 0.256501,
+              "meanActive": 0.1271186440677966,
+              "maxActive": 1,
+              "atCapacitySamples": 0,
+              "waitingSamples": 0,
+              "peakWaiting": 0
+            }
+          }
+        },
+        {
+          "rate": 500,
+          "groups": {
+            "a": {
+              "targetRps": 125,
+              "windowStartUtcMs": 1797009404604,
+              "started": 3750,
+              "succeeded": 3750,
+              "dropped": 0,
+              "transportErrors": 0,
+              "status503": 0,
+              "otherStatus": 0,
+              "uncompleted": 0,
+              "p95Ms": 5,
+              "successPercent": 100
+            },
+            "b": {
+              "targetRps": 125,
+              "windowStartUtcMs": 1797009404604,
+              "started": 3751,
+              "succeeded": 3751,
+              "dropped": 0,
+              "transportErrors": 0,
+              "status503": 0,
+              "otherStatus": 0,
+              "uncompleted": 0,
+              "p95Ms": 5,
+              "successPercent": 100
+            },
+            "c": {
+              "targetRps": 250,
+              "windowStartUtcMs": 1797009404604,
+              "started": 7501,
+              "succeeded": 7501,
+              "dropped": 0,
+              "transportErrors": 0,
+              "status503": 0,
+              "otherStatus": 0,
+              "uncompleted": 0,
+              "p95Ms": 5,
+              "successPercent": 100
+            }
+          },
+          "p95Ms": 5,
+          "successRps": 500.06666666666666,
+          "dropped": 0,
+          "passed": true,
+          "counts": {
+            "started": 15002,
+            "succeeded": 15002,
+            "dropped": 0,
+            "transportErrors": 0,
+            "status503": 0,
+            "otherStatus": 0,
+            "uncompleted": 0
+          },
+          "windowUtc": {
+            "begin": "2026-12-11T17:16:44.604000+00:00",
+            "end": "2026-12-11T17:17:14.604000+00:00"
+          },
+          "pools": {
+            "meta-pool": {
+              "maximum": 16,
+              "samples": 119,
+              "maxGapSeconds": 0.254867,
+              "meanActive": 1.3949579831932772,
+              "maxActive": 11,
+              "atCapacitySamples": 0,
+              "waitingSamples": 1,
+              "peakWaiting": 20
+            },
+            "shard-a-pool": {
+              "maximum": 4,
+              "samples": 119,
+              "maxGapSeconds": 0.254867,
+              "meanActive": 0.08403361344537816,
+              "maxActive": 1,
+              "atCapacitySamples": 0,
+              "waitingSamples": 0,
+              "peakWaiting": 0
+            },
+            "shard-b-pool": {
+              "maximum": 4,
+              "samples": 119,
+              "maxGapSeconds": 0.254867,
+              "meanActive": 0.10084033613445378,
+              "maxActive": 2,
+              "atCapacitySamples": 0,
+              "waitingSamples": 1,
+              "peakWaiting": 3
+            },
+            "shard-c-pool": {
+              "maximum": 8,
+              "samples": 119,
+              "maxGapSeconds": 0.254867,
+              "meanActive": 0.12605042016806722,
+              "maxActive": 1,
+              "atCapacitySamples": 0,
+              "waitingSamples": 0,
+              "peakWaiting": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "leg": "02-remote",
+      "orderSequence": 0,
+      "targets": {
+        "a": {
+          "user": 1,
+          "bucket": 3,
+          "rows": 40000,
+          "share": 0.25,
+          "vus": 64
+        },
+        "b": {
+          "user": 5,
+          "bucket": 13,
+          "rows": 40000,
+          "share": 0.25,
+          "vus": 64
+        },
+        "c": {
+          "user": 3,
+          "bucket": 5,
+          "rows": 5000000,
+          "share": 0.5,
+          "vus": 128
+        }
+      },
+      "warmupSeconds": 20,
+      "stages": [
+        {
+          "rate": 100,
+          "groups": {
+            "a": {
+              "targetRps": 25,
+              "windowStartUtcMs": 1797009467310,
+              "started": 751,
+              "succeeded": 751,
+              "dropped": 0,
+              "transportErrors": 0,
+              "status503": 0,
+              "otherStatus": 0,
+              "uncompleted": 0,
+              "p95Ms": 5,
+              "successPercent": 100
+            },
+            "b": {
+              "targetRps": 25,
+              "windowStartUtcMs": 1797009467310,
+              "started": 751,
+              "succeeded": 751,
+              "dropped": 0,
+              "transportErrors": 0,
+              "status503": 0,
+              "otherStatus": 0,
+              "uncompleted": 0,
+              "p95Ms": 5,
+              "successPercent": 100
+            },
+            "c": {
+              "targetRps": 50,
+              "windowStartUtcMs": 1797009467310,
+              "started": 1501,
+              "succeeded": 1501,
+              "dropped": 0,
+              "transportErrors": 0,
+              "status503": 0,
+              "otherStatus": 0,
+              "uncompleted": 0,
+              "p95Ms": 18,
+              "successPercent": 100
+            }
+          },
+          "p95Ms": 17,
+          "successRps": 100.1,
+          "dropped": 0,
+          "passed": true,
+          "counts": {
+            "started": 3003,
+            "succeeded": 3003,
+            "dropped": 0,
+            "transportErrors": 0,
+            "status503": 0,
+            "otherStatus": 0,
+            "uncompleted": 0
+          },
+          "windowUtc": {
+            "begin": "2026-12-11T17:17:47.310000+00:00",
+            "end": "2026-12-11T17:18:17.310000+00:00"
+          },
+          "pools": {
+            "meta-pool": {
+              "maximum": 16,
+              "samples": 114,
+              "maxGapSeconds": 0.269718,
+              "meanActive": 0.8596491228070176,
+              "maxActive": 4,
+              "atCapacitySamples": 0,
+              "waitingSamples": 0,
+              "peakWaiting": 0
+            },
+            "shard-a-pool": {
+              "maximum": 4,
+              "samples": 114,
+              "maxGapSeconds": 0.269718,
+              "meanActive": 0.008771929824561403,
+              "maxActive": 1,
+              "atCapacitySamples": 0,
+              "waitingSamples": 0,
+              "peakWaiting": 0
+            },
+            "shard-b-pool": {
+              "maximum": 4,
+              "samples": 114,
+              "maxGapSeconds": 0.269718,
+              "meanActive": 0.02631578947368421,
+              "maxActive": 1,
+              "atCapacitySamples": 0,
+              "waitingSamples": 0,
+              "peakWaiting": 0
+            },
+            "shard-c-pool": {
+              "maximum": 8,
+              "samples": 114,
+              "maxGapSeconds": 0.269718,
+              "meanActive": 0.5,
+              "maxActive": 4,
+              "atCapacitySamples": 0,
+              "waitingSamples": 0,
+              "peakWaiting": 0
+            }
+          }
+        },
+        {
+          "rate": 200,
+          "groups": {
+            "a": {
+              "targetRps": 50,
+              "windowStartUtcMs": 1797009504310,
+              "started": 1501,
+              "succeeded": 1501,
+              "dropped": 0,
+              "transportErrors": 0,
+              "status503": 0,
+              "otherStatus": 0,
+              "uncompleted": 0,
+              "p95Ms": 5,
+              "successPercent": 100
+            },
+            "b": {
+              "targetRps": 50,
+              "windowStartUtcMs": 1797009504310,
+              "started": 1500,
+              "succeeded": 1500,
+              "dropped": 0,
+              "transportErrors": 0,
+              "status503": 0,
+              "otherStatus": 0,
+              "uncompleted": 0,
+              "p95Ms": 5,
+              "successPercent": 100
+            },
+            "c": {
+              "targetRps": 100,
+              "windowStartUtcMs": 1797009504310,
+              "started": 3001,
+              "succeeded": 3001,
+              "dropped": 0,
+              "transportErrors": 0,
+              "status503": 0,
+              "otherStatus": 0,
+              "uncompleted": 0,
+              "p95Ms": 31,
+              "successPercent": 100
+            }
+          },
+          "p95Ms": 23,
+          "successRps": 200.06666666666666,
+          "dropped": 0,
+          "passed": true,
+          "counts": {
+            "started": 6002,
+            "succeeded": 6002,
+            "dropped": 0,
+            "transportErrors": 0,
+            "status503": 0,
+            "otherStatus": 0,
+            "uncompleted": 0
+          },
+          "windowUtc": {
+            "begin": "2026-12-11T17:18:24.310000+00:00",
+            "end": "2026-12-11T17:18:54.310000+00:00"
+          },
+          "pools": {
+            "meta-pool": {
+              "maximum": 16,
+              "samples": 115,
+              "maxGapSeconds": 0.269321,
+              "meanActive": 1.7043478260869565,
+              "maxActive": 10,
+              "atCapacitySamples": 0,
+              "waitingSamples": 1,
+              "peakWaiting": 12
+            },
+            "shard-a-pool": {
+              "maximum": 4,
+              "samples": 115,
+              "maxGapSeconds": 0.269321,
+              "meanActive": 0.02608695652173913,
+              "maxActive": 1,
+              "atCapacitySamples": 0,
+              "waitingSamples": 0,
+              "peakWaiting": 0
+            },
+            "shard-b-pool": {
+              "maximum": 4,
+              "samples": 115,
+              "maxGapSeconds": 0.269321,
+              "meanActive": 0.02608695652173913,
+              "maxActive": 1,
+              "atCapacitySamples": 0,
+              "waitingSamples": 0,
+              "peakWaiting": 0
+            },
+            "shard-c-pool": {
+              "maximum": 8,
+              "samples": 115,
+              "maxGapSeconds": 0.269321,
+              "meanActive": 1.1391304347826088,
+              "maxActive": 6,
+              "atCapacitySamples": 0,
+              "waitingSamples": 1,
+              "peakWaiting": 5
+            }
+          }
+        },
+        {
+          "rate": 300,
+          "groups": {
+            "a": {
+              "targetRps": 75,
+              "windowStartUtcMs": 1797009541310,
+              "started": 2251,
+              "succeeded": 2251,
+              "dropped": 0,
+              "transportErrors": 0,
+              "status503": 0,
+              "otherStatus": 0,
+              "uncompleted": 0,
+              "p95Ms": 5,
+              "successPercent": 100
+            },
+            "b": {
+              "targetRps": 75,
+              "windowStartUtcMs": 1797009541310,
+              "started": 2250,
+              "succeeded": 2250,
+              "dropped": 0,
+              "transportErrors": 0,
+              "status503": 0,
+              "otherStatus": 0,
+              "uncompleted": 0,
+              "p95Ms": 5,
+              "successPercent": 100
+            },
+            "c": {
+              "targetRps": 150,
+              "windowStartUtcMs": 1797009541310,
+              "started": 4501,
+              "succeeded": 4501,
+              "dropped": 0,
+              "transportErrors": 0,
+              "status503": 0,
+              "otherStatus": 0,
+              "uncompleted": 0,
+              "p95Ms": 17,
+              "successPercent": 100
+            }
+          },
+          "p95Ms": 15,
+          "successRps": 300.06666666666666,
+          "dropped": 0,
+          "passed": true,
+          "counts": {
+            "started": 9002,
+            "succeeded": 9002,
+            "dropped": 0,
+            "transportErrors": 0,
+            "status503": 0,
+            "otherStatus": 0,
+            "uncompleted": 0
+          },
+          "windowUtc": {
+            "begin": "2026-12-11T17:19:01.310000+00:00",
+            "end": "2026-12-11T17:19:31.310000+00:00"
+          },
+          "pools": {
+            "meta-pool": {
+              "maximum": 16,
+              "samples": 115,
+              "maxGapSeconds": 0.267553,
+              "meanActive": 2.1478260869565218,
+              "maxActive": 7,
+              "atCapacitySamples": 0,
+              "waitingSamples": 0,
+              "peakWaiting": 0
+            },
+            "shard-a-pool": {
+              "maximum": 4,
+              "samples": 115,
+              "maxGapSeconds": 0.267553,
+              "meanActive": 0.06956521739130435,
+              "maxActive": 1,
+              "atCapacitySamples": 0,
+              "waitingSamples": 0,
+              "peakWaiting": 0
+            },
+            "shard-b-pool": {
+              "maximum": 4,
+              "samples": 115,
+              "maxGapSeconds": 0.267553,
+              "meanActive": 0.06956521739130435,
+              "maxActive": 1,
+              "atCapacitySamples": 0,
+              "waitingSamples": 0,
+              "peakWaiting": 0
+            },
+            "shard-c-pool": {
+              "maximum": 8,
+              "samples": 115,
+              "maxGapSeconds": 0.267553,
+              "meanActive": 1.2173913043478262,
+              "maxActive": 7,
+              "atCapacitySamples": 0,
+              "waitingSamples": 0,
+              "peakWaiting": 0
+            }
+          }
+        },
+        {
+          "rate": 400,
+          "groups": {
+            "a": {
+              "targetRps": 100,
+              "windowStartUtcMs": 1797009578310,
+              "started": 3001,
+              "succeeded": 3001,
+              "dropped": 0,
+              "transportErrors": 0,
+              "status503": 0,
+              "otherStatus": 0,
+              "uncompleted": 0,
+              "p95Ms": 5,
+              "successPercent": 100
+            },
+            "b": {
+              "targetRps": 100,
+              "windowStartUtcMs": 1797009578310,
+              "started": 3001,
+              "succeeded": 3001,
+              "dropped": 0,
+              "transportErrors": 0,
+              "status503": 0,
+              "otherStatus": 0,
+              "uncompleted": 0,
+              "p95Ms": 6,
+              "successPercent": 100
+            },
+            "c": {
+              "targetRps": 200,
+              "windowStartUtcMs": 1797009578310,
+              "started": 6001,
+              "succeeded": 6001,
+              "dropped": 0,
+              "transportErrors": 0,
+              "status503": 0,
+              "otherStatus": 0,
+              "uncompleted": 0,
+              "p95Ms": 16,
+              "successPercent": 100
+            }
+          },
+          "p95Ms": 14,
+          "successRps": 400.1,
+          "dropped": 0,
+          "passed": true,
+          "counts": {
+            "started": 12003,
+            "succeeded": 12003,
+            "dropped": 0,
+            "transportErrors": 0,
+            "status503": 0,
+            "otherStatus": 0,
+            "uncompleted": 0
+          },
+          "windowUtc": {
+            "begin": "2026-12-11T17:19:38.310000+00:00",
+            "end": "2026-12-11T17:20:08.310000+00:00"
+          },
+          "pools": {
+            "meta-pool": {
+              "maximum": 16,
+              "samples": 114,
+              "maxGapSeconds": 0.26776,
+              "meanActive": 2.6228070175438596,
+              "maxActive": 6,
+              "atCapacitySamples": 0,
+              "waitingSamples": 0,
+              "peakWaiting": 0
+            },
+            "shard-a-pool": {
+              "maximum": 4,
+              "samples": 114,
+              "maxGapSeconds": 0.26776,
+              "meanActive": 0.07017543859649122,
+              "maxActive": 1,
+              "atCapacitySamples": 0,
+              "waitingSamples": 0,
+              "peakWaiting": 0
+            },
+            "shard-b-pool": {
+              "maximum": 4,
+              "samples": 114,
+              "maxGapSeconds": 0.26776,
+              "meanActive": 0.05263157894736842,
+              "maxActive": 1,
+              "atCapacitySamples": 0,
+              "waitingSamples": 0,
+              "peakWaiting": 0
+            },
+            "shard-c-pool": {
+              "maximum": 8,
+              "samples": 114,
+              "maxGapSeconds": 0.26776,
+              "meanActive": 1.631578947368421,
+              "maxActive": 3,
+              "atCapacitySamples": 0,
+              "waitingSamples": 0,
+              "peakWaiting": 0
+            }
+          }
+        },
+        {
+          "rate": 500,
+          "groups": {
+            "a": {
+              "targetRps": 125,
+              "windowStartUtcMs": 1797009615310,
+              "started": 3751,
+              "succeeded": 3751,
+              "dropped": 0,
+              "transportErrors": 0,
+              "status503": 0,
+              "otherStatus": 0,
+              "uncompleted": 0,
+              "p95Ms": 6,
+              "successPercent": 100
+            },
+            "b": {
+              "targetRps": 125,
+              "windowStartUtcMs": 1797009615310,
+              "started": 3751,
+              "succeeded": 3751,
+              "dropped": 0,
+              "transportErrors": 0,
+              "status503": 0,
+              "otherStatus": 0,
+              "uncompleted": 0,
+              "p95Ms": 6,
+              "successPercent": 100
+            },
+            "c": {
+              "targetRps": 250,
+              "windowStartUtcMs": 1797009615310,
+              "started": 7501,
+              "succeeded": 7501,
+              "dropped": 0,
+              "transportErrors": 0,
+              "status503": 0,
+              "otherStatus": 0,
+              "uncompleted": 0,
+              "p95Ms": 17,
+              "successPercent": 100
+            }
+          },
+          "p95Ms": 15,
+          "successRps": 500.1,
+          "dropped": 0,
+          "passed": true,
+          "counts": {
+            "started": 15003,
+            "succeeded": 15003,
+            "dropped": 0,
+            "transportErrors": 0,
+            "status503": 0,
+            "otherStatus": 0,
+            "uncompleted": 0
+          },
+          "windowUtc": {
+            "begin": "2026-12-11T17:20:15.310000+00:00",
+            "end": "2026-12-11T17:20:45.310000+00:00"
+          },
+          "pools": {
+            "meta-pool": {
+              "maximum": 16,
+              "samples": 115,
+              "maxGapSeconds": 0.268399,
+              "meanActive": 3.608695652173913,
+              "maxActive": 16,
+              "atCapacitySamples": 2,
+              "waitingSamples": 2,
+              "peakWaiting": 155
+            },
+            "shard-a-pool": {
+              "maximum": 4,
+              "samples": 115,
+              "maxGapSeconds": 0.268399,
+              "meanActive": 0.10434782608695652,
+              "maxActive": 1,
+              "atCapacitySamples": 0,
+              "waitingSamples": 0,
+              "peakWaiting": 0
+            },
+            "shard-b-pool": {
+              "maximum": 4,
+              "samples": 115,
+              "maxGapSeconds": 0.268399,
+              "meanActive": 0.06086956521739131,
+              "maxActive": 1,
+              "atCapacitySamples": 0,
+              "waitingSamples": 0,
+              "peakWaiting": 0
+            },
+            "shard-c-pool": {
+              "maximum": 8,
+              "samples": 115,
+              "maxGapSeconds": 0.268399,
+              "meanActive": 1.9391304347826086,
+              "maxActive": 8,
+              "atCapacitySamples": 2,
+              "waitingSamples": 2,
+              "peakWaiting": 8
+            }
+          }
+        }
+      ]
+    },
+    {
+      "leg": "03-remote",
+      "orderSequence": 1,
+      "targets": {
+        "a": {
+          "user": 1,
+          "bucket": 3,
+          "rows": 40000,
+          "share": 0.25,
+          "vus": 64
+        },
+        "b": {
+          "user": 5,
+          "bucket": 13,
+          "rows": 40000,
+          "share": 0.25,
+          "vus": 64
+        },
+        "c": {
+          "user": 3,
+          "bucket": 5,
+          "rows": 5000000,
+          "share": 0.5,
+          "vus": 128
+        }
+      },
+      "warmupSeconds": 20,
+      "stages": [
+        {
+          "rate": 100,
+          "groups": {
+            "a": {
+              "targetRps": 25,
+              "windowStartUtcMs": 1797009677635,
+              "started": 751,
+              "succeeded": 751,
+              "dropped": 0,
+              "transportErrors": 0,
+              "status503": 0,
+              "otherStatus": 0,
+              "uncompleted": 0,
+              "p95Ms": 6,
+              "successPercent": 100
+            },
+            "b": {
+              "targetRps": 25,
+              "windowStartUtcMs": 1797009677635,
+              "started": 751,
+              "succeeded": 751,
+              "dropped": 0,
+              "transportErrors": 0,
+              "status503": 0,
+              "otherStatus": 0,
+              "uncompleted": 0,
+              "p95Ms": 6,
+              "successPercent": 100
+            },
+            "c": {
+              "targetRps": 50,
+              "windowStartUtcMs": 1797009677635,
+              "started": 1500,
+              "succeeded": 1500,
+              "dropped": 0,
+              "transportErrors": 0,
+              "status503": 0,
+              "otherStatus": 0,
+              "uncompleted": 0,
+              "p95Ms": 18,
+              "successPercent": 100
+            }
+          },
+          "p95Ms": 16,
+          "successRps": 100.06666666666666,
+          "dropped": 0,
+          "passed": true,
+          "counts": {
+            "started": 3002,
+            "succeeded": 3002,
+            "dropped": 0,
+            "transportErrors": 0,
+            "status503": 0,
+            "otherStatus": 0,
+            "uncompleted": 0
+          },
+          "windowUtc": {
+            "begin": "2026-12-11T17:21:17.635000+00:00",
+            "end": "2026-12-11T17:21:47.635000+00:00"
+          },
+          "pools": {
+            "meta-pool": {
+              "maximum": 16,
+              "samples": 114,
+              "maxGapSeconds": 0.268723,
+              "meanActive": 0.9210526315789473,
+              "maxActive": 3,
+              "atCapacitySamples": 0,
+              "waitingSamples": 0,
+              "peakWaiting": 0
+            },
+            "shard-a-pool": {
+              "maximum": 4,
+              "samples": 114,
+              "maxGapSeconds": 0.268723,
+              "meanActive": 0.05263157894736842,
+              "maxActive": 1,
+              "atCapacitySamples": 0,
+              "waitingSamples": 0,
+              "peakWaiting": 0
+            },
+            "shard-b-pool": {
+              "maximum": 4,
+              "samples": 114,
+              "maxGapSeconds": 0.268723,
+              "meanActive": 0.05263157894736842,
+              "maxActive": 1,
+              "atCapacitySamples": 0,
+              "waitingSamples": 0,
+              "peakWaiting": 0
+            },
+            "shard-c-pool": {
+              "maximum": 8,
+              "samples": 114,
+              "maxGapSeconds": 0.268723,
+              "meanActive": 0.4473684210526316,
+              "maxActive": 1,
+              "atCapacitySamples": 0,
+              "waitingSamples": 0,
+              "peakWaiting": 0
+            }
+          }
+        },
+        {
+          "rate": 200,
+          "groups": {
+            "a": {
+              "targetRps": 50,
+              "windowStartUtcMs": 1797009714635,
+              "started": 1501,
+              "succeeded": 1501,
+              "dropped": 0,
+              "transportErrors": 0,
+              "status503": 0,
+              "otherStatus": 0,
+              "uncompleted": 0,
+              "p95Ms": 6,
+              "successPercent": 100
+            },
+            "b": {
+              "targetRps": 50,
+              "windowStartUtcMs": 1797009714635,
+              "started": 1501,
+              "succeeded": 1501,
+              "dropped": 0,
+              "transportErrors": 0,
+              "status503": 0,
+              "otherStatus": 0,
+              "uncompleted": 0,
+              "p95Ms": 6,
+              "successPercent": 100
+            },
+            "c": {
+              "targetRps": 100,
+              "windowStartUtcMs": 1797009714635,
+              "started": 3001,
+              "succeeded": 3001,
+              "dropped": 0,
+              "transportErrors": 0,
+              "status503": 0,
+              "otherStatus": 0,
+              "uncompleted": 0,
+              "p95Ms": 31,
+              "successPercent": 100
+            }
+          },
+          "p95Ms": 18,
+          "successRps": 200.1,
+          "dropped": 0,
+          "passed": true,
+          "counts": {
+            "started": 6003,
+            "succeeded": 6003,
+            "dropped": 0,
+            "transportErrors": 0,
+            "status503": 0,
+            "otherStatus": 0,
+            "uncompleted": 0
+          },
+          "windowUtc": {
+            "begin": "2026-12-11T17:21:54.635000+00:00",
+            "end": "2026-12-11T17:22:24.635000+00:00"
+          },
+          "pools": {
+            "meta-pool": {
+              "maximum": 16,
+              "samples": 114,
+              "maxGapSeconds": 0.269312,
+              "meanActive": 1.8157894736842106,
+              "maxActive": 12,
+              "atCapacitySamples": 0,
+              "waitingSamples": 0,
+              "peakWaiting": 0
+            },
+            "shard-a-pool": {
+              "maximum": 4,
+              "samples": 114,
+              "maxGapSeconds": 0.269312,
+              "meanActive": 0.05263157894736842,
+              "maxActive": 1,
+              "atCapacitySamples": 0,
+              "waitingSamples": 0,
+              "peakWaiting": 0
+            },
+            "shard-b-pool": {
+              "maximum": 4,
+              "samples": 114,
+              "maxGapSeconds": 0.269312,
+              "meanActive": 0.06140350877192982,
+              "maxActive": 1,
+              "atCapacitySamples": 0,
+              "waitingSamples": 0,
+              "peakWaiting": 0
+            },
+            "shard-c-pool": {
+              "maximum": 8,
+              "samples": 114,
+              "maxGapSeconds": 0.269312,
+              "meanActive": 0.9649122807017544,
+              "maxActive": 8,
+              "atCapacitySamples": 1,
+              "waitingSamples": 1,
+              "peakWaiting": 4
+            }
+          }
+        },
+        {
+          "rate": 300,
+          "groups": {
+            "a": {
+              "targetRps": 75,
+              "windowStartUtcMs": 1797009751635,
+              "started": 2251,
+              "succeeded": 2251,
+              "dropped": 0,
+              "transportErrors": 0,
+              "status503": 0,
+              "otherStatus": 0,
+              "uncompleted": 0,
+              "p95Ms": 6,
+              "successPercent": 100
+            },
+            "b": {
+              "targetRps": 75,
+              "windowStartUtcMs": 1797009751635,
+              "started": 2251,
+              "succeeded": 2251,
+              "dropped": 0,
+              "transportErrors": 0,
+              "status503": 0,
+              "otherStatus": 0,
+              "uncompleted": 0,
+              "p95Ms": 6,
+              "successPercent": 100
+            },
+            "c": {
+              "targetRps": 150,
+              "windowStartUtcMs": 1797009751635,
+              "started": 4501,
+              "succeeded": 4501,
+              "dropped": 0,
+              "transportErrors": 0,
+              "status503": 0,
+              "otherStatus": 0,
+              "uncompleted": 0,
+              "p95Ms": 46,
+              "successPercent": 100
+            }
+          },
+          "p95Ms": 34.899999999999636,
+          "successRps": 300.1,
+          "dropped": 0,
+          "passed": true,
+          "counts": {
+            "started": 9003,
+            "succeeded": 9003,
+            "dropped": 0,
+            "transportErrors": 0,
+            "status503": 0,
+            "otherStatus": 0,
+            "uncompleted": 0
+          },
+          "windowUtc": {
+            "begin": "2026-12-11T17:22:31.635000+00:00",
+            "end": "2026-12-11T17:23:01.635000+00:00"
+          },
+          "pools": {
+            "meta-pool": {
+              "maximum": 16,
+              "samples": 114,
+              "maxGapSeconds": 0.268048,
+              "meanActive": 3.280701754385965,
+              "maxActive": 16,
+              "atCapacitySamples": 2,
+              "waitingSamples": 2,
+              "peakWaiting": 36
+            },
+            "shard-a-pool": {
+              "maximum": 4,
+              "samples": 114,
+              "maxGapSeconds": 0.268048,
+              "meanActive": 0.08771929824561403,
+              "maxActive": 1,
+              "atCapacitySamples": 0,
+              "waitingSamples": 0,
+              "peakWaiting": 0
+            },
+            "shard-b-pool": {
+              "maximum": 4,
+              "samples": 114,
+              "maxGapSeconds": 0.268048,
+              "meanActive": 0.07017543859649122,
+              "maxActive": 1,
+              "atCapacitySamples": 0,
+              "waitingSamples": 0,
+              "peakWaiting": 0
+            },
+            "shard-c-pool": {
+              "maximum": 8,
+              "samples": 114,
+              "maxGapSeconds": 0.268048,
+              "meanActive": 1.9298245614035088,
+              "maxActive": 8,
+              "atCapacitySamples": 4,
+              "waitingSamples": 3,
+              "peakWaiting": 8
+            }
+          }
+        },
+        {
+          "rate": 400,
+          "groups": {
+            "a": {
+              "targetRps": 100,
+              "windowStartUtcMs": 1797009788635,
+              "started": 3000,
+              "succeeded": 3000,
+              "dropped": 0,
+              "transportErrors": 0,
+              "status503": 0,
+              "otherStatus": 0,
+              "uncompleted": 0,
+              "p95Ms": 5,
+              "successPercent": 100
+            },
+            "b": {
+              "targetRps": 100,
+              "windowStartUtcMs": 1797009788635,
+              "started": 3001,
+              "succeeded": 3001,
+              "dropped": 0,
+              "transportErrors": 0,
+              "status503": 0,
+              "otherStatus": 0,
+              "uncompleted": 0,
+              "p95Ms": 5,
+              "successPercent": 100
+            },
+            "c": {
+              "targetRps": 200,
+              "windowStartUtcMs": 1797009788635,
+              "started": 6001,
+              "succeeded": 6001,
+              "dropped": 0,
+              "transportErrors": 0,
+              "status503": 0,
+              "otherStatus": 0,
+              "uncompleted": 0,
+              "p95Ms": 16,
+              "successPercent": 100
+            }
+          },
+          "p95Ms": 14,
+          "successRps": 400.06666666666666,
+          "dropped": 0,
+          "passed": true,
+          "counts": {
+            "started": 12002,
+            "succeeded": 12002,
+            "dropped": 0,
+            "transportErrors": 0,
+            "status503": 0,
+            "otherStatus": 0,
+            "uncompleted": 0
+          },
+          "windowUtc": {
+            "begin": "2026-12-11T17:23:08.635000+00:00",
+            "end": "2026-12-11T17:23:38.635000+00:00"
+          },
+          "pools": {
+            "meta-pool": {
+              "maximum": 16,
+              "samples": 115,
+              "maxGapSeconds": 0.268111,
+              "meanActive": 2.6782608695652175,
+              "maxActive": 6,
+              "atCapacitySamples": 0,
+              "waitingSamples": 0,
+              "peakWaiting": 0
+            },
+            "shard-a-pool": {
+              "maximum": 4,
+              "samples": 115,
+              "maxGapSeconds": 0.268111,
+              "meanActive": 0.043478260869565216,
+              "maxActive": 1,
+              "atCapacitySamples": 0,
+              "waitingSamples": 0,
+              "peakWaiting": 0
+            },
+            "shard-b-pool": {
+              "maximum": 4,
+              "samples": 115,
+              "maxGapSeconds": 0.268111,
+              "meanActive": 0.06956521739130435,
+              "maxActive": 1,
+              "atCapacitySamples": 0,
+              "waitingSamples": 0,
+              "peakWaiting": 0
+            },
+            "shard-c-pool": {
+              "maximum": 8,
+              "samples": 115,
+              "maxGapSeconds": 0.268111,
+              "meanActive": 1.608695652173913,
+              "maxActive": 6,
+              "atCapacitySamples": 0,
+              "waitingSamples": 0,
+              "peakWaiting": 0
+            }
+          }
+        },
+        {
+          "rate": 500,
+          "groups": {
+            "a": {
+              "targetRps": 125,
+              "windowStartUtcMs": 1797009825635,
+              "started": 3751,
+              "succeeded": 3751,
+              "dropped": 0,
+              "transportErrors": 0,
+              "status503": 0,
+              "otherStatus": 0,
+              "uncompleted": 0,
+              "p95Ms": 5,
+              "successPercent": 100
+            },
+            "b": {
+              "targetRps": 125,
+              "windowStartUtcMs": 1797009825635,
+              "started": 3751,
+              "succeeded": 3751,
+              "dropped": 0,
+              "transportErrors": 0,
+              "status503": 0,
+              "otherStatus": 0,
+              "uncompleted": 0,
+              "p95Ms": 5,
+              "successPercent": 100
+            },
+            "c": {
+              "targetRps": 250,
+              "windowStartUtcMs": 1797009825635,
+              "started": 7500,
+              "succeeded": 7500,
+              "dropped": 0,
+              "transportErrors": 0,
+              "status503": 0,
+              "otherStatus": 0,
+              "uncompleted": 0,
+              "p95Ms": 16,
+              "successPercent": 100
+            }
+          },
+          "p95Ms": 14,
+          "successRps": 500.06666666666666,
+          "dropped": 0,
+          "passed": true,
+          "counts": {
+            "started": 15002,
+            "succeeded": 15002,
+            "dropped": 0,
+            "transportErrors": 0,
+            "status503": 0,
+            "otherStatus": 0,
+            "uncompleted": 0
+          },
+          "windowUtc": {
+            "begin": "2026-12-11T17:23:45.635000+00:00",
+            "end": "2026-12-11T17:24:15.635000+00:00"
+          },
+          "pools": {
+            "meta-pool": {
+              "maximum": 16,
+              "samples": 115,
+              "maxGapSeconds": 0.268074,
+              "meanActive": 3.3043478260869565,
+              "maxActive": 9,
+              "atCapacitySamples": 0,
+              "waitingSamples": 0,
+              "peakWaiting": 0
+            },
+            "shard-a-pool": {
+              "maximum": 4,
+              "samples": 115,
+              "maxGapSeconds": 0.268074,
+              "meanActive": 0.08695652173913043,
+              "maxActive": 1,
+              "atCapacitySamples": 0,
+              "waitingSamples": 0,
+              "peakWaiting": 0
+            },
+            "shard-b-pool": {
+              "maximum": 4,
+              "samples": 115,
+              "maxGapSeconds": 0.268074,
+              "meanActive": 0.11304347826086956,
+              "maxActive": 1,
+              "atCapacitySamples": 0,
+              "waitingSamples": 0,
+              "peakWaiting": 0
+            },
+            "shard-c-pool": {
+              "maximum": 8,
+              "samples": 115,
+              "maxGapSeconds": 0.268074,
+              "meanActive": 2.034782608695652,
+              "maxActive": 6,
+              "atCapacitySamples": 0,
+              "waitingSamples": 0,
+              "peakWaiting": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "leg": "04-local",
+      "orderSequence": 1,
+      "targets": {
+        "a": {
+          "user": 1,
+          "bucket": 3,
+          "rows": 40000,
+          "share": 0.25,
+          "vus": 64
+        },
+        "b": {
+          "user": 5,
+          "bucket": 13,
+          "rows": 40000,
+          "share": 0.25,
+          "vus": 64
+        },
+        "c": {
+          "user": 3,
+          "bucket": 5,
+          "rows": 5000000,
+          "share": 0.5,
+          "vus": 128
+        }
+      },
+      "warmupSeconds": 20,
+      "stages": [
+        {
+          "rate": 100,
+          "groups": {
+            "a": {
+              "targetRps": 25,
+              "windowStartUtcMs": 1797009887223,
+              "started": 751,
+              "succeeded": 751,
+              "dropped": 0,
+              "transportErrors": 0,
+              "status503": 0,
+              "otherStatus": 0,
+              "uncompleted": 0,
+              "p95Ms": 6,
+              "successPercent": 100
+            },
+            "b": {
+              "targetRps": 25,
+              "windowStartUtcMs": 1797009887223,
+              "started": 751,
+              "succeeded": 751,
+              "dropped": 0,
+              "transportErrors": 0,
+              "status503": 0,
+              "otherStatus": 0,
+              "uncompleted": 0,
+              "p95Ms": 6,
+              "successPercent": 100
+            },
+            "c": {
+              "targetRps": 50,
+              "windowStartUtcMs": 1797009887223,
+              "started": 1501,
+              "succeeded": 1501,
+              "dropped": 0,
+              "transportErrors": 0,
+              "status503": 0,
+              "otherStatus": 0,
+              "uncompleted": 0,
+              "p95Ms": 6,
+              "successPercent": 100
+            }
+          },
+          "p95Ms": 6,
+          "successRps": 100.1,
+          "dropped": 0,
+          "passed": true,
+          "counts": {
+            "started": 3003,
+            "succeeded": 3003,
+            "dropped": 0,
+            "transportErrors": 0,
+            "status503": 0,
+            "otherStatus": 0,
+            "uncompleted": 0
+          },
+          "windowUtc": {
+            "begin": "2026-12-11T17:24:47.223000+00:00",
+            "end": "2026-12-11T17:25:17.223000+00:00"
+          },
+          "pools": {
+            "meta-pool": {
+              "maximum": 16,
+              "samples": 119,
+              "maxGapSeconds": 0.258574,
+              "meanActive": 0.36134453781512604,
+              "maxActive": 3,
+              "atCapacitySamples": 0,
+              "waitingSamples": 0,
+              "peakWaiting": 0
+            },
+            "shard-a-pool": {
+              "maximum": 4,
+              "samples": 119,
+              "maxGapSeconds": 0.258574,
+              "meanActive": 0.01680672268907563,
+              "maxActive": 1,
+              "atCapacitySamples": 0,
+              "waitingSamples": 0,
+              "peakWaiting": 0
+            },
+            "shard-b-pool": {
+              "maximum": 4,
+              "samples": 119,
+              "maxGapSeconds": 0.258574,
+              "meanActive": 0.008403361344537815,
+              "maxActive": 1,
+              "atCapacitySamples": 0,
+              "waitingSamples": 0,
+              "peakWaiting": 0
+            },
+            "shard-c-pool": {
+              "maximum": 8,
+              "samples": 119,
+              "maxGapSeconds": 0.258574,
+              "meanActive": 0.05042016806722689,
+              "maxActive": 1,
+              "atCapacitySamples": 0,
+              "waitingSamples": 0,
+              "peakWaiting": 0
+            }
+          }
+        },
+        {
+          "rate": 200,
+          "groups": {
+            "a": {
+              "targetRps": 50,
+              "windowStartUtcMs": 1797009924223,
+              "started": 1500,
+              "succeeded": 1500,
+              "dropped": 0,
+              "transportErrors": 0,
+              "status503": 0,
+              "otherStatus": 0,
+              "uncompleted": 0,
+              "p95Ms": 5,
+              "successPercent": 100
+            },
+            "b": {
+              "targetRps": 50,
+              "windowStartUtcMs": 1797009924223,
+              "started": 1500,
+              "succeeded": 1500,
+              "dropped": 0,
+              "transportErrors": 0,
+              "status503": 0,
+              "otherStatus": 0,
+              "uncompleted": 0,
+              "p95Ms": 5,
+              "successPercent": 100
+            },
+            "c": {
+              "targetRps": 100,
+              "windowStartUtcMs": 1797009924223,
+              "started": 3001,
+              "succeeded": 3001,
+              "dropped": 0,
+              "transportErrors": 0,
+              "status503": 0,
+              "otherStatus": 0,
+              "uncompleted": 0,
+              "p95Ms": 5,
+              "successPercent": 100
+            }
+          },
+          "p95Ms": 5,
+          "successRps": 200.03333333333333,
+          "dropped": 0,
+          "passed": true,
+          "counts": {
+            "started": 6001,
+            "succeeded": 6001,
+            "dropped": 0,
+            "transportErrors": 0,
+            "status503": 0,
+            "otherStatus": 0,
+            "uncompleted": 0
+          },
+          "windowUtc": {
+            "begin": "2026-12-11T17:25:24.223000+00:00",
+            "end": "2026-12-11T17:25:54.223000+00:00"
+          },
+          "pools": {
+            "meta-pool": {
+              "maximum": 16,
+              "samples": 118,
+              "maxGapSeconds": 0.25515,
+              "meanActive": 0.4661016949152542,
+              "maxActive": 3,
+              "atCapacitySamples": 0,
+              "waitingSamples": 0,
+              "peakWaiting": 0
+            },
+            "shard-a-pool": {
+              "maximum": 4,
+              "samples": 118,
+              "maxGapSeconds": 0.25515,
+              "meanActive": 0.01694915254237288,
+              "maxActive": 1,
+              "atCapacitySamples": 0,
+              "waitingSamples": 0,
+              "peakWaiting": 0
+            },
+            "shard-b-pool": {
+              "maximum": 4,
+              "samples": 118,
+              "maxGapSeconds": 0.25515,
+              "meanActive": 0.025423728813559324,
+              "maxActive": 1,
+              "atCapacitySamples": 0,
+              "waitingSamples": 0,
+              "peakWaiting": 0
+            },
+            "shard-c-pool": {
+              "maximum": 8,
+              "samples": 118,
+              "maxGapSeconds": 0.25515,
+              "meanActive": 0.059322033898305086,
+              "maxActive": 1,
+              "atCapacitySamples": 0,
+              "waitingSamples": 0,
+              "peakWaiting": 0
+            }
+          }
+        },
+        {
+          "rate": 300,
+          "groups": {
+            "a": {
+              "targetRps": 75,
+              "windowStartUtcMs": 1797009961223,
+              "started": 2251,
+              "succeeded": 2251,
+              "dropped": 0,
+              "transportErrors": 0,
+              "status503": 0,
+              "otherStatus": 0,
+              "uncompleted": 0,
+              "p95Ms": 5,
+              "successPercent": 100
+            },
+            "b": {
+              "targetRps": 75,
+              "windowStartUtcMs": 1797009961223,
+              "started": 2251,
+              "succeeded": 2251,
+              "dropped": 0,
+              "transportErrors": 0,
+              "status503": 0,
+              "otherStatus": 0,
+              "uncompleted": 0,
+              "p95Ms": 5,
+              "successPercent": 100
+            },
+            "c": {
+              "targetRps": 150,
+              "windowStartUtcMs": 1797009961223,
+              "started": 4501,
+              "succeeded": 4501,
+              "dropped": 0,
+              "transportErrors": 0,
+              "status503": 0,
+              "otherStatus": 0,
+              "uncompleted": 0,
+              "p95Ms": 4,
+              "successPercent": 100
+            }
+          },
+          "p95Ms": 4,
+          "successRps": 300.1,
+          "dropped": 0,
+          "passed": true,
+          "counts": {
+            "started": 9003,
+            "succeeded": 9003,
+            "dropped": 0,
+            "transportErrors": 0,
+            "status503": 0,
+            "otherStatus": 0,
+            "uncompleted": 0
+          },
+          "windowUtc": {
+            "begin": "2026-12-11T17:26:01.223000+00:00",
+            "end": "2026-12-11T17:26:31.223000+00:00"
+          },
+          "pools": {
+            "meta-pool": {
+              "maximum": 16,
+              "samples": 119,
+              "maxGapSeconds": 0.255789,
+              "meanActive": 1.0168067226890756,
+              "maxActive": 3,
+              "atCapacitySamples": 0,
+              "waitingSamples": 0,
+              "peakWaiting": 0
+            },
+            "shard-a-pool": {
+              "maximum": 4,
+              "samples": 119,
+              "maxGapSeconds": 0.255789,
+              "meanActive": 0.1092436974789916,
+              "maxActive": 1,
+              "atCapacitySamples": 0,
+              "waitingSamples": 0,
+              "peakWaiting": 0
+            },
+            "shard-b-pool": {
+              "maximum": 4,
+              "samples": 119,
+              "maxGapSeconds": 0.255789,
+              "meanActive": 0.04201680672268908,
+              "maxActive": 1,
+              "atCapacitySamples": 0,
+              "waitingSamples": 0,
+              "peakWaiting": 0
+            },
+            "shard-c-pool": {
+              "maximum": 8,
+              "samples": 119,
+              "maxGapSeconds": 0.255789,
+              "meanActive": 0.10084033613445378,
+              "maxActive": 1,
+              "atCapacitySamples": 0,
+              "waitingSamples": 0,
+              "peakWaiting": 0
+            }
+          }
+        },
+        {
+          "rate": 400,
+          "groups": {
+            "a": {
+              "targetRps": 100,
+              "windowStartUtcMs": 1797009998223,
+              "started": 3001,
+              "succeeded": 3001,
+              "dropped": 0,
+              "transportErrors": 0,
+              "status503": 0,
+              "otherStatus": 0,
+              "uncompleted": 0,
+              "p95Ms": 5,
+              "successPercent": 100
+            },
+            "b": {
+              "targetRps": 100,
+              "windowStartUtcMs": 1797009998223,
+              "started": 3001,
+              "succeeded": 3001,
+              "dropped": 0,
+              "transportErrors": 0,
+              "status503": 0,
+              "otherStatus": 0,
+              "uncompleted": 0,
+              "p95Ms": 5,
+              "successPercent": 100
+            },
+            "c": {
+              "targetRps": 200,
+              "windowStartUtcMs": 1797009998223,
+              "started": 6001,
+              "succeeded": 6001,
+              "dropped": 0,
+              "transportErrors": 0,
+              "status503": 0,
+              "otherStatus": 0,
+              "uncompleted": 0,
+              "p95Ms": 5,
+              "successPercent": 100
+            }
+          },
+          "p95Ms": 5,
+          "successRps": 400.1,
+          "dropped": 0,
+          "passed": true,
+          "counts": {
+            "started": 12003,
+            "succeeded": 12003,
+            "dropped": 0,
+            "transportErrors": 0,
+            "status503": 0,
+            "otherStatus": 0,
+            "uncompleted": 0
+          },
+          "windowUtc": {
+            "begin": "2026-12-11T17:26:38.223000+00:00",
+            "end": "2026-12-11T17:27:08.223000+00:00"
+          },
+          "pools": {
+            "meta-pool": {
+              "maximum": 16,
+              "samples": 118,
+              "maxGapSeconds": 0.255653,
+              "meanActive": 1.152542372881356,
+              "maxActive": 10,
+              "atCapacitySamples": 0,
+              "waitingSamples": 1,
+              "peakWaiting": 7
+            },
+            "shard-a-pool": {
+              "maximum": 4,
+              "samples": 118,
+              "maxGapSeconds": 0.255653,
+              "meanActive": 0.06779661016949153,
+              "maxActive": 1,
+              "atCapacitySamples": 0,
+              "waitingSamples": 0,
+              "peakWaiting": 0
+            },
+            "shard-b-pool": {
+              "maximum": 4,
+              "samples": 118,
+              "maxGapSeconds": 0.255653,
+              "meanActive": 0.0847457627118644,
+              "maxActive": 1,
+              "atCapacitySamples": 0,
+              "waitingSamples": 0,
+              "peakWaiting": 0
+            },
+            "shard-c-pool": {
+              "maximum": 8,
+              "samples": 118,
+              "maxGapSeconds": 0.255653,
+              "meanActive": 0.1271186440677966,
+              "maxActive": 3,
+              "atCapacitySamples": 0,
+              "waitingSamples": 1,
+              "peakWaiting": 1
+            }
+          }
+        },
+        {
+          "rate": 500,
+          "groups": {
+            "a": {
+              "targetRps": 125,
+              "windowStartUtcMs": 1797010035223,
+              "started": 3751,
+              "succeeded": 3751,
+              "dropped": 0,
+              "transportErrors": 0,
+              "status503": 0,
+              "otherStatus": 0,
+              "uncompleted": 0,
+              "p95Ms": 5,
+              "successPercent": 100
+            },
+            "b": {
+              "targetRps": 125,
+              "windowStartUtcMs": 1797010035223,
+              "started": 3751,
+              "succeeded": 3751,
+              "dropped": 0,
+              "transportErrors": 0,
+              "status503": 0,
+              "otherStatus": 0,
+              "uncompleted": 0,
+              "p95Ms": 5,
+              "successPercent": 100
+            },
+            "c": {
+              "targetRps": 250,
+              "windowStartUtcMs": 1797010035223,
+              "started": 7501,
+              "succeeded": 7501,
+              "dropped": 0,
+              "transportErrors": 0,
+              "status503": 0,
+              "otherStatus": 0,
+              "uncompleted": 0,
+              "p95Ms": 5,
+              "successPercent": 100
+            }
+          },
+          "p95Ms": 5,
+          "successRps": 500.1,
+          "dropped": 0,
+          "passed": true,
+          "counts": {
+            "started": 15003,
+            "succeeded": 15003,
+            "dropped": 0,
+            "transportErrors": 0,
+            "status503": 0,
+            "otherStatus": 0,
+            "uncompleted": 0
+          },
+          "windowUtc": {
+            "begin": "2026-12-11T17:27:15.223000+00:00",
+            "end": "2026-12-11T17:27:45.223000+00:00"
+          },
+          "pools": {
+            "meta-pool": {
+              "maximum": 16,
+              "samples": 119,
+              "maxGapSeconds": 0.254575,
+              "meanActive": 1.361344537815126,
+              "maxActive": 12,
+              "atCapacitySamples": 0,
+              "waitingSamples": 1,
+              "peakWaiting": 2
+            },
+            "shard-a-pool": {
+              "maximum": 4,
+              "samples": 119,
+              "maxGapSeconds": 0.254575,
+              "meanActive": 0.06722689075630252,
+              "maxActive": 1,
+              "atCapacitySamples": 0,
+              "waitingSamples": 0,
+              "peakWaiting": 0
+            },
+            "shard-b-pool": {
+              "maximum": 4,
+              "samples": 119,
+              "maxGapSeconds": 0.254575,
+              "meanActive": 0.09243697478991597,
+              "maxActive": 1,
+              "atCapacitySamples": 0,
+              "waitingSamples": 0,
+              "peakWaiting": 0
+            },
+            "shard-c-pool": {
+              "maximum": 8,
+              "samples": 119,
+              "maxGapSeconds": 0.254575,
+              "meanActive": 0.16806722689075632,
+              "maxActive": 1,
+              "atCapacitySamples": 0,
+              "waitingSamples": 0,
+              "peakWaiting": 0
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1802 @@
+{
+  "coverage": {
+    "appPc": 16,
+    "remotePc": 0,
+    "remotePostgres": 16
+  },
+  "environment": {
+    "postgres": {
+      "metadata": "18.7 (Debian 18.7-1.pgdg13+5)",
+      "shard-a": "18.7 (Debian 18.7-1.pgdg13+5)",
+      "shard-b": "18.7 (Debian 18.7-1.pgdg13+5)",
+      "shard-c": "18.7 (Debian 18.7-1.pgdg13+5)",
+      "remote-c": "18.7 (Debian 18.7-1.pgdg13+5)"
+    },
+    "project": "shards-k6-c-placement-165f2acd",
+    "metaPool": 16,
+    "k6": "k6.exe v2.4.0 (commit/dd9395906d, go1.26.11, windows/amd64)",
+    "revision": "6411382b13b2e99cc3e8816413faa958e49a55f5",
+    "launchOrder": [
+      "local",
+      "remote",
+      "remote",
+      "local"
+    ]
+  },
+  "config": {
+    "origin": "http://127.0.0.1:18080",
+    "users": [
+      {
+        "userId": 1,
+        "bucketId": 3
+      },
+      {
+        "userId": 3,
+        "bucketId": 5
+      }
+    ],
+    "rates": [
+      500,
+      750
+    ],
+    "stageSeconds": 20,
+    "repetitions": 2,
+    "vusPerUser": 32,
+    "warmupSeconds": 5,
+    "warmupRate": 100,
+    "graceSeconds": 6,
+    "requestTimeout": "5s",
+    "p95LimitMs": 50,
+    "minSuccessPercent": 99
+  },
+  "snapshot": {
+    "buckets": [
+      {
+        "bucketId": 3,
+        "owner": "shardA",
+        "version": 1
+      },
+      {
+        "bucketId": 5,
+        "owner": "shardC",
+        "version": 1
+      }
+    ],
+    "orders": [
+      {
+        "count": 6,
+        "sha256": "8d1a98b5b424af06a311c98520a632de1f04d098b00e57f7976f15cc326b87e9",
+        "userId": 1
+      },
+      {
+        "count": 3,
+        "sha256": "15a45dffc31286bce81b362fb4ee6c53b558224b4806d00c8db3d5a9c5feda3b",
+        "userId": 3
+      }
+    ]
+  },
+  "summary": [
+    {
+      "targetRps": 500,
+      "placement": "local",
+      "medianCombinedP95Ms": 72.5,
+      "remotePostgres": {
+        "coveredRounds": 4,
+        "commits": 31.788013956538634,
+        "blocksRead": 0.0,
+        "blocksHit": 4534.206690611318
+      },
+      "rounds": 4,
+      "passedRounds": 1,
+      "medianSuccessRps": 496.325,
+      "aggregateSuccessPercent": 99.39009148627706,
+      "minUserSuccessPercent": 99.03999999999999,
+      "droppedRequests": 244,
+      "httpAndTransportErrors": 0,
+      "byUser": {
+        "1": {
+          "maxP95Ms": 103,
+          "medianP95Ms": 73.0,
+          "successPercent": 99.40508923661451
+        },
+        "3": {
+          "maxP95Ms": 105,
+          "medianP95Ms": 72.5,
+          "successPercent": 99.37509373593961
+        }
+      },
+      "appPc": {
+        "coveredRounds": 4,
+        "host": {
+          "cpuPercent": 91.46714944666812,
+          "memoryMiB": 24390.919782067038,
+          "diskBusyPercent": 3.7977086023279893,
+          "diskReadMiBps": 0.49803159427662663,
+          "diskWriteMiBps": 1.8206353544057117
+        },
+        "containers": {
+          "meta-db": {
+            "cpuSecondsPerRound": 7.174985993068077,
+            "cpuSecondsPer1000Success": 0.6840517192612388,
+            "memoryMiB": 85.03747439748288,
+            "diskReadKiB": 0.0,
+            "diskWriteKiB": 28.0,
+            "ioSampleSeconds": 65.26694679260254
+          },
+          "shard-a": {
+            "cpuSecondsPerRound": 2.508232471419182,
+            "cpuSecondsPer1000Success": 0.23699874357308034,
+            "memoryMiB": 71.06897866839917,
+            "diskReadKiB": 0.0,
+            "diskWriteKiB": 28.0,
+            "ioSampleSeconds": 64.70420813560486
+          },
+          "shard-b": {
+            "cpuSecondsPerRound": 1.1717473319370844,
+            "cpuSecondsPer1000Success": 0.1134346049961293,
+            "memoryMiB": 62.08637872026458,
+            "diskReadKiB": 0.0,
+            "diskWriteKiB": 28.0,
+            "ioSampleSeconds": 69.06369185447693
+          },
+          "shard-c": {
+            "cpuSecondsPerRound": 2.481743333383588,
+            "cpuSecondsPer1000Success": 0.2351903749533551,
+            "memoryMiB": 54.55047242028154,
+            "diskReadKiB": 0.0,
+            "diskWriteKiB": 28.0,
+            "ioSampleSeconds": 68.31631112098694,
+            "cpuSecondsPer1000User3Success": 0.470451740059126
+          }
+        }
+      },
+      "remotePc": {
+        "coveredRounds": 0
+      }
+    },
+    {
+      "targetRps": 500,
+      "placement": "remote",
+      "medianCombinedP95Ms": 270.5,
+      "remotePostgres": {
+        "coveredRounds": 4,
+        "commits": 3558.358143678837,
+        "blocksRead": 0.0,
+        "blocksHit": 11634.985492899315
+      },
+      "rounds": 4,
+      "passedRounds": 0,
+      "medianSuccessRps": 409.5,
+      "aggregateSuccessPercent": 80.44689944762429,
+      "minUserSuccessPercent": 58.46,
+      "droppedRequests": 7823,
+      "httpAndTransportErrors": 0,
+      "byUser": {
+        "1": {
+          "maxP95Ms": 267,
+          "medianP95Ms": 218.4749999999999,
+          "successPercent": 86.96760647870425
+        },
+        "3": {
+          "maxP95Ms": 463,
+          "medianP95Ms": 308.5,
+          "successPercent": 73.9265183704074
+        }
+      },
+      "appPc": {
+        "coveredRounds": 4,
+        "host": {
+          "cpuPercent": 93.0505264370852,
+          "memoryMiB": 24751.376689937017,
+          "diskBusyPercent": 10.227932822881748,
+          "diskReadMiBps": 2.561989543236499,
+          "diskWriteMiBps": 10.72484628560324
+        },
+        "containers": {
+          "meta-db": {
+            "cpuSecondsPerRound": 5.194871987416494,
+            "cpuSecondsPer1000Success": 0.6502575077382882,
+            "memoryMiB": 86.27048291425336,
+            "diskReadKiB": 0.0,
+            "diskWriteKiB": 0.0,
+            "ioSampleSeconds": 64.11142992973328
+          },
+          "shard-a": {
+            "cpuSecondsPerRound": 2.1179672567920864,
+            "cpuSecondsPer1000Success": 0.25736327678508164,
+            "memoryMiB": 71.7873588207801,
+            "diskReadKiB": 0.0,
+            "diskWriteKiB": 0.0,
+            "ioSampleSeconds": 64.3281762599945
+          },
+          "shard-b": {
+            "cpuSecondsPerRound": 1.1733595333244722,
+            "cpuSecondsPer1000Success": 0.14586148127247361,
+            "memoryMiB": 62.59138529475226,
+            "diskReadKiB": 0.0,
+            "diskWriteKiB": 0.0,
+            "ioSampleSeconds": 64.01682114601135
+          },
+          "shard-c": {
+            "cpuSecondsPerRound": 1.1730811022625627,
+            "cpuSecondsPer1000Success": 0.1449161717575876,
+            "memoryMiB": 48.61252663014743,
+            "diskReadKiB": 0.0,
+            "diskWriteKiB": 0.0,
+            "ioSampleSeconds": 63.334402084350586,
+            "cpuSecondsPer1000User3Success": 0.3153879169781401
+          }
+        }
+      },
+      "remotePc": {
+        "coveredRounds": 0
+      }
+    },
+    {
+      "targetRps": 750,
+      "placement": "local",
+      "medianCombinedP95Ms": 79.5,
+      "remotePostgres": {
+        "coveredRounds": 4,
+        "commits": 32.41084532364039,
+        "blocksRead": 0.0,
+        "blocksHit": 4592.121898471378
+      },
+      "rounds": 4,
+      "passedRounds": 1,
+      "medianSuccessRps": 732.05,
+      "aggregateSuccessPercent": 97.08034062692685,
+      "minUserSuccessPercent": 93.18666666666667,
+      "droppedRequests": 1751,
+      "httpAndTransportErrors": 0,
+      "byUser": {
+        "1": {
+          "maxP95Ms": 122,
+          "medianP95Ms": 79.47499999999945,
+          "successPercent": 97.08705505932542
+        },
+        "3": {
+          "maxP95Ms": 122,
+          "medianP95Ms": 78.875,
+          "successPercent": 97.07362597073626
+        }
+      },
+      "appPc": {
+        "coveredRounds": 4,
+        "host": {
+          "cpuPercent": 90.95175333908671,
+          "memoryMiB": 24561.404742193045,
+          "diskBusyPercent": 6.488723510288524,
+          "diskReadMiBps": 0.5850138319637588,
+          "diskWriteMiBps": 4.1311177526374765
+        },
+        "containers": {
+          "meta-db": {
+            "cpuSecondsPerRound": 8.538668753457749,
+            "cpuSecondsPer1000Success": 0.5877685076556308,
+            "memoryMiB": 85.24277068501507,
+            "diskReadKiB": 0.0,
+            "diskWriteKiB": 160.0,
+            "ioSampleSeconds": 61.044196128845215
+          },
+          "shard-a": {
+            "cpuSecondsPerRound": 2.838496850023084,
+            "cpuSecondsPer1000Success": 0.18928406606635578,
+            "memoryMiB": 70.95826257834602,
+            "diskReadKiB": 0.0,
+            "diskWriteKiB": 0.0,
+            "ioSampleSeconds": 60.74795722961426
+          },
+          "shard-b": {
+            "cpuSecondsPerRound": 1.2136184290554919,
+            "cpuSecondsPer1000Success": 0.08100232322328947,
+            "memoryMiB": 62.331688931567896,
+            "diskReadKiB": 0.0,
+            "diskWriteKiB": 0.0,
+            "ioSampleSeconds": 61.43196368217468
+          },
+          "shard-c": {
+            "cpuSecondsPerRound": 2.8692757618992744,
+            "cpuSecondsPer1000Success": 0.19119588518346756,
+            "memoryMiB": 53.88281922945441,
+            "diskReadKiB": 0.0,
+            "diskWriteKiB": 160.0,
+            "ioSampleSeconds": 65.73270511627197,
+            "cpuSecondsPer1000User3Success": 0.38242459369486365
+          }
+        }
+      },
+      "remotePc": {
+        "coveredRounds": 0
+      }
+    },
+    {
+      "targetRps": 750,
+      "placement": "remote",
+      "medianCombinedP95Ms": 308.5,
+      "remotePostgres": {
+        "coveredRounds": 4,
+        "commits": 3197.438207468469,
+        "blocksRead": 0.0,
+        "blocksHit": 10816.410376824904
+      },
+      "rounds": 4,
+      "passedRounds": 0,
+      "medianSuccessRps": 404.525,
+      "aggregateSuccessPercent": 56.43863011415716,
+      "minUserSuccessPercent": 33.702173043594186,
+      "droppedRequests": 26139,
+      "httpAndTransportErrors": 0,
+      "byUser": {
+        "1": {
+          "maxP95Ms": 336.64999999999964,
+          "medianP95Ms": 210.0,
+          "successPercent": 65.80675265806752
+        },
+        "3": {
+          "maxP95Ms": 619.6000000000004,
+          "medianP95Ms": 345.0,
+          "successPercent": 47.07019532031198
+        }
+      },
+      "appPc": {
+        "coveredRounds": 4,
+        "host": {
+          "cpuPercent": 77.5978201107676,
+          "memoryMiB": 24477.43408915885,
+          "diskBusyPercent": 4.81994131211764,
+          "diskReadMiBps": 4.6503799139989335,
+          "diskWriteMiBps": 3.050622871013207
+        },
+        "containers": {
+          "meta-db": {
+            "cpuSecondsPerRound": 5.124011944636358,
+            "cpuSecondsPer1000Success": 0.6281553513212114,
+            "memoryMiB": 86.15941195886532,
+            "diskReadKiB": 0.0,
+            "diskWriteKiB": 16852.0,
+            "ioSampleSeconds": 65.48496603965759
+          },
+          "shard-a": {
+            "cpuSecondsPerRound": 1.9423182373595047,
+            "cpuSecondsPer1000Success": 0.23837312094418048,
+            "memoryMiB": 71.86566576909226,
+            "diskReadKiB": 0.0,
+            "diskWriteKiB": 16832.0,
+            "ioSampleSeconds": 67.20684695243835
+          },
+          "shard-b": {
+            "cpuSecondsPerRound": 0.9453909744354076,
+            "cpuSecondsPer1000Success": 0.11633455492768258,
+            "memoryMiB": 62.685951209284866,
+            "diskReadKiB": 0.0,
+            "diskWriteKiB": 16784.0,
+            "ioSampleSeconds": 67.7008798122406
+          },
+          "shard-c": {
+            "cpuSecondsPerRound": 0.970847475847588,
+            "cpuSecondsPer1000Success": 0.11838715159869202,
+            "memoryMiB": 48.627990487071344,
+            "diskReadKiB": 0.0,
+            "diskWriteKiB": 16832.0,
+            "ioSampleSeconds": 64.48117518424988,
+            "cpuSecondsPer1000User3Success": 0.2839044948336853
+          }
+        }
+      },
+      "remotePc": {
+        "coveredRounds": 0
+      }
+    }
+  ],
+  "rounds": [
+    {
+      "resultFile": "01-local.json",
+      "placement": "local",
+      "rate": 500,
+      "repetition": 1,
+      "startUtc": "2026-12-11T15:26:34.491000+00:00",
+      "endUtc": "2026-12-11T15:26:54.491000+00:00",
+      "passed": false,
+      "successfulRps": 495.65,
+      "p95Ms": 60,
+      "users": [
+        {
+          "userId": 1,
+          "p95Ms": 61,
+          "successPercent": 99.16016796640672,
+          "scheduled": 5001,
+          "successful": 4959,
+          "dropped": 42,
+          "otherUncompleted": 0,
+          "errors": 0
+        },
+        {
+          "userId": 3,
+          "p95Ms": 60,
+          "successPercent": 99.06018796240753,
+          "scheduled": 5001,
+          "successful": 4954,
+          "dropped": 47,
+          "otherUncompleted": 0,
+          "errors": 0
+        }
+      ],
+      "appPc": {
+        "file": "app-pc.csv",
+        "host": {
+          "cpuPercent": 96.63522181093232,
+          "memoryMiB": 24098.297508714822,
+          "diskBusyPercent": 10.212515486926774,
+          "diskReadMiBps": 4.790273103459595,
+          "diskWriteMiBps": 2.717520986227441
+        },
+        "hostMaxSampleGapSeconds": 4.713381052017212,
+        "containers": {
+          "meta-db": {
+            "cpuSeconds": 7.888386991692726,
+            "memoryMiB": 84.27058408412304,
+            "samples": 5,
+            "ioSampleSeconds": 17.691861867904663,
+            "maxSampleGapSeconds": 4.698121070861816,
+            "diskReadBytes": 0,
+            "diskWriteBytes": 0
+          },
+          "shard-a": {
+            "cpuSeconds": 2.5911896476462912,
+            "memoryMiB": 70.8803226117136,
+            "samples": 5,
+            "ioSampleSeconds": 17.453235149383545,
+            "maxSampleGapSeconds": 4.586585998535156,
+            "diskReadBytes": 0,
+            "diskWriteBytes": 0
+          },
+          "shard-b": {
+            "cpuSeconds": 1.2248004869609668,
+            "memoryMiB": 61.72105363195534,
+            "samples": 5,
+            "ioSampleSeconds": 17.368278980255127,
+            "maxSampleGapSeconds": 4.612881183624268,
+            "diskReadBytes": 0,
+            "diskWriteBytes": 0
+          },
+          "shard-c": {
+            "cpuSeconds": 2.5345154540789725,
+            "memoryMiB": 53.07514651663721,
+            "samples": 5,
+            "ioSampleSeconds": 16.82027506828308,
+            "maxSampleGapSeconds": 5.0289928913116455,
+            "diskReadBytes": 0,
+            "diskWriteBytes": 0
+          }
+        }
+      },
+      "remotePc": null,
+      "remotePostgres": {
+        "commits": 30.327576988202054,
+        "blocksRead": 0.0,
+        "blocksHit": 4430.861526521854
+      }
+    },
+    {
+      "resultFile": "01-local.json",
+      "placement": "local",
+      "rate": 500,
+      "repetition": 2,
+      "startUtc": "2026-12-11T15:27:01.491000+00:00",
+      "endUtc": "2026-12-11T15:27:21.491000+00:00",
+      "passed": true,
+      "successfulRps": 500.1,
+      "p95Ms": 18,
+      "users": [
+        {
+          "userId": 1,
+          "p95Ms": 18,
+          "successPercent": 100,
+          "scheduled": 5001,
+          "successful": 5001,
+          "dropped": 0,
+          "otherUncompleted": 0,
+          "errors": 0
+        },
+        {
+          "userId": 3,
+          "p95Ms": 18,
+          "successPercent": 100,
+          "scheduled": 5001,
+          "successful": 5001,
+          "dropped": 0,
+          "otherUncompleted": 0,
+          "errors": 0
+        }
+      ],
+      "appPc": {
+        "file": "app-pc.csv",
+        "host": {
+          "cpuPercent": 60.80667139273798,
+          "memoryMiB": 24111.294538387403,
+          "diskBusyPercent": 3.981784997139048,
+          "diskReadMiBps": 0.6983024696151293,
+          "diskWriteMiBps": 0.9237497225839826
+        },
+        "hostMaxSampleGapSeconds": 5.222123146057129,
+        "containers": {
+          "meta-db": {
+            "cpuSeconds": 4.960905483436495,
+            "memoryMiB": 85.80436471084272,
+            "samples": 5,
+            "ioSampleSeconds": 15.873183965682983,
+            "maxSampleGapSeconds": 5.214207887649536,
+            "diskReadBytes": 0,
+            "diskWriteBytes": 28672
+          },
+          "shard-a": {
+            "cpuSeconds": 1.7767317346596414,
+            "memoryMiB": 71.25763472508474,
+            "samples": 5,
+            "ioSampleSeconds": 15.801573991775513,
+            "maxSampleGapSeconds": 5.169090032577515,
+            "diskReadBytes": 0,
+            "diskWriteBytes": 28672
+          },
+          "shard-b": {
+            "cpuSeconds": 0.8899066808482905,
+            "memoryMiB": 62.451703808573804,
+            "samples": 5,
+            "ioSampleSeconds": 15.737728834152222,
+            "maxSampleGapSeconds": 5.144140958786011,
+            "diskReadBytes": 0,
+            "diskWriteBytes": 28672
+          },
+          "shard-c": {
+            "cpuSeconds": 1.8523948190408461,
+            "memoryMiB": 54.550762240296265,
+            "samples": 5,
+            "ioSampleSeconds": 15.63568902015686,
+            "maxSampleGapSeconds": 5.093707084655762,
+            "diskReadBytes": 0,
+            "diskWriteBytes": 28672
+          }
+        }
+      },
+      "remotePc": null,
+      "remotePostgres": {
+        "commits": 30.760280883550877,
+        "blocksRead": 0.0,
+        "blocksHit": 4477.5809960966
+      }
+    },
+    {
+      "resultFile": "01-local.json",
+      "placement": "local",
+      "rate": 750,
+      "repetition": 1,
+      "startUtc": "2026-12-11T15:27:28.491000+00:00",
+      "endUtc": "2026-12-11T15:27:48.491000+00:00",
+      "passed": true,
+      "successfulRps": 749.5,
+      "p95Ms": 15,
+      "users": [
+        {
+          "userId": 1,
+          "p95Ms": 15,
+          "successPercent": 99.89334755365952,
+          "scheduled": 7501,
+          "successful": 7493,
+          "dropped": 8,
+          "otherUncompleted": 0,
+          "errors": 0
+        },
+        {
+          "userId": 3,
+          "p95Ms": 15,
+          "successPercent": 99.94667377682975,
+          "scheduled": 7501,
+          "successful": 7497,
+          "dropped": 4,
+          "otherUncompleted": 0,
+          "errors": 0
+        }
+      ],
+      "appPc": {
+        "file": "app-pc.csv",
+        "host": {
+          "cpuPercent": 75.06777890568178,
+          "memoryMiB": 24223.732074354222,
+          "diskBusyPercent": 2.5549506475228663,
+          "diskReadMiBps": 0.34444007090919154,
+          "diskWriteMiBps": 0.04128357621760527
+        },
+        "hostMaxSampleGapSeconds": 4.165381908416748,
+        "containers": {
+          "meta-db": {
+            "cpuSeconds": 6.75742142798271,
+            "memoryMiB": 85.0034126943506,
+            "samples": 6,
+            "ioSampleSeconds": 19.142154932022095,
+            "maxSampleGapSeconds": 4.125741004943848,
+            "diskReadBytes": 0,
+            "diskWriteBytes": 0
+          },
+          "shard-a": {
+            "cpuSeconds": 2.154934887686487,
+            "memoryMiB": 70.7636740053019,
+            "samples": 6,
+            "ioSampleSeconds": 19.116825103759766,
+            "maxSampleGapSeconds": 4.16318678855896,
+            "diskReadBytes": 0,
+            "diskWriteBytes": 0
+          },
+          "shard-b": {
+            "cpuSeconds": 0.9258650850381978,
+            "memoryMiB": 62.50260879363977,
+            "samples": 5,
+            "ioSampleSeconds": 15.09781789779663,
+            "maxSampleGapSeconds": 4.184144020080566,
+            "diskReadBytes": 0,
+            "diskWriteBytes": 0
+          },
+          "shard-c": {
+            "cpuSeconds": 2.182778830848454,
+            "memoryMiB": 53.36497657418878,
+            "samples": 5,
+            "ioSampleSeconds": 15.101532936096191,
+            "maxSampleGapSeconds": 4.183306932449341,
+            "diskReadBytes": 0,
+            "diskWriteBytes": 0
+          }
+        }
+      },
+      "remotePc": null,
+      "remotePostgres": {
+        "commits": 31.947059851692757,
+        "blocksRead": 0.0,
+        "blocksHit": 4605.335768030491
+      }
+    },
+    {
+      "resultFile": "01-local.json",
+      "placement": "local",
+      "rate": 750,
+      "repetition": 2,
+      "startUtc": "2026-12-11T15:27:55.491000+00:00",
+      "endUtc": "2026-12-11T15:28:15.491000+00:00",
+      "passed": false,
+      "successfulRps": 742.7,
+      "p95Ms": 62,
+      "users": [
+        {
+          "userId": 1,
+          "p95Ms": 61.649999999999636,
+          "successPercent": 99.03999999999999,
+          "scheduled": 7500,
+          "successful": 7428,
+          "dropped": 72,
+          "otherUncompleted": 0,
+          "errors": 0
+        },
+        {
+          "userId": 3,
+          "p95Ms": 61.75,
+          "successPercent": 99.00013331555793,
+          "scheduled": 7501,
+          "successful": 7426,
+          "dropped": 75,
+          "otherUncompleted": 0,
+          "errors": 0
+        }
+      ],
+      "appPc": {
+        "file": "app-pc.csv",
+        "host": {
+          "cpuPercent": 91.26960128023048,
+          "memoryMiB": 24341.03371648459,
+          "diskBusyPercent": 9.413604424836134,
+          "diskReadMiBps": 0.4345837768270572,
+          "diskWriteMiBps": 16.583245845241112
+        },
+        "hostMaxSampleGapSeconds": 4.567344903945923,
+        "containers": {
+          "meta-db": {
+            "cpuSeconds": 10.405695478580565,
+            "memoryMiB": 83.7905617758095,
+            "samples": 4,
+            "ioSampleSeconds": 12.871652126312256,
+            "maxSampleGapSeconds": 4.578622102737427,
+            "diskReadBytes": 0,
+            "diskWriteBytes": 163840
+          },
+          "shard-a": {
+            "cpuSeconds": 3.194814680962901,
+            "memoryMiB": 69.3487416822845,
+            "samples": 4,
+            "ioSampleSeconds": 12.852832078933716,
+            "maxSampleGapSeconds": 4.739636182785034,
+            "diskReadBytes": 0,
+            "diskWriteBytes": 0
+          },
+          "shard-b": {
+            "cpuSeconds": 1.2297966240545897,
+            "memoryMiB": 61.71549581741029,
+            "samples": 4,
+            "ioSampleSeconds": 12.964651823043823,
+            "maxSampleGapSeconds": 4.691606044769287,
+            "diskReadBytes": 0,
+            "diskWriteBytes": 0
+          },
+          "shard-c": {
+            "cpuSeconds": 3.216785936715901,
+            "memoryMiB": 52.99563623712514,
+            "samples": 5,
+            "ioSampleSeconds": 17.30784797668457,
+            "maxSampleGapSeconds": 4.663622140884399,
+            "diskReadBytes": 0,
+            "diskWriteBytes": 163840
+          }
+        }
+      },
+      "remotePc": null,
+      "remotePostgres": {
+        "commits": 32.34738941580872,
+        "blocksRead": 0.0,
+        "blocksHit": 4571.127179393545
+      }
+    },
+    {
+      "resultFile": "02-remote.json",
+      "placement": "remote",
+      "rate": 500,
+      "repetition": 1,
+      "startUtc": "2026-12-11T15:28:37.109000+00:00",
+      "endUtc": "2026-12-11T15:28:57.109000+00:00",
+      "passed": false,
+      "successfulRps": 431.95,
+      "p95Ms": 227,
+      "users": [
+        {
+          "userId": 1,
+          "p95Ms": 210.94999999999982,
+          "successPercent": 89.98600839496302,
+          "scheduled": 5003,
+          "successful": 4502,
+          "dropped": 501,
+          "otherUncompleted": 0,
+          "errors": 0
+        },
+        {
+          "userId": 3,
+          "p95Ms": 281,
+          "successPercent": 82.67386091127098,
+          "scheduled": 5004,
+          "successful": 4137,
+          "dropped": 867,
+          "otherUncompleted": 0,
+          "errors": 0
+        }
+      ],
+      "appPc": {
+        "file": "app-pc.csv",
+        "host": {
+          "cpuPercent": 99.27056271281172,
+          "memoryMiB": 24210.9651169498,
+          "diskBusyPercent": 37.43417583250964,
+          "diskReadMiBps": 3.014314632474245,
+          "diskWriteMiBps": 7.921761444943073
+        },
+        "hostMaxSampleGapSeconds": 5.708245038986206,
+        "containers": {
+          "meta-db": {
+            "cpuSeconds": 5.547898578791326,
+            "memoryMiB": 85.76007459239086,
+            "samples": 4,
+            "ioSampleSeconds": 15.764322996139526,
+            "maxSampleGapSeconds": 5.769335985183716,
+            "diskReadBytes": 0,
+            "diskWriteBytes": 0
+          },
+          "shard-a": {
+            "cpuSeconds": 2.180025763266471,
+            "memoryMiB": 71.3880366906408,
+            "samples": 4,
+            "ioSampleSeconds": 16.07182002067566,
+            "maxSampleGapSeconds": 5.867120027542114,
+            "diskReadBytes": 0,
+            "diskWriteBytes": 0
+          },
+          "shard-b": {
+            "cpuSeconds": 1.2717843883714899,
+            "memoryMiB": 62.67837593390632,
+            "samples": 4,
+            "ioSampleSeconds": 15.906377077102661,
+            "maxSampleGapSeconds": 5.550991058349609,
+            "diskReadBytes": 0,
+            "diskWriteBytes": 0
+          },
+          "shard-c": {
+            "cpuSeconds": 1.317677196442773,
+            "memoryMiB": 48.65793094900195,
+            "samples": 4,
+            "ioSampleSeconds": 15.31994104385376,
+            "maxSampleGapSeconds": 5.30843186378479,
+            "diskReadBytes": 0,
+            "diskWriteBytes": 0
+          }
+        }
+      },
+      "remotePc": null,
+      "remotePostgres": {
+        "commits": 3935.549435809109,
+        "blocksRead": 0.0,
+        "blocksHit": 12326.117668794934
+      }
+    },
+    {
+      "resultFile": "02-remote.json",
+      "placement": "remote",
+      "rate": 500,
+      "repetition": 2,
+      "startUtc": "2026-12-11T15:29:04.108000+00:00",
+      "endUtc": "2026-12-11T15:29:24.108000+00:00",
+      "passed": false,
+      "successfulRps": 348.25,
+      "p95Ms": 314,
+      "users": [
+        {
+          "userId": 1,
+          "p95Ms": 226,
+          "successPercent": 80.84,
+          "scheduled": 5000,
+          "successful": 4042,
+          "dropped": 958,
+          "otherUncompleted": 0,
+          "errors": 0
+        },
+        {
+          "userId": 3,
+          "p95Ms": 336,
+          "successPercent": 58.46,
+          "scheduled": 5000,
+          "successful": 2923,
+          "dropped": 2077,
+          "otherUncompleted": 0,
+          "errors": 0
+        }
+      ],
+      "appPc": {
+        "file": "app-pc.csv",
+        "host": {
+          "cpuPercent": 97.61795703229505,
+          "memoryMiB": 24603.748246077957,
+          "diskBusyPercent": 12.4116441436445,
+          "diskReadMiBps": 3.9041740764606145,
+          "diskWriteMiBps": 4.185231787151306
+        },
+        "hostMaxSampleGapSeconds": 5.081407070159912,
+        "containers": {
+          "meta-db": {
+            "cpuSeconds": 4.6405594922563935,
+            "memoryMiB": 85.3114350274157,
+            "samples": 4,
+            "ioSampleSeconds": 14.122071027755737,
+            "maxSampleGapSeconds": 5.048425912857056,
+            "diskReadBytes": 0,
+            "diskWriteBytes": 0
+          },
+          "shard-a": {
+            "cpuSeconds": 2.09269439362361,
+            "memoryMiB": 71.53930842926653,
+            "samples": 4,
+            "ioSampleSeconds": 14.208822965621948,
+            "maxSampleGapSeconds": 4.969208002090454,
+            "diskReadBytes": 0,
+            "diskWriteBytes": 0
+          },
+          "shard-b": {
+            "cpuSeconds": 1.3674579760256211,
+            "memoryMiB": 62.504394655598205,
+            "samples": 4,
+            "ioSampleSeconds": 14.356711149215698,
+            "maxSampleGapSeconds": 5.00534200668335,
+            "diskReadBytes": 0,
+            "diskWriteBytes": 0
+          },
+          "shard-c": {
+            "cpuSeconds": 1.284632441320209,
+            "memoryMiB": 48.56712231129291,
+            "samples": 4,
+            "ioSampleSeconds": 14.318562984466553,
+            "maxSampleGapSeconds": 4.951120138168335,
+            "diskReadBytes": 0,
+            "diskWriteBytes": 0
+          }
+        }
+      },
+      "remotePc": null,
+      "remotePostgres": {
+        "commits": 2791.9421946484363,
+        "blocksRead": 0.0,
+        "blocksHit": 10044.421586662065
+      }
+    },
+    {
+      "resultFile": "02-remote.json",
+      "placement": "remote",
+      "rate": 750,
+      "repetition": 1,
+      "startUtc": "2026-12-11T15:29:31.109000+00:00",
+      "endUtc": "2026-12-11T15:29:51.109000+00:00",
+      "passed": false,
+      "successfulRps": 349.25,
+      "p95Ms": 320,
+      "users": [
+        {
+          "userId": 1,
+          "p95Ms": 208,
+          "successPercent": 58.765497933608856,
+          "scheduled": 7501,
+          "successful": 4408,
+          "dropped": 3093,
+          "otherUncompleted": 0,
+          "errors": 0
+        },
+        {
+          "userId": 3,
+          "p95Ms": 354,
+          "successPercent": 34.36,
+          "scheduled": 7500,
+          "successful": 2577,
+          "dropped": 4923,
+          "otherUncompleted": 0,
+          "errors": 0
+        }
+      ],
+      "appPc": {
+        "file": "app-pc.csv",
+        "host": {
+          "cpuPercent": 66.02015356411194,
+          "memoryMiB": 24084.237814677927,
+          "diskBusyPercent": 4.095884423242343,
+          "diskReadMiBps": 0.14919594120375232,
+          "diskWriteMiBps": 9.433476237760228
+        },
+        "hostMaxSampleGapSeconds": 3.9886600971221924,
+        "containers": {
+          "meta-db": {
+            "cpuSeconds": 3.5838657984415576,
+            "memoryMiB": 85.75521360850738,
+            "samples": 6,
+            "ioSampleSeconds": 18.736494064331055,
+            "maxSampleGapSeconds": 4.000718832015991,
+            "diskReadBytes": 0,
+            "diskWriteBytes": 0
+          },
+          "shard-a": {
+            "cpuSeconds": 1.5831334292081678,
+            "memoryMiB": 71.5379317863686,
+            "samples": 5,
+            "ioSampleSeconds": 15.70431399345398,
+            "maxSampleGapSeconds": 3.9583449363708496,
+            "diskReadBytes": 0,
+            "diskWriteBytes": 0
+          },
+          "shard-b": {
+            "cpuSeconds": 0.7982930336098288,
+            "memoryMiB": 62.72074746209781,
+            "samples": 5,
+            "ioSampleSeconds": 15.684606790542603,
+            "maxSampleGapSeconds": 3.953376054763794,
+            "diskReadBytes": 0,
+            "diskWriteBytes": 0
+          },
+          "shard-c": {
+            "cpuSeconds": 0.8253178274743895,
+            "memoryMiB": 48.74723913315523,
+            "samples": 5,
+            "ioSampleSeconds": 15.633254051208496,
+            "maxSampleGapSeconds": 3.949773073196411,
+            "diskReadBytes": 0,
+            "diskWriteBytes": 0
+          }
+        }
+      },
+      "remotePc": null,
+      "remotePostgres": {
+        "commits": 2504.325068410166,
+        "blocksRead": 0.0,
+        "blocksHit": 9475.364224952646
+      }
+    },
+    {
+      "resultFile": "02-remote.json",
+      "placement": "remote",
+      "rate": 750,
+      "repetition": 2,
+      "startUtc": "2026-12-11T15:29:58.109000+00:00",
+      "endUtc": "2026-12-11T15:30:18.109000+00:00",
+      "passed": false,
+      "successfulRps": 329.8,
+      "p95Ms": 482.25,
+      "users": [
+        {
+          "userId": 1,
+          "p95Ms": 336.64999999999964,
+          "successPercent": 54.24,
+          "scheduled": 7500,
+          "successful": 4068,
+          "dropped": 3432,
+          "otherUncompleted": 0,
+          "errors": 0
+        },
+        {
+          "userId": 3,
+          "p95Ms": 619.6000000000004,
+          "successPercent": 33.702173043594186,
+          "scheduled": 7501,
+          "successful": 2528,
+          "dropped": 4973,
+          "otherUncompleted": 0,
+          "errors": 0
+        }
+      ],
+      "appPc": {
+        "file": "app-pc.csv",
+        "host": {
+          "cpuPercent": 63.5547267865433,
+          "memoryMiB": 24165.128655274835,
+          "diskBusyPercent": 3.194591373277302,
+          "diskReadMiBps": 0.15874248298665236,
+          "diskWriteMiBps": 2.3184990968472072
+        },
+        "hostMaxSampleGapSeconds": 4.601461887359619,
+        "containers": {
+          "meta-db": {
+            "cpuSeconds": 3.902817716156079,
+            "memoryMiB": 86.56361030922328,
+            "samples": 6,
+            "ioSampleSeconds": 19.262805938720703,
+            "maxSampleGapSeconds": 4.3712310791015625,
+            "diskReadBytes": 0,
+            "diskWriteBytes": 17256448
+          },
+          "shard-a": {
+            "cpuSeconds": 1.601312391315311,
+            "memoryMiB": 71.9081537636109,
+            "samples": 6,
+            "ioSampleSeconds": 19.255080938339233,
+            "maxSampleGapSeconds": 4.376895904541016,
+            "diskReadBytes": 0,
+            "diskWriteBytes": 17235968
+          },
+          "shard-b": {
+            "cpuSeconds": 0.8711219440077986,
+            "memoryMiB": 62.12278517791602,
+            "samples": 6,
+            "ioSampleSeconds": 19.226408004760742,
+            "maxSampleGapSeconds": 4.3559019565582275,
+            "diskReadBytes": 0,
+            "diskWriteBytes": 17186816
+          },
+          "shard-c": {
+            "cpuSeconds": 0.8440154262513246,
+            "memoryMiB": 46.852117331079974,
+            "samples": 5,
+            "ioSampleSeconds": 15.437588930130005,
+            "maxSampleGapSeconds": 4.48408317565918,
+            "diskReadBytes": 0,
+            "diskWriteBytes": 17235968
+          }
+        }
+      },
+      "remotePc": null,
+      "remotePostgres": {
+        "commits": 2405.680470496649,
+        "blocksRead": 0.0,
+        "blocksHit": 9221.39308720082
+      }
+    },
+    {
+      "resultFile": "03-remote.json",
+      "placement": "remote",
+      "rate": 500,
+      "repetition": 1,
+      "startUtc": "2026-12-11T15:30:39.591000+00:00",
+      "endUtc": "2026-12-11T15:30:59.591000+00:00",
+      "passed": false,
+      "successfulRps": 442.05,
+      "p95Ms": 209,
+      "users": [
+        {
+          "userId": 1,
+          "p95Ms": 168,
+          "successPercent": 95.00099980003999,
+          "scheduled": 5001,
+          "successful": 4751,
+          "dropped": 250,
+          "otherUncompleted": 0,
+          "errors": 0
+        },
+        {
+          "userId": 3,
+          "p95Ms": 274.5499999999997,
+          "successPercent": 81.8,
+          "scheduled": 5000,
+          "successful": 4090,
+          "dropped": 910,
+          "otherUncompleted": 0,
+          "errors": 0
+        }
+      ],
+      "appPc": {
+        "file": "app-pc.csv",
+        "host": {
+          "cpuPercent": 86.30232326499726,
+          "memoryMiB": 24899.005133796076,
+          "diskBusyPercent": 8.044221502118996,
+          "diskReadMiBps": 2.1096644539987524,
+          "diskWriteMiBps": 16.574942275939915
+        },
+        "hostMaxSampleGapSeconds": 4.776838064193726,
+        "containers": {
+          "meta-db": {
+            "cpuSeconds": 5.8988846769751575,
+            "memoryMiB": 86.78089123611586,
+            "samples": 5,
+            "ioSampleSeconds": 17.087913036346436,
+            "maxSampleGapSeconds": 4.5829918384552,
+            "diskReadBytes": 0,
+            "diskWriteBytes": 0
+          },
+          "shard-a": {
+            "cpuSeconds": 2.143240119960563,
+            "memoryMiB": 72.03540921229366,
+            "samples": 5,
+            "ioSampleSeconds": 17.013712167739868,
+            "maxSampleGapSeconds": 4.398409128189087,
+            "diskReadBytes": 0,
+            "diskWriteBytes": 0
+          },
+          "shard-b": {
+            "cpuSeconds": 0.9805205935612697,
+            "memoryMiB": 62.4906255276641,
+            "samples": 5,
+            "ioSampleSeconds": 16.688199043273926,
+            "maxSampleGapSeconds": 4.627466917037964,
+            "diskReadBytes": 0,
+            "diskWriteBytes": 0
+          },
+          "shard-c": {
+            "cpuSeconds": 1.0004325032218162,
+            "memoryMiB": 49.08698023573412,
+            "samples": 5,
+            "ioSampleSeconds": 16.582535982131958,
+            "maxSampleGapSeconds": 4.724363088607788,
+            "diskReadBytes": 0,
+            "diskWriteBytes": 0
+          }
+        }
+      },
+      "remotePc": null,
+      "remotePostgres": {
+        "commits": 3945.6069239131757,
+        "blocksRead": 0.0,
+        "blocksHit": 12489.74180175038
+      }
+    },
+    {
+      "resultFile": "03-remote.json",
+      "placement": "remote",
+      "rate": 500,
+      "repetition": 2,
+      "startUtc": "2026-12-11T15:31:06.590000+00:00",
+      "endUtc": "2026-12-11T15:31:26.590000+00:00",
+      "passed": false,
+      "successfulRps": 387.05,
+      "p95Ms": 376,
+      "users": [
+        {
+          "userId": 1,
+          "p95Ms": 267,
+          "successPercent": 82.04,
+          "scheduled": 5000,
+          "successful": 4102,
+          "dropped": 898,
+          "otherUncompleted": 0,
+          "errors": 0
+        },
+        {
+          "userId": 3,
+          "p95Ms": 463,
+          "successPercent": 72.76544691061788,
+          "scheduled": 5001,
+          "successful": 3639,
+          "dropped": 1362,
+          "otherUncompleted": 0,
+          "errors": 0
+        }
+      ],
+      "appPc": {
+        "file": "app-pc.csv",
+        "host": {
+          "cpuPercent": 88.48309584187534,
+          "memoryMiB": 25010.10181245284,
+          "diskBusyPercent": 3.730044637060962,
+          "diskReadMiBps": 0.22083264214978676,
+          "diskWriteMiBps": 13.527931126263407
+        },
+        "hostMaxSampleGapSeconds": 4.796648979187012,
+        "containers": {
+          "meta-db": {
+            "cpuSeconds": 4.841845396041663,
+            "memoryMiB": 87.00162461338184,
+            "samples": 5,
+            "ioSampleSeconds": 17.137122869491577,
+            "maxSampleGapSeconds": 4.780766010284424,
+            "diskReadBytes": 0,
+            "diskWriteBytes": 0
+          },
+          "shard-a": {
+            "cpuSeconds": 1.8675341497539932,
+            "memoryMiB": 72.15670774338756,
+            "samples": 5,
+            "ioSampleSeconds": 17.03382110595703,
+            "maxSampleGapSeconds": 4.517067193984985,
+            "diskReadBytes": 0,
+            "diskWriteBytes": 0
+          },
+          "shard-b": {
+            "cpuSeconds": 1.0749346782774545,
+            "memoryMiB": 63.50055939413139,
+            "samples": 5,
+            "ioSampleSeconds": 17.065533876419067,
+            "maxSampleGapSeconds": 4.7467358112335205,
+            "diskReadBytes": 0,
+            "diskWriteBytes": 0
+          },
+          "shard-c": {
+            "cpuSeconds": 1.0615297632049163,
+            "memoryMiB": 48.29904947443723,
+            "samples": 5,
+            "ioSampleSeconds": 17.113362073898315,
+            "maxSampleGapSeconds": 4.7695910930633545,
+            "diskReadBytes": 0,
+            "diskWriteBytes": 0
+          }
+        }
+      },
+      "remotePc": null,
+      "remotePostgres": {
+        "commits": 3181.1668515485653,
+        "blocksRead": 0.0,
+        "blocksHit": 10943.853317003697
+      }
+    },
+    {
+      "resultFile": "03-remote.json",
+      "placement": "remote",
+      "rate": 750,
+      "repetition": 1,
+      "startUtc": "2026-12-11T15:31:33.590000+00:00",
+      "endUtc": "2026-12-11T15:31:53.590000+00:00",
+      "passed": false,
+      "successfulRps": 459.8,
+      "p95Ms": 297,
+      "users": [
+        {
+          "userId": 1,
+          "p95Ms": 212,
+          "successPercent": 69.77736301826423,
+          "scheduled": 7501,
+          "successful": 5234,
+          "dropped": 2267,
+          "otherUncompleted": 0,
+          "errors": 0
+        },
+        {
+          "userId": 3,
+          "p95Ms": 336,
+          "successPercent": 52.81962405012665,
+          "scheduled": 7501,
+          "successful": 3962,
+          "dropped": 3539,
+          "otherUncompleted": 0,
+          "errors": 0
+        }
+      ],
+      "appPc": {
+        "file": "app-pc.csv",
+        "host": {
+          "cpuPercent": 89.17548665742325,
+          "memoryMiB": 25002.05427280861,
+          "diskBusyPercent": 5.543998200992936,
+          "diskReadMiBps": 9.142017345011215,
+          "diskWriteMiBps": 2.1754744200802762
+        },
+        "hostMaxSampleGapSeconds": 4.982205152511597,
+        "containers": {
+          "meta-db": {
+            "cpuSeconds": 6.345206173116637,
+            "memoryMiB": 87.56101149360526,
+            "samples": 4,
+            "ioSampleSeconds": 13.125922918319702,
+            "maxSampleGapSeconds": 4.8576500415802,
+            "diskReadBytes": 0,
+            "diskWriteBytes": 0
+          },
+          "shard-a": {
+            "cpuSeconds": 2.2833240834036985,
+            "memoryMiB": 71.82317777457362,
+            "samples": 5,
+            "ioSampleSeconds": 17.587565898895264,
+            "maxSampleGapSeconds": 4.8083860874176025,
+            "diskReadBytes": 0,
+            "diskWriteBytes": 0
+          },
+          "shard-b": {
+            "cpuSeconds": 1.0196600048630167,
+            "memoryMiB": 62.65115495647192,
+            "samples": 5,
+            "ioSampleSeconds": 17.84033703804016,
+            "maxSampleGapSeconds": 4.9424309730529785,
+            "diskReadBytes": 0,
+            "diskWriteBytes": 0
+          },
+          "shard-c": {
+            "cpuSeconds": 1.0976795254438514,
+            "memoryMiB": 48.508741840987454,
+            "samples": 5,
+            "ioSampleSeconds": 18.205299139022827,
+            "maxSampleGapSeconds": 5.120128154754639,
+            "diskReadBytes": 0,
+            "diskWriteBytes": 0
+          }
+        }
+      },
+      "remotePc": null,
+      "remotePostgres": {
+        "commits": 3890.5513465267722,
+        "blocksRead": 0.0,
+        "blocksHit": 12157.456528697163
+      }
+    },
+    {
+      "resultFile": "03-remote.json",
+      "placement": "remote",
+      "rate": 750,
+      "repetition": 2,
+      "startUtc": "2026-12-11T15:32:00.591000+00:00",
+      "endUtc": "2026-12-11T15:32:20.591000+00:00",
+      "passed": false,
+      "successfulRps": 554.45,
+      "p95Ms": 197,
+      "users": [
+        {
+          "userId": 1,
+          "p95Ms": 176,
+          "successPercent": 80.44260765231303,
+          "scheduled": 7501,
+          "successful": 6034,
+          "dropped": 1467,
+          "otherUncompleted": 0,
+          "errors": 0
+        },
+        {
+          "userId": 3,
+          "p95Ms": 244,
+          "successPercent": 67.4,
+          "scheduled": 7500,
+          "successful": 5055,
+          "dropped": 2445,
+          "otherUncompleted": 0,
+          "errors": 0
+        }
+      ],
+      "appPc": {
+        "file": "app-pc.csv",
+        "host": {
+          "cpuPercent": 96.47140287100282,
+          "memoryMiB": 24789.739523042866,
+          "diskBusyPercent": 45.45440439374456,
+          "diskReadMiBps": 12.127627631612828,
+          "diskWriteMiBps": 3.7827466451792064
+        },
+        "hostMaxSampleGapSeconds": 5.204483985900879,
+        "containers": {
+          "meta-db": {
+            "cpuSeconds": 7.441219440129871,
+            "memoryMiB": 84.89603175527938,
+            "samples": 4,
+            "ioSampleSeconds": 14.359743118286133,
+            "maxSampleGapSeconds": 5.288058042526245,
+            "diskReadBytes": 0,
+            "diskWriteBytes": 0
+          },
+          "shard-a": {
+            "cpuSeconds": 2.6049742099684394,
+            "memoryMiB": 72.19892540326886,
+            "samples": 4,
+            "ioSampleSeconds": 14.659886121749878,
+            "maxSampleGapSeconds": 5.324696063995361,
+            "diskReadBytes": 0,
+            "diskWriteBytes": 0
+          },
+          "shard-b": {
+            "cpuSeconds": 1.250711054700254,
+            "memoryMiB": 63.2809138975,
+            "samples": 4,
+            "ioSampleSeconds": 14.949527978897095,
+            "maxSampleGapSeconds": 5.290040969848633,
+            "diskReadBytes": 0,
+            "diskWriteBytes": 0
+          },
+          "shard-c": {
+            "cpuSeconds": 1.2422864968717384,
+            "memoryMiB": 49.365084170751274,
+            "samples": 4,
+            "ioSampleSeconds": 15.20503306388855,
+            "maxSampleGapSeconds": 5.183351993560791,
+            "diskReadBytes": 0,
+            "diskWriteBytes": 0
+          }
+        }
+      },
+      "remotePc": null,
+      "remotePostgres": {
+        "commits": 4765.915881589957,
+        "blocksRead": 0.0,
+        "blocksHit": 13906.630731133744
+      }
+    },
+    {
+      "resultFile": "04-local.json",
+      "placement": "local",
+      "rate": 500,
+      "repetition": 1,
+      "startUtc": "2026-12-11T15:32:42.817000+00:00",
+      "endUtc": "2026-12-11T15:33:02.817000+00:00",
+      "passed": false,
+      "successfulRps": 495.35,
+      "p95Ms": 104,
+      "users": [
+        {
+          "userId": 1,
+          "p95Ms": 103,
+          "successPercent": 99.03999999999999,
+          "scheduled": 5000,
+          "successful": 4952,
+          "dropped": 48,
+          "otherUncompleted": 0,
+          "errors": 0
+        },
+        {
+          "userId": 3,
+          "p95Ms": 105,
+          "successPercent": 99.1,
+          "scheduled": 5000,
+          "successful": 4955,
+          "dropped": 45,
+          "otherUncompleted": 0,
+          "errors": 0
+        }
+      ],
+      "appPc": {
+        "file": "app-pc.csv",
+        "host": {
+          "cpuPercent": 91.76984046073869,
+          "memoryMiB": 25030.051734098695,
+          "diskBusyPercent": 2.659024882244427,
+          "diskReadMiBps": 0.29776071893812395,
+          "diskWriteMiBps": 0.9010632366064575
+        },
+        "hostMaxSampleGapSeconds": 5.3250648975372314,
+        "containers": {
+          "meta-db": {
+            "cpuSeconds": 7.308507038145493,
+            "memoryMiB": 82.1939844742169,
+            "samples": 5,
+            "ioSampleSeconds": 17.62354612350464,
+            "maxSampleGapSeconds": 5.408217906951904,
+            "diskReadBytes": 0,
+            "diskWriteBytes": 0
+          },
+          "shard-a": {
+            "cpuSeconds": 2.6303473644548134,
+            "memoryMiB": 72.03339814565078,
+            "samples": 5,
+            "ioSampleSeconds": 17.457756996154785,
+            "maxSampleGapSeconds": 5.499943017959595,
+            "diskReadBytes": 0,
+            "diskWriteBytes": 0
+          },
+          "shard-b": {
+            "cpuSeconds": 1.2769854191336343,
+            "memoryMiB": 61.66334031603593,
+            "samples": 5,
+            "ioSampleSeconds": 17.101172924041748,
+            "maxSampleGapSeconds": 5.262228965759277,
+            "diskReadBytes": 0,
+            "diskWriteBytes": 0
+          },
+          "shard-c": {
+            "cpuSeconds": 2.4289712126882037,
+            "memoryMiB": 54.550182600266815,
+            "samples": 5,
+            "ioSampleSeconds": 17.00460696220398,
+            "maxSampleGapSeconds": 5.096168041229248,
+            "diskReadBytes": 0,
+            "diskWriteBytes": 0
+          }
+        }
+      },
+      "remotePc": null,
+      "remotePostgres": {
+        "commits": 33.314022017555544,
+        "blocksRead": 0.0,
+        "blocksHit": 4590.832385126036
+      }
+    },
+    {
+      "resultFile": "04-local.json",
+      "placement": "local",
+      "rate": 500,
+      "repetition": 2,
+      "startUtc": "2026-12-11T15:33:09.816000+00:00",
+      "endUtc": "2026-12-11T15:33:29.816000+00:00",
+      "passed": false,
+      "successfulRps": 497,
+      "p95Ms": 85,
+      "users": [
+        {
+          "userId": 1,
+          "p95Ms": 85,
+          "successPercent": 99.42011597680464,
+          "scheduled": 5001,
+          "successful": 4972,
+          "dropped": 29,
+          "otherUncompleted": 0,
+          "errors": 0
+        },
+        {
+          "userId": 3,
+          "p95Ms": 85,
+          "successPercent": 99.34013197360528,
+          "scheduled": 5001,
+          "successful": 4968,
+          "dropped": 33,
+          "otherUncompleted": 0,
+          "errors": 0
+        }
+      ],
+      "appPc": {
+        "file": "app-pc.csv",
+        "host": {
+          "cpuPercent": 91.16445843259754,
+          "memoryMiB": 24670.54502574667,
+          "diskBusyPercent": 3.613632207516931,
+          "diskReadMiBps": 0.07860936903714946,
+          "diskWriteMiBps": 8.445177090479335
+        },
+        "hostMaxSampleGapSeconds": 5.008515119552612,
+        "containers": {
+          "meta-db": {
+            "cpuSeconds": 7.0414649479906615,
+            "memoryMiB": 85.88443563347417,
+            "samples": 4,
+            "ioSampleSeconds": 14.078354835510254,
+            "maxSampleGapSeconds": 4.967958927154541,
+            "diskReadBytes": 0,
+            "diskWriteBytes": 0
+          },
+          "shard-a": {
+            "cpuSeconds": 2.4252752951920726,
+            "memoryMiB": 70.86294429312122,
+            "samples": 4,
+            "ioSampleSeconds": 13.991641998291016,
+            "maxSampleGapSeconds": 5.054596900939941,
+            "diskReadBytes": 0,
+            "diskWriteBytes": 0
+          },
+          "shard-b": {
+            "cpuSeconds": 1.118694176913202,
+            "memoryMiB": 62.491201006926154,
+            "samples": 5,
+            "ioSampleSeconds": 18.856511116027832,
+            "maxSampleGapSeconds": 5.0827720165252686,
+            "diskReadBytes": 0,
+            "diskWriteBytes": 0
+          },
+          "shard-c": {
+            "cpuSeconds": 2.5357582030872834,
+            "memoryMiB": 55.081127435212956,
+            "samples": 5,
+            "ioSampleSeconds": 18.855740070343018,
+            "maxSampleGapSeconds": 4.983506202697754,
+            "diskReadBytes": 0,
+            "diskWriteBytes": 0
+          }
+        }
+      },
+      "remotePc": null,
+      "remotePostgres": {
+        "commits": 32.81574702952639,
+        "blocksRead": 0.0,
+        "blocksHit": 4677.754240954295
+      }
+    },
+    {
+      "resultFile": "04-local.json",
+      "placement": "local",
+      "rate": 750,
+      "repetition": 1,
+      "startUtc": "2026-12-11T15:33:36.816000+00:00",
+      "endUtc": "2026-12-11T15:33:56.816000+00:00",
+      "passed": false,
+      "successfulRps": 721.4,
+      "p95Ms": 97,
+      "users": [
+        {
+          "userId": 1,
+          "p95Ms": 97.29999999999927,
+          "successPercent": 96.18717504332756,
+          "scheduled": 7501,
+          "successful": 7215,
+          "dropped": 286,
+          "otherUncompleted": 0,
+          "errors": 0
+        },
+        {
+          "userId": 3,
+          "p95Ms": 96,
+          "successPercent": 96.16051193174243,
+          "scheduled": 7501,
+          "successful": 7213,
+          "dropped": 288,
+          "otherUncompleted": 0,
+          "errors": 0
+        }
+      ],
+      "appPc": {
+        "file": "app-pc.csv",
+        "host": {
+          "cpuPercent": 93.22357516006547,
+          "memoryMiB": 24781.7757679015,
+          "diskBusyPercent": 15.960338388028527,
+          "diskReadMiBps": 11.364316457688059,
+          "diskWriteMiBps": 5.483979546498359
+        },
+        "hostMaxSampleGapSeconds": 5.360414981842041,
+        "containers": {
+          "meta-db": {
+            "cpuSeconds": 8.237167048432653,
+            "memoryMiB": 85.86148886306262,
+            "samples": 4,
+            "ioSampleSeconds": 14.854728937149048,
+            "maxSampleGapSeconds": 5.370035886764526,
+            "diskReadBytes": 0,
+            "diskWriteBytes": 0
+          },
+          "shard-a": {
+            "cpuSeconds": 2.7747589285023224,
+            "memoryMiB": 72.05961223633587,
+            "samples": 4,
+            "ioSampleSeconds": 14.459542989730835,
+            "maxSampleGapSeconds": 5.429386138916016,
+            "diskReadBytes": 0,
+            "diskWriteBytes": 0
+          },
+          "shard-b": {
+            "cpuSeconds": 1.3656883962235469,
+            "memoryMiB": 63.40009610184501,
+            "samples": 4,
+            "ioSampleSeconds": 14.15689492225647,
+            "maxSampleGapSeconds": 5.447386026382446,
+            "diskReadBytes": 0,
+            "diskWriteBytes": 0
+          },
+          "shard-c": {
+            "cpuSeconds": 2.80683620164055,
+            "memoryMiB": 54.400661884720044,
+            "samples": 4,
+            "ioSampleSeconds": 13.930641174316406,
+            "maxSampleGapSeconds": 5.478717088699341,
+            "diskReadBytes": 0,
+            "diskWriteBytes": 0
+          }
+        }
+      },
+      "remotePc": null,
+      "remotePostgres": {
+        "commits": 33.241758836462395,
+        "blocksRead": 0.0,
+        "blocksHit": 4578.908028912265
+      }
+    },
+    {
+      "resultFile": "04-local.json",
+      "placement": "local",
+      "rate": 750,
+      "repetition": 2,
+      "startUtc": "2026-12-11T15:34:03.816000+00:00",
+      "endUtc": "2026-12-11T15:34:23.816000+00:00",
+      "passed": false,
+      "successfulRps": 699.15,
+      "p95Ms": 122,
+      "users": [
+        {
+          "userId": 1,
+          "p95Ms": 122,
+          "successPercent": 93.22847240735804,
+          "scheduled": 7502,
+          "successful": 6994,
+          "dropped": 508,
+          "otherUncompleted": 0,
+          "errors": 0
+        },
+        {
+          "userId": 3,
+          "p95Ms": 122,
+          "successPercent": 93.18666666666667,
+          "scheduled": 7500,
+          "successful": 6989,
+          "dropped": 510,
+          "otherUncompleted": 1,
+          "errors": 0
+        }
+      ],
+      "appPc": {
+        "file": "app-pc.csv",
+        "host": {
+          "cpuPercent": 90.63390539794293,
+          "memoryMiB": 25007.46790071644,
+          "diskBusyPercent": 3.563842595740913,
+          "diskReadMiBps": 0.7354438871004603,
+          "diskWriteMiBps": 2.7782559587765943
+        },
+        "hostMaxSampleGapSeconds": 5.63219690322876,
+        "containers": {
+          "meta-db": {
+            "cpuSeconds": 8.840170458482845,
+            "memoryMiB": 85.48212867567956,
+            "samples": 4,
+            "ioSampleSeconds": 14.175660133361816,
+            "maxSampleGapSeconds": 5.642441034317017,
+            "diskReadBytes": 0,
+            "diskWriteBytes": 0
+          },
+          "shard-a": {
+            "cpuSeconds": 2.9022347715438457,
+            "memoryMiB": 71.15285115139014,
+            "samples": 4,
+            "ioSampleSeconds": 14.318757057189941,
+            "maxSampleGapSeconds": 5.3752760887146,
+            "diskReadBytes": 0,
+            "diskWriteBytes": 0
+          },
+          "shard-b": {
+            "cpuSeconds": 1.197440234056394,
+            "memoryMiB": 62.16076906949603,
+            "samples": 5,
+            "ioSampleSeconds": 19.21259903907776,
+            "maxSampleGapSeconds": 5.535254955291748,
+            "diskReadBytes": 0,
+            "diskWriteBytes": 0
+          },
+          "shard-c": {
+            "cpuSeconds": 2.9317153221579986,
+            "memoryMiB": 54.54936518883984,
+            "samples": 5,
+            "ioSampleSeconds": 19.392683029174805,
+            "maxSampleGapSeconds": 5.577962875366211,
+            "diskReadBytes": 0,
+            "diskWriteBytes": 0
+          }
+        }
+      },
+      "remotePc": null,
+      "remotePostgres": {
+        "commits": 32.474301231472054,
+        "blocksRead": 0.0,
+        "blocksHit": 4629.604604945518
+      }
+    }
+  ]
+}
