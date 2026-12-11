@@ -238,3 +238,81 @@ python scripts/render-k6-pool-report.py docs/measurements/2026-12-10-k6-meta-poo
 ```powershell
 python scripts/render-k6-remote-pool-report.py docs/measurements/2026-12-10-k6-remote-meta-pool.json docs/images
 ```
+
+## 로컬 C와 원격 C의 자원 비교
+
+[12월 12일 두 PC 동시 계측](performance.md#2026년-12월-12일-두-pc-동시-계측)은 메타 풀 **16개**에서 C의 위치만 비교한다. 별도 Compose 프로젝트와 포트에서 메타·A·B·로컬 C를 준비했다. 원격 C는 조회용으로 사용하고, 원격 주문 데이터의 사본을 실험용 로컬 C에 적재했다. 버킷 03은 A, 버킷 05는 C로 맞춘 뒤 두 사용자의 주문 UUID와 내용이 두 구성에서 일치하는지 확인한다.
+
+1. 앱 PC와 친구 PC의 시각을 동기화한다. 두 C를 켜 둔 채 친구 PC에서는 C 서비스, 앱 PC에서는 실험용 네 DB 서비스를 수집한다. 두 수집 창에서 CSV에 표본이 기록된 걸 보고 k6를 시작한다.
+2. 앱의 `SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE=16`을 유지한다. **로컬 → 원격 → 원격 → 로컬** 순서로 매번 앱을 같은 포트에서 재기동한다. C의 주소·포트·DB·접속 계정은 해당 위치에 맞춘다. 메타·A·B 접속 정보와 읽기 토큰은 유지한다.
+3. 각 실행에서 아래의 k6 설정으로 측정한다. 결과 파일 이름에는 실행 순서와 C 위치를 넣는다. 두 사용자의 응답 해시와 버킷 매핑을 비교하고 `complete`가 `true`인 결과를 집계한다.
+4. 두 사용자의 k6 측정 시간과 CSV의 UTC 시각을 맞춘다. PC CPU·메모리·디스크는 해당 구간에서 집계하고, 컨테이너 CPU와 디스크는 누적 카운터의 변화를 본다. 표본이 없는 구간은 해당 지표의 집계에서 빼고 측정 범위를 기록한다.
+
+앱 PC에서는 프로젝트 루트 PowerShell에서 실행한다. `$composeProject`와 `$out`은 서로 다른 실험을 섞지 않도록 사용 중인 프로젝트 이름과 결과 폴더로 맞춘다. 친구 PC에서는 같은 수집 스크립트에서 `-Service shard-c`를 지정해 별도 CSV를 남긴다.
+
+```powershell
+./scripts/Measure-ShardResources.ps1 -Service meta-db,shard-a,shard-b,shard-c -Project $composeProject `
+    -DurationSeconds 900 -IntervalSeconds 3 -IncludeContainerCounters -IncludeDatabaseStats `
+    -OutputPath "$out/app-pc.csv"
+```
+
+아래는 로컬 C를 연결한 첫 실행의 예다. k6를 실행하는 창에 `SHARDS_BENCH_READ_TOKEN`을 설정한다. `$out`은 수집을 시작한 창과 같은 폴더를 가리켜야 한다.
+
+```powershell
+k6 run --new-machine-readable-summary=false -e PHASE=after -e ORDER_API_ORIGIN=http://127.0.0.1:18080 `
+    -e 'RATES=500,750' -e STAGE_SECONDS=20 -e REPETITIONS=2 -e VUS_PER_USER=32 `
+    -e "REPORT_PATH=$out/01-local.json" ./scripts/measure-orders-k6.js
+```
+
+친구 PC의 Windows CSV는 PostgreSQL 통계로 대체할 수 없다. `pg_stat_database`는 쿼리가 원격 DB에서 실행됐는지 확인하는 보조 자료로 쓴다.
+
+## 최종 샤드 풀 실험 재현
+
+앱 PC의 프로젝트 루트 PowerShell에서 실행한다. JDK 21, Docker Desktop, Python 3.11 이상, PostgreSQL 18의 `psql`, k6가 필요하다. 실험용 DB 이름은 `shards_resource_bench`이고 앱은 `127.0.0.1:18080`에서 실행한다. 기존 실험용 Compose 프로젝트를 재사용할 수 있다. 새로 준비할 때는 별도 프로젝트, 포트와 볼륨을 사용한다.
+
+```powershell
+# 포트 27432~27435를 다른 실험이 사용 중이면 다른 네 포트를 지정한다.
+$benchProject = 'shards-final-pools'
+$benchEnv = '.local/shard-pool-benchmark.env'
+New-Item -ItemType Directory -Path .local -Force | Out-Null
+@{ META_DB=27432; SHARD_A_DB=27433; SHARD_B_DB=27434; SHARD_C_DB=27435 }.GetEnumerator() |
+    ForEach-Object {
+        $prefix = $_.Key
+        "${prefix}_NAME=shards_resource_bench"
+        "${prefix}_PORT=$($_.Value)"
+        "${prefix}_USER=benchmark"
+        "${prefix}_PASSWORD=$([guid]::NewGuid().ToString('N'))"
+    } | Set-Content -LiteralPath $benchEnv -Encoding ascii
+$composeArgs = @('compose', '-p', $benchProject, '--env-file', $benchEnv, '-f', 'compose.yaml',
+    '-f', 'compose.shard-c.yaml', '-f', 'compose.shard-pool-benchmark.yaml')
+docker @composeArgs up -d --wait
+docker @composeArgs exec -T meta-db psql -U benchmark -d shards_resource_bench -v ON_ERROR_STOP=1 `
+    -c "UPDATE shards SET status='ACTIVE'; UPDATE bucket_mapping SET shard_id=3 WHERE bucket_id=5;"
+$seed = Get-Content -Raw -LiteralPath .\scripts\seed-shard-pool-benchmark.sql
+$seed | docker @composeArgs exec -T shard-a psql -U benchmark -d shards_resource_bench -v user_id=1 -v bucket_id=3 -v row_count=40000
+$seed | docker @composeArgs exec -T shard-b psql -U benchmark -d shards_resource_bench -v user_id=5 -v bucket_id=13 -v row_count=40000
+$seed | docker @composeArgs exec -T shard-c psql -U benchmark -d shards_resource_bench -v user_id=3 -v bucket_id=5 -v row_count=5000000
+```
+
+친구 PC의 실험용 C에는 같은 `postgres:18.7-trixie` 이미지와 C 설정의 메모리 한도 512 MiB, `shared_buffers=128MB`, `track_io_timing=on`을 적용한다. DB 이름과 접속 계정은 `shards_resource_bench`와 `benchmark`를 사용한다. 위 C 적재 명령과 같은 SQL에 `user_id=3`, `bucket_id=5`, `row_count=5000000`을 전달한다. 방화벽은 앱 PC에서 사용하는 주소를 허용한다. 접속 정보를 앱 PC에 저장할 때는 아래처럼 비밀번호를 입력한다.
+
+```powershell
+$remoteHost = Read-Host '친구 PC의 실험용 C IPv4'
+$remotePort = [int](Read-Host '친구 PC의 실험용 C 포트')
+$secret = Read-Host '실험용 C 비밀번호' -AsSecureString
+$remoteFile = '.local/shard-pool-remote.json'
+@{ host=$remoteHost; port=$remotePort; password=[System.Net.NetworkCredential]::new('', $secret).Password } |
+    ConvertTo-Json | Set-Content -LiteralPath $remoteFile -Encoding utf8
+```
+
+`psql`과 `k6`가 `PATH`에 있는 창에서 앱을 패키징하고 실행한다. 실행기는 메타 16개와 A·B 각 4개, C 8개를 실제 JMX 값으로 확인한 뒤 시작한다. A·B·C에 요청을 25:25:50으로 나눠서 100~500건/초를 단계마다 30초씩 보낸다. 네 회차의 순서는 로컬 → 원격 → 원격 → 로컬이다. 로컬과 원격에서 각각 동일한 합성 주문 순서 두 개를 사용한다.
+
+```powershell
+.\gradlew.bat bootJar
+$out = '.local/measurements/final-shard-pools-' + (Get-Date -Format 'yyyyMMdd-HHmmss')
+python .\scripts\run-shard-pool-benchmark.py --project $benchProject --remote-config $remoteFile --out $out
+python .\scripts\summarize-shard-pools.py $out "$out/summary.json"
+python .\scripts\render-shard-pool-benchmark.py "$out/summary.json" "$out/images"
+```
+
+`summary.json`에는 목표와 성공 처리량, 전체 및 샤드별 p95, 미전송, 오류, 각 풀의 최대 대기 및 포화 표본 비율이 들어간다. 원자료는 `*-local.json`, `*-remote.json`, `*-pools.csv`에서 확인한다. 마지막 차트 생성에는 `matplotlib`과 한글 글꼴이 필요하다. [최종 계측 결과](performance.md#2026년-12월-12일-샤드-연결-풀-최종-실험)

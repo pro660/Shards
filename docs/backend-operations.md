@@ -238,3 +238,9 @@ python -B -m unittest discover -s scripts -p test_shards_ops.py
 ## 메타 DB 연결 풀
 
 Hikari 메타 DB 풀은 앱 프로세스당 최대 **16개**를 열고, 유휴 연결 **1개**를 유지하려고 한다. 설정은 Spring을 시작할 때 적용된다. 이전 측정을 재현할 때는 `SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE`로 상한을 지정한다. [설정](../src/main/resources/application.properties#L16) · [값을 정한 이유](performance.md#메타-풀-설정값을-정한-이유) · [비교 실험 재현](performance-runbook.md#메타-풀-크기-비교)
+
+## 최종 부하 시험의 샤드 연결 풀
+
+최종 실험용 Spring 프로세스는 메타 16개, A·B 각 4개, C 8개로 실행한다. 기본 애플리케이션의 샤드 풀은 설정 파일에 각 3개로 정의되어 있다. 실행기가 실험용 인자를 넘기고 k6 시작 전에 네 풀의 실제 상한을 JMX로 확인한다. [실험 실행기](../scripts/run-shard-pool-benchmark.py) · [재현 명령](performance-runbook.md#최종-샤드-풀-실험-재현)
+
+연결 경합을 찾을 때는 풀별 `ActiveConnections`와 `ThreadsAwaitingConnection`을 k6 시간 구간에 맞춰 본다. C 조회가 지연되면 C를 조회하는 요청은 메타 트랜잭션도 더 오래 유지할 수 있다. 최대 대기 스레드 수는 표본당 대기 인원이다. 요청 하나가 연결을 기다린 시간은 별도 지표로 수집해야 한다. [최종 실험과 샤드별 대기](performance.md#2026년-12월-12일-샤드-연결-풀-최종-실험)
