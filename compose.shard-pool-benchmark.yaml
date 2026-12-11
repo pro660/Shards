@@ -1,0 +1,13 @@
+# 100~500건/초 최종 비교에 사용하는 실험용 오버라이드
+services:
+  meta-db:
+    image: postgres:18.7-trixie
+  shard-a:
+    image: postgres:18.7-trixie
+  shard-b:
+    image: postgres:18.7-trixie
+  shard-c:
+    image: postgres:18.7-trixie
+    mem_limit: 512m
+    memswap_limit: 512m
+    command: [postgres, -c, shared_buffers=128MB, -c, track_io_timing=on]
